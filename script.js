@@ -17,6 +17,7 @@
   const LEADERBOARD_KEY = "quiz_king_leaderboard_v1";
   const GUEST_SEQ_KEY = "quiz_king_guest_seq_v1";
   const SESSION_GUEST_KEY = "quiz_king_session_guest_v1";
+  const SEEN_QUESTIONS_KEY = "quiz_king_seen_questions_v1";
   const MAX_LEADERBOARD = 10;
   const OPTION_LABELS = ["A", "B", "C", "D"];
 
@@ -63,6 +64,62 @@
   let state = createInitialState();
   let guestSeqFallback = 0;
   let currentGuestFallback = "";
+  let seenFallback = new Set();
+
+  function readSeenQuestions() {
+    try {
+      const raw = localStorage.getItem(SEEN_QUESTIONS_KEY);
+      const parsed = JSON.parse(raw || "[]");
+      if (Array.isArray(parsed)) {
+        seenFallback = new Set(parsed);
+        return new Set(parsed);
+      }
+      return new Set();
+    } catch (err) {
+      return new Set(seenFallback);
+    }
+  }
+
+  function saveSeenQuestions(seenSet) {
+    seenFallback = new Set(seenSet);
+    try {
+      localStorage.setItem(SEEN_QUESTIONS_KEY, JSON.stringify(Array.from(seenSet)));
+    } catch (err) {}
+  }
+
+  function drawFromPool(pool, count, seenSet, alreadyChosenSet) {
+    const candidates = pool.filter((q) => !alreadyChosenSet.has(q));
+    const unseen = shuffle(candidates.filter((q) => !seenSet.has(q.question)));
+
+    if (unseen.length >= count) {
+      const picked = unseen.slice(0, count);
+      for (const q of picked) {
+        seenSet.add(q.question);
+        alreadyChosenSet.add(q);
+      }
+      return picked;
+    }
+
+    // 未出過題目不足時，先取完剩餘未出過的，再只重置此題池的已出紀錄補足
+    const picked = unseen.slice();
+    for (const q of picked) {
+      alreadyChosenSet.add(q);
+    }
+    for (const q of pool) {
+      seenSet.delete(q.question);
+    }
+
+    const remaining = shuffle(pool.filter((q) => !alreadyChosenSet.has(q)));
+    const extra = remaining.slice(0, count - picked.length);
+    for (const q of extra) {
+      alreadyChosenSet.add(q);
+    }
+    const allPicked = picked.concat(extra);
+    for (const q of allPicked) {
+      seenSet.add(q.question);
+    }
+    return allPicked;
+  }
 
   function readSessionGuest() {
     if (currentGuestFallback) return currentGuestFallback;
@@ -186,14 +243,17 @@
     els.resultScreen.hidden = target !== "result";
   }
 
-  // 依類別抽 10 題；選「綜合難度」時確保簡單（4）、普通（4）、困難（2）都有出到；再將選項洗牌並重算 answer 索引
+  // 依類別抽 10 題，優先抽取跨局未出過的題目；選「綜合難度」時確保簡單（4）、普通（4）、困難（2）都有出到
   function pickQuestions(category, difficulty) {
     const source =
       category === "綜合"
         ? QUESTIONS
         : QUESTIONS.filter((q) => q.category === category);
 
+    const seenSet = readSeenQuestions();
+    const chosenSet = new Set();
     let selected;
+
     if (difficulty === "綜合難度") {
       const quotas = [
         { level: "簡單", count: 4 },
@@ -201,24 +261,21 @@
         { level: "困難", count: 2 }
       ];
       const chosen = [];
-      const used = new Set();
 
       for (const { level, count } of quotas) {
-        const pool = shuffle(source.filter((q) => q.difficulty === level));
-        for (const q of pool.slice(0, count)) {
-          chosen.push(q);
-          used.add(q);
-        }
+        const subPool = source.filter((q) => q.difficulty === level);
+        chosen.push(...drawFromPool(subPool, count, seenSet, chosenSet));
       }
 
       if (chosen.length < QUESTIONS_PER_ROUND) {
-        const extras = shuffle(source.filter((q) => !used.has(q)));
-        chosen.push(...extras.slice(0, QUESTIONS_PER_ROUND - chosen.length));
+        chosen.push(...drawFromPool(source, QUESTIONS_PER_ROUND - chosen.length, seenSet, chosenSet));
       }
       selected = shuffle(chosen);
     } else {
-      selected = shuffle(source).slice(0, QUESTIONS_PER_ROUND);
+      selected = drawFromPool(source, QUESTIONS_PER_ROUND, seenSet, chosenSet);
     }
+
+    saveSeenQuestions(seenSet);
 
     return selected.map((q) => {
       const taggedOptions = q.options.map((text, idx) => ({

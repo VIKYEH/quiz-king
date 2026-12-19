@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知識王答題遊戲｜期末專題成果簡報</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --slate: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #cbd5e1;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 24px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.92rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toolbar button {
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 14px;
+      background: #2563eb;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 16px 48px;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 48px 60px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-cover {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%);
+      color: #ffffff;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fef08a;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+    }
+
+    .slide-cover h1 {
+      font-size: 3.4rem;
+      line-height: 1.15;
+    }
+
+    .slide-cover .lead {
+      font-size: 1.45rem;
+      opacity: 0.94;
+      max-width: 860px;
+    }
+
+    .cover-meta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .cover-pill {
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 1.05rem;
+    }
+
+    .slide-header {
+      border-bottom: 3px solid var(--blue-soft);
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .slide-header h2 {
+      font-size: 2rem;
+      color: #1e3a8a;
+    }
+
+    .slide-kicker {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.06em;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .box-blue { background: var(--blue-soft); border-color: #bfdbfe; }
+    .box-amber { background: var(--amber-soft); border-color: #fcd34d; }
+    .box-green { background: var(--green-soft); border-color: #86efac; }
+    .box-red { background: var(--red-soft); border-color: #fca5a5; }
+
+    .box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--navy);
+    }
+
+    .box p, .box li {
+      font-size: 1.08rem;
+      color: #334155;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .flow-step {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-top: 6px solid var(--blue);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .flow-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .flow-step h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .flow-step p {
+      font-size: 1.02rem;
+      color: var(--slate);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.04rem;
+    }
+
+    th, td {
+      border: 1.5px solid var(--border);
+      padding: 12px 16px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 800;
+    }
+
+    code {
+      font-family: ui-monospace, Consolas, monospace;
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.94em;
+    }
+
+    .quote-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 22px 26px;
+      font-size: 1.15rem;
+      line-height: 1.65;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: #64748b;
+    }
+
+    .slide-cover .slide-footer {
+      position: absolute;
+      bottom: 32px;
+      left: 60px;
+      right: 60px;
+      border-top-color: rgba(255, 255, 255, 0.25);
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .toolbar {
+        display: none;
+      }
+      .deck {
+        padding: 0;
+        gap: 0;
+      }
+      .slide {
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>👑 知識王答題遊戲｜期末發表簡報（共 10 頁）</span>
+    <div class="toolbar-actions">
+      <span id="page-indicator">第 1 / 10 頁（可用方向鍵滾動或直接匯出 PDF）</span>
+      <button type="button" onclick="window.print()">匯出 / 列印 PDF</button>
+    </div>
+  </div>
+
+  <main class="deck">
+    <!-- Slide 1: 封面 -->
+    <section class="slide slide-cover">
+      <span class="badge">FINAL PROJECT｜和 AI 一起寫程式</span>
+      <h1>👑 知識王答題遊戲</h1>
+      <p class="lead">結合限時搶答、連勝計分與即時知識解說的純前端網頁遊戲</p>
+      <div class="cover-meta">
+        <div class="cover-pill"><strong>開發作者：</strong>VIKYEH</div>
+        <div class="cover-pill"><strong>線上遊玩：</strong>https://vikyeh.github.io/quiz-king/</div>
+        <div class="cover-pill"><strong>GitHub：</strong>https://github.com/VIKYEH/quiz-king</div>
+      </div>
+      <div class="slide-footer">
+        <span>期末專題成果發表</span>
+        <span>1 / 10</span>
+      </div>
+    </section>
+
+    <!-- Slide 2: 動機 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2>一、專題動機：為什麼想做知識王？</h2>
+        <span class="slide-kicker">MOTIVATION</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="box box-red">
+            <h3>❌ 傳統背題與測驗的痛點</h3>
+            <ul>
+              <li>靜態題庫文字枯燥，讀沒幾題就容易分心。</li>
+              <li>做完才知道對錯，錯過當下理解的最佳時機。</li>
+              <li>缺乏時間壓迫與連勝機制，沒有重玩的動力。</li>
+            </ul>
+          </div>
+          <div class="box box-green">
+            <h3>✅ 知識王帶來的改變</h3>
+            <ul>
+              <li><strong>把學習遊戲化：</strong>限時倒數 + 速度加成 + 連勝獎勵。</li>
+              <li><strong>答錯也不只是扣分：</strong>立刻顯示正確答案與一句解說，真正學到知識。</li>
+              <li><strong>零門檻隨時開玩：</strong>免登入、免架後端，手機與電腦打開網址即玩。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="box box-blue">
+          <h3>🎯 核心目標</h3>
+          <p>打造一個打開就能玩、既有益智節目搶答爽感，又能讓人從解說中順便吸收跨領域常識的單頁遊戲網站。</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>知識王答題遊戲｜期末專題成果發表</span>
+        <span>2 / 10</span>
+      </div>
+    </section>
+
+    <!-- Slide 3: 目標使用者與玩法流程 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2>二、目標使用者與四步驟玩法流程</h2>
+        <span class="slide-kicker">USER & GAME FLOW</span>
+      </div>
+      <div class="slide-body">
+        <div class="box box-amber">
+          <h3>👥 目標使用者</h3>
+          <p>想利用零碎時間動腦的學生與一般大眾，也適合課堂破冰、朋友輪流挑戰比高分。</p>
+        </div>
+        <div class="flow">
+          <div class="flow-step">
+            <span class="flow-num">1</span>
+            <h3>首頁設定</h3>
+            <p>輸入暱稱（留空自動編號為 <code>玩家 1</code>、<code>玩家 2</code>…），選擇題庫類別與難度。</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">2</span>
+            <h3>限時搶答</h3>
+            <p>每局隨機抽 10 題、4 個選項洗牌，依難度限時 20／15／10 秒並顯示進度條。</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">3</span>
+            <h3>即時回饋</h3>
+            <p>點選後立刻停錶鎖定防連點，答對加分算連勝，答錯或超時顯示正解與解說。</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num">4</span>
+            <h3>結算排名</h3>
+            <p>顯示總分、答對率與稱號（知識王／達人／新手），存入前 10 名排行榜並高亮本局。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>知識王答題遊戲｜期末專題成果發表</span>
+        <span>3 / 10</span>
+      </div>
+    </section>
+
+    <!-- Slide 4: 功能介紹 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2>三、核心功能介紹</h2>
+        <span class="slide-kicker">CORE FEATURES</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="box">
+            <h3>📚 200 題四類平均題庫</h3>
+            <ul>
+              <li><strong>四大類別各 50 題：</strong>生活常識、歷史地理、科學、娛樂（共 200 題）。</li>
+              <li><strong>單類／綜合皆可玩：</strong>選單類從 50 題抽 10 題；選綜合從 200 題抽 10 題，不重複。</li>
+              <li><strong>選項動態洗牌：</strong>每局重新排序 A–D 並重算答案索引。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>⏱️ 難度計時與計分規則</h3>
+            <ul>
+              <li><strong>三段難度秒數：</strong>簡單 20 秒、普通 15 秒、困難 10 秒。</li>
+              <li><strong>答對得分：</strong>基本分 100 ＋（剩餘秒數 × 10）。</li>
+              <li><strong>連勝加成：</strong>連續答對第 3 題起，每題額外 <strong>+50 分</strong>；答錯或超時歸零。</li>
+            </ul>
+          </div>
+          <div class="box box-blue">
+            <h3>🏅 稱號系統（依答對題數）</h3>
+            <p><strong>8–10 題：</strong>👑 知識王　｜　<strong>5–7 題：</strong>🌟 知識達人　｜　<strong>0–4 題：</strong>🌱 知識新手</p>
+          </div>
+          <div class="box box-green">
+            <h3>🏆 排行榜與手機 RWD</h3>
+            <p>支援電腦與手機直式介面；保存前 10 名紀錄，且每次玩完自動防重複寫入。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>知識王答題遊戲｜期末專題成果發表</span>
+        <span>4 / 10</span>
+      </div>
+    </section>
+
+    <!-- Slide 5: 系統架構與實作原理 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2>四、系統架構與技術實作</h2>
+        <span class="slide-kicker">ARCHITECTURE</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="box box-blue">
+            <h3>index.html</h3>
+            <p>單頁三區塊切換（首頁 <code>home</code>／答題 <code>quiz</code>／結果 <code>result</code>），透過 <code>hidden</code> 屬性控制顯示。</p>
+          </div>
+          <div class="box box-amber">
+            <h3>style.css</h3>
+            <p>CSS Grid 與 <code>@media (max-width: 600px)</code> 手機 RWD，加上答對彈跳與答錯晃動動畫。</p>
+          </div>
+          <div class="box box-green">
+            <h3>script.js</h3>
+            <p>儲存 200 題 <code>QUESTIONS</code>、實作 Fisher-Yates 洗牌、<code>setInterval</code> 倒數、計分與狀態管理。</p>
+          </div>
+          <div class="box">
+            <h3>localStorage</h3>
+            <p>以 JSON 儲存前 10 名排行榜與訪客編號，免後端伺服器也能離線持久化保存紀錄。</p>
+          </div>
+        </div>
+        <div class="box">
+          <h3>🔍 關鍵程式邏輯重點</h3>
+          <ul>
+            <li><strong>選項洗牌不判錯：</strong>先將選項與 <code>isCorrect</code> 布林值綁定一起洗牌，再用 <code>findIndex</code> 找回新答案索引。</li>
+            <li><strong>防連點重複計分：</strong>進入 <code>handleAnswer</code> 先檢查 <code>state.answered</code>，立刻 <code>clearInterval</code> 並停用所有選項按鈕。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>知識王答題遊戲｜期末專題成果發表</span>
+        <span>5 / 10</span>
+      </div>
+    </section>
+
+    <!-- Slide 6: 使用 Antigravity 協作過程 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2>五、使用 Antigravity 的開發過程</h2>
+        <span class="slide-kicker">AI COLLABORATION</span>
+      </div>
+      <div class="slide-body">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">開發階段</th>
+              <th style="width: 44%;">我下的指令與需求規劃</th>
+              <th style="width: 38%;">AI 產出與系統檢查</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 規格定案與建置</strong></td>
+              <td>提供完整玩法規格與 40 題題庫，要求不改題目與答案、不自動跳題、難度只控秒數。</td>
+              <td>建立 <code>index.html</code>、<code>style.css</code>、<code>script.js</code>，並對照 DOM ID 與規則驗收。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 擴充題庫規模</strong></td>
+              <td>先請 AI 提出規劃並經過我確認後，將四大類別平均擴充至每類 50 題（共 200 題）。</td>
+              <td>新增 140 題並以腳本檢查無重複題目、無超界索引，平均分布 50 / 50 / 50 / 50。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 實測驗收除錯</strong></td>
+              <td>實際多局試玩後回報排行榜重複、匿名玩家撞名與無法辨識編號等問題。</td>
+              <td>與 AI 討論方案後實作去重、自動編號與本局高亮，並用模擬腳本跑完兩局驗證。</td>
+            </tr>
+            <tr>
+              <td><strong>4. 部署與發表準備</strong></td>
+              <td>補齊 <code>README.md</code>、推上 GitHub、啟用 GitHub Pages 並匯出 10 頁簡報 PDF。</td>
+              <td>產出線上公開網站與發表素材，確保任何人在任何裝置皆可開啟測試。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>知識王答題遊戲｜期末專題成果發表</span>
+        <span>6 / 10</span>
+      </div>
+    </section>
+
+    <!-- Slide 7: 我修改與除錯的地方 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2>六、我修改與除錯的地方（真實測試發現）</h2>
+        <span class="slide-kicker">DEBUGGING & REFINEMENT</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="box box-red">
+            <h3>🐛 問題 1：重玩狀態與檢查</h3>
+            <p><strong>發現：</strong>測試第二局重玩時擔心分數或結果欄位未徹底歸零。</p>
+            <p style="margin-top: 8px;"><strong>修正：</strong>強化 <code>startRound</code> 與 <code>playAgain</code>，同步重置所有得分與結果頁 DOM 顯示，並以腳本實測兩局歸零。</p>
+          </div>
+          <div class="box box-amber">
+            <h3>🐛 問題 2：同人玩多次洗榜</h3>
+            <p><strong>發現：</strong>同一位玩家連玩多局，排行榜會出現好幾筆相同名字。</p>
+            <p style="margin-top: 8px;"><strong>修正：</strong>新增 <code>dedupeLeaderboard</code>，依玩家名稱僅保留個人最高分一筆，重整也會自動清理舊重複資料。</p>
+          </div>
+          <div class="box box-green">
+            <h3>💡 問題 3：預設「玩家」撞名</h3>
+            <p><strong>發現：</strong>如果大家都不取名都叫「玩家」，合併最高分會互相覆蓋，且不知道自己是幾號。</p>
+            <p style="margin-top: 8px;"><strong>修正：</strong>留空改為自動編號 <code>玩家 1</code>、<code>玩家 2</code>…，並在首頁預告、答題頁顯示徽章、結果頁高亮「本局」。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>知識王答題遊戲｜期末專題成果發表</span>
+        <span>7 / 10</span>
+      </div>
+    </section>
+
+    <!-- Slide 8: 成品展示與現場 Demo 路線 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2>七、成品展示與現場 Demo 操作路線</h2>
+        <span class="slide-kicker">LIVE DEMO PLAN</span>
+      </div>
+      <div class="slide-body">
+        <div class="box box-blue">
+          <h3>🌐 現場打開網址：https://vikyeh.github.io/quiz-king/</h3>
+          <p>純靜態部署於 GitHub Pages（亦可本機離線雙擊 <code>index.html</code> 當備案，現場不因網路狀況卡關）。</p>
+        </div>
+        <div class="grid-2">
+          <div class="box">
+            <h3>🎬 現場操作 4 步示範</h3>
+            <ol>
+              <li>首頁展示名稱自動編號預告（<code>玩家 1</code>），選擇類別與難度開始。</li>
+              <li>快速答對 1–2 題，示範綠框回饋、速度加分與連勝進度條。</li>
+              <li>故意答錯或等秒數歸零，示範紅框鎖定、顯示正確答案與解說，手動按「下一題」。</li>
+              <li>快速結算看稱號與「本局」高亮排行榜，按「再玩一次」確認分數歸零與編號遞增。</li>
+            </ol>
+          </div>
+          <div class="quote-box">
+            <strong style="color:#fde047;">🗣️ 1 分鐘 Demo 重點講稿：</strong><br><br>
+            「我的專題是知識王答題遊戲。內建四大類共 200 題，玩家選好類別與難度後限時搶答，答越快、連勝越高分數越高，答錯或超時會立刻顯示正解與解說。結束後依答對題數給稱號並寫入前 10 名排行榜。我除了規劃計分規則，也在實測中主動發現並修正了同人洗榜與匿名玩家撞名問題。」
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>知識王答題遊戲｜期末專題成果發表</span>
+        <span>8 / 10</span>
+      </div>
+    </section>
+
+    <!-- Slide 9: 優缺點與未來改進 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2>八、優缺點、目前限制與未來改進</h2>
+        <span class="slide-kicker">PROS, LIMITS & ROADMAP</span>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="box box-green">
+            <h3>👍 目前優勢</h3>
+            <ul>
+              <li><strong>零後端依賴：</strong>純 HTML/CSS/JS，部署免費快速、離線也能單機 Demo。</li>
+              <li><strong>題庫扎實平衡：</strong>200 題四類平均分布，搭配選項洗牌耐玩度高。</li>
+              <li><strong>使用者體驗細緻：</strong>防連點、自動訪客編號、目前玩家高亮標記。</li>
+            </ul>
+          </div>
+          <div class="box box-amber">
+            <h3>⚠️ 已知限制</h3>
+            <ul>
+              <li><strong>單機排行榜：</strong>使用瀏覽器 <code>localStorage</code>，紀錄僅保存在目前使用的裝置與瀏覽器中，無法跨手機／電腦共享榜單。</li>
+              <li><strong>單人遊玩為主：</strong>尚未加入即時多人連線同步搶答。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="box box-blue">
+          <h3>🚀 未來改進方向</h3>
+          <p>結合先前學過的 <strong>Supabase 雲端資料庫</strong> 升級為跨裝置全班即時排行榜、加入「50/50 刪去錯誤選項」求助道具，以及開發即時雙人 PK 對戰模式。</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>知識王答題遊戲｜期末專題成果發表</span>
+        <span>9 / 10</span>
+      </div>
+    </section>
+
+    <!-- Slide 10: 心得反思與繳交資訊 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2>九、心得反思與作品資訊總覽</h2>
+        <span class="slide-kicker">REFLECTION & LINKS</span>
+      </div>
+      <div class="slide-body">
+        <div class="box">
+          <h3>💭 開發心得與反思</h3>
+          <ul>
+            <li><strong>先把規格寫清楚再讓 AI 寫：</strong>把「難度不篩題只控秒數」、「稱號依答對題數不依分數」講明確，AI 一次就能做出對的架構。</li>
+            <li><strong>不能只聽 AI 說完成了，要自己真正玩好幾局：</strong>「同人洗榜」、「未取名全撞在同一個『玩家』」、「玩家不知道自己是幾號」都是親手連玩好幾局才抓出來的細節。</li>
+          </ul>
+        </div>
+        <div class="grid-2">
+          <div class="box box-blue">
+            <h3>🔗 GitHub 專案倉庫</h3>
+            <p><code>https://github.com/VIKYEH/quiz-king</code></p>
+          </div>
+          <div class="box box-green">
+            <h3>🌐 線上公開遊玩網址</h3>
+            <p><code>https://vikyeh.github.io/quiz-king/</code></p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>知識王答題遊戲｜感謝聆聽與指教</span>
+        <span>10 / 10</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

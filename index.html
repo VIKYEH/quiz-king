@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知識王答題遊戲</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge">QUIZ KING</span>
+        <h1>👑 知識王答題遊戲</h1>
+      </div>
+      <p class="subtitle">限時挑戰腦力極限，答題兼學小知識！</p>
+    </header>
+
+    <main>
+      <!-- 首頁畫面 -->
+      <section id="home-screen" class="card screen">
+        <h2>準備開始挑戰</h2>
+        <form id="start-form" class="setup-form">
+          <div class="form-group">
+            <label for="player-name">玩家名稱（空白將自動編號為「玩家 1、玩家 2…」）</label>
+            <input
+              id="player-name"
+              type="text"
+              maxlength="20"
+              placeholder="輸入你的暱稱（可留空）"
+            >
+            <p id="guest-preview" class="field-hint"></p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="category-select">題目類別</label>
+              <select id="category-select">
+                <option value="綜合">綜合（200 題隨機抽 10 題）</option>
+                <option value="生活常識">生活常識</option>
+                <option value="歷史地理">歷史地理</option>
+                <option value="科學">科學</option>
+                <option value="娛樂">娛樂</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="difficulty-select">難度選擇（決定每題秒數）</label>
+              <select id="difficulty-select">
+                <option value="簡單">簡單（每題 20 秒）</option>
+                <option value="普通" selected>普通（每題 15 秒）</option>
+                <option value="困難">困難（每題 10 秒）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rules-summary">
+            <h3>計分與稱號規則</h3>
+            <ul>
+              <li>每局固定 <strong>10 題</strong>，選項順序每局隨機洗牌</li>
+              <li>答對基本分 <strong>+100 分</strong> ＋ 剩餘秒數 × <strong>10 分</strong></li>
+              <li>連續答對第 3 題起，每題額外連勝加成 <strong>+50 分</strong>；答錯或超時歸零</li>
+              <li>稱號判定：8–10 題 <strong>知識王</strong>｜5–7 題 <strong>知識達人</strong>｜0–4 題 <strong>知識新手</strong></li>
+            </ul>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg">🚀 開始挑戰</button>
+        </form>
+
+        <div class="leaderboard-box">
+          <div class="leaderboard-header">
+            <h3>🏆 知識王排行榜（前 10 名）</h3>
+            <button type="button" id="clear-leaderboard-btn" class="btn btn-ghost btn-sm">清除紀錄</button>
+          </div>
+          <ol id="home-leaderboard-list" class="leaderboard-list"></ol>
+          <p id="home-leaderboard-empty" class="empty-hint">目前還沒有挑戰紀錄，快來搶下第一名！</p>
+        </div>
+      </section>
+
+      <!-- 答題畫面 -->
+      <section id="quiz-screen" class="card screen" hidden>
+        <div class="hud">
+          <div class="hud-item">
+            <span class="hud-label">題號</span>
+            <strong id="question-progress">1 / 10</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">目前分數</span>
+            <strong id="current-score">0</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">連勝</span>
+            <strong id="current-streak">0 🔥</strong>
+          </div>
+          <div class="hud-item timer-box">
+            <span class="hud-label">剩餘秒數</span>
+            <strong id="timer-text">15s</strong>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-label="答題進度">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+
+        <div class="timer-track" aria-label="倒數計時條">
+          <div id="timer-bar" class="timer-fill"></div>
+        </div>
+
+        <div class="question-meta">
+          <span id="quiz-player-badge" class="pill pill-player">👤 玩家</span>
+          <span id="question-category" class="pill">類別</span>
+          <span id="question-difficulty" class="pill pill-outline">難度</span>
+        </div>
+
+        <h2 id="question-text" class="question-title">題目載入中...</h2>
+
+        <div id="options-container" class="options-grid"></div>
+
+        <div id="feedback-box" class="feedback-box" hidden>
+          <p id="feedback-title" class="feedback-title"></p>
+          <p id="feedback-explanation" class="feedback-explanation"></p>
+          <button type="button" id="next-btn" class="btn btn-primary">下一題 ➡️</button>
+        </div>
+      </section>
+
+      <!-- 結果畫面 -->
+      <section id="result-screen" class="card screen" hidden>
+        <div class="result-hero">
+          <p class="result-subtitle">挑戰完成！<span id="result-player"></span></p>
+          <div id="result-title-badge" class="title-badge">知識達人</div>
+          <p class="final-score-wrap">總分 <strong id="result-score">0</strong> 分</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">答對題數</span>
+            <strong id="result-correct">0 / 10</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">正確率</span>
+            <strong id="result-accuracy">0%</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">最高連勝</span>
+            <strong id="result-max-streak">0 題</strong>
+          </div>
+        </div>
+
+        <div class="leaderboard-box">
+          <h3>🏆 排行榜前 10 名</h3>
+          <ol id="result-leaderboard-list" class="leaderboard-list"></ol>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="play-again-btn" class="btn btn-primary btn-lg">🔄 再玩一次</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

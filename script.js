@@ -499,11 +499,11 @@
     }
   }
 
-  // 稱號依答對題數判定：8-10 聰明大師、5-7 知識達人、0-4 知識新手
+  // 稱號依答對題數判定：8-10 金腦袋、5-7 有腦袋、0-4 膝蓋
   function getTitleByCorrectCount(correctCount) {
-    if (correctCount >= 8) return "👑 聰明大師";
-    if (correctCount >= 5) return "🌟 知識達人";
-    return "🌱 知識新手";
+    if (correctCount >= 8) return "👑 金腦袋";
+    if (correctCount >= 5) return "🧠 有腦袋";
+    return "🦵 膝蓋";
   }
 
   // 每位玩家僅保留最高分的一筆紀錄，依分數由高到低取前 10 名

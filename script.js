@@ -18,6 +18,7 @@
   const GUEST_SEQ_KEY = "quiz_king_guest_seq_v1";
   const SESSION_GUEST_KEY = "quiz_king_session_guest_v1";
   const SEEN_QUESTIONS_KEY = "quiz_king_seen_questions_v1";
+  const LAST_ROUND_KEY = "quiz_king_last_round_v1";
   const MAX_LEADERBOARD = 10;
   const OPTION_LABELS = ["A", "B", "C", "D"];
 
@@ -31,6 +32,7 @@
     switchGuestBtn: document.getElementById("switch-guest-btn"),
     categorySelect: document.getElementById("category-select"),
     difficultySelect: document.getElementById("difficulty-select"),
+    seenProgress: document.getElementById("seen-progress"),
     clearLeaderboardBtn: document.getElementById("clear-leaderboard-btn"),
     homeLeaderboardList: document.getElementById("home-leaderboard-list"),
     homeLeaderboardEmpty: document.getElementById("home-leaderboard-empty"),
@@ -65,6 +67,35 @@
   let guestSeqFallback = 0;
   let currentGuestFallback = "";
   let seenFallback = new Set();
+  let lastRoundFallback = new Set();
+
+  function readLastRoundQuestions() {
+    try {
+      const raw = localStorage.getItem(LAST_ROUND_KEY);
+      const parsed = JSON.parse(raw || "[]");
+      if (Array.isArray(parsed)) {
+        lastRoundFallback = new Set(parsed);
+        return new Set(parsed);
+      }
+      return new Set();
+    } catch (err) {
+      return new Set(lastRoundFallback);
+    }
+  }
+
+  function saveLastRoundQuestions(questions) {
+    const list = questions.map((q) => q.question);
+    lastRoundFallback = new Set(list);
+    try {
+      localStorage.setItem(LAST_ROUND_KEY, JSON.stringify(list));
+    } catch (err) {}
+  }
+
+  function updateSeenProgress() {
+    if (!els.seenProgress) return;
+    const seenCount = readSeenQuestions().size;
+    els.seenProgress.textContent = `已挑戰進度：${seenCount} / ${QUESTIONS.length} 題（優先出未作答過的新題）`;
+  }
 
   function readSeenQuestions() {
     try {
@@ -87,12 +118,18 @@
     } catch (err) {}
   }
 
-  function drawFromPool(pool, count, seenSet, alreadyChosenSet) {
+  function drawFromPool(pool, count, seenSet, alreadyChosenSet, lastRoundSet) {
     const candidates = pool.filter((q) => !alreadyChosenSet.has(q));
-    const unseen = shuffle(candidates.filter((q) => !seenSet.has(q.question)));
+    const unseen = shuffle(
+      candidates.filter((q) => !seenSet.has(q.question) && !lastRoundSet.has(q.question))
+    );
+    const unseenFallback =
+      unseen.length >= count
+        ? unseen
+        : unseen.concat(shuffle(candidates.filter((q) => !seenSet.has(q.question) && lastRoundSet.has(q.question))));
 
-    if (unseen.length >= count) {
-      const picked = unseen.slice(0, count);
+    if (unseenFallback.length >= count) {
+      const picked = unseenFallback.slice(0, count);
       for (const q of picked) {
         seenSet.add(q.question);
         alreadyChosenSet.add(q);
@@ -100,8 +137,8 @@
       return picked;
     }
 
-    // 未出過題目不足時，先取完剩餘未出過的，再只重置此題池的已出紀錄補足
-    const picked = unseen.slice();
+    // 未出過題目不足時，先取完剩餘未出過的，再重置此題池（優先避開上一局才剛出過的題目）
+    const picked = unseenFallback.slice();
     for (const q of picked) {
       alreadyChosenSet.add(q);
     }
@@ -109,7 +146,9 @@
       seenSet.delete(q.question);
     }
 
-    const remaining = shuffle(pool.filter((q) => !alreadyChosenSet.has(q)));
+    const notLastRound = shuffle(pool.filter((q) => !alreadyChosenSet.has(q) && !lastRoundSet.has(q.question)));
+    const fromLastRound = shuffle(pool.filter((q) => !alreadyChosenSet.has(q) && lastRoundSet.has(q.question)));
+    const remaining = notLastRound.concat(fromLastRound);
     const extra = remaining.slice(0, count - picked.length);
     for (const q of extra) {
       alreadyChosenSet.add(q);
@@ -251,6 +290,7 @@
         : QUESTIONS.filter((q) => q.category === category);
 
     const seenSet = readSeenQuestions();
+    const lastRoundSet = readLastRoundQuestions();
     const chosenSet = new Set();
     let selected;
 
@@ -264,18 +304,19 @@
 
       for (const { level, count } of quotas) {
         const subPool = source.filter((q) => q.difficulty === level);
-        chosen.push(...drawFromPool(subPool, count, seenSet, chosenSet));
+        chosen.push(...drawFromPool(subPool, count, seenSet, chosenSet, lastRoundSet));
       }
 
       if (chosen.length < QUESTIONS_PER_ROUND) {
-        chosen.push(...drawFromPool(source, QUESTIONS_PER_ROUND - chosen.length, seenSet, chosenSet));
+        chosen.push(...drawFromPool(source, QUESTIONS_PER_ROUND - chosen.length, seenSet, chosenSet, lastRoundSet));
       }
       selected = shuffle(chosen);
     } else {
-      selected = drawFromPool(source, QUESTIONS_PER_ROUND, seenSet, chosenSet);
+      selected = drawFromPool(source, QUESTIONS_PER_ROUND, seenSet, chosenSet, lastRoundSet);
     }
 
     saveSeenQuestions(seenSet);
+    saveLastRoundQuestions(selected);
 
     return selected.map((q) => {
       const taggedOptions = q.options.map((text, idx) => ({
@@ -612,6 +653,7 @@
     els.resultMaxStreak.textContent = "0 題";
     renderLeaderboard(els.homeLeaderboardList, els.homeLeaderboardEmpty, readLeaderboard());
     updateGuestPreview();
+    updateSeenProgress();
     showScreen("home");
   }
 
@@ -625,5 +667,6 @@
 
   renderLeaderboard(els.homeLeaderboardList, els.homeLeaderboardEmpty, readLeaderboard());
   updateGuestPreview();
+  updateSeenProgress();
   showScreen("home");
 })();

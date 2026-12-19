@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>聰明大挑戰</title>
-  <link rel="stylesheet" href="style.css?v=20261220h">
+  <link rel="stylesheet" href="style.css?v=20261220i">
 </head>
 <body>
   <div class="app-shell">
@@ -19,6 +19,28 @@
     <main>
       <!-- 首頁畫面 -->
       <section id="home-screen" class="card screen">
+        <div class="cloud-auth-bar" id="cloud-auth-bar">
+          <div class="cloud-auth-summary">
+            <span id="cloud-auth-status" class="cloud-status-text">🌐 試玩模式：可自由遊玩並比對雲端榜（登入後才會上傳成績）</span>
+            <div class="cloud-auth-actions">
+              <button type="button" id="toggle-auth-btn" class="btn btn-secondary btn-sm">🔐 登入 / 註冊上雲端榜</button>
+              <button type="button" id="logout-btn" class="btn btn-ghost btn-sm" hidden>登出</button>
+            </div>
+          </div>
+          <form id="cloud-auth-form" class="cloud-auth-form" hidden>
+            <div class="auth-inputs">
+              <input id="auth-email" type="email" autocomplete="email" placeholder="輸入 Email（例：name@gms.ndhu.edu.tw）" required>
+              <input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="密碼（至少 6 碼）" required>
+            </div>
+            <div class="auth-buttons">
+              <button type="submit" id="auth-login-btn" class="btn btn-primary btn-sm">登入帳號</button>
+              <button type="button" id="auth-signup-btn" class="btn btn-secondary btn-sm">註冊新帳號</button>
+              <button type="button" id="auth-cancel-btn" class="btn btn-ghost btn-sm">收起</button>
+            </div>
+            <p id="auth-message" class="field-hint auth-message" hidden></p>
+          </form>
+        </div>
+
         <h2>準備開始挑戰</h2>
         <form id="start-form" class="setup-form">
           <div class="form-group">
@@ -79,9 +101,19 @@
 
         <div class="leaderboard-box">
           <div class="leaderboard-header">
-            <h3>🏆 聰明大挑戰排行榜（前 10 名）</h3>
-            <button type="button" id="clear-leaderboard-btn" class="btn btn-ghost btn-sm">清除紀錄</button>
+            <div class="leaderboard-title-group">
+              <h3 id="home-leaderboard-title">🏆 全班雲端共享排行榜（前 10 名）</h3>
+              <div class="tab-group" role="tablist" aria-label="排行榜來源切換">
+                <button type="button" id="home-tab-cloud" class="tab-btn is-active" data-board="cloud">🌐 雲端共享榜</button>
+                <button type="button" id="home-tab-local" class="tab-btn" data-board="local">💻 本機試玩榜</button>
+              </div>
+            </div>
+            <div class="leaderboard-header-actions">
+              <button type="button" id="refresh-cloud-btn" class="btn btn-ghost btn-sm">🔄 重新整理</button>
+              <button type="button" id="clear-leaderboard-btn" class="btn btn-ghost btn-sm" hidden>清除本機紀錄</button>
+            </div>
           </div>
+          <p id="home-leaderboard-note" class="empty-hint"></p>
           <ol id="home-leaderboard-list" class="leaderboard-list"></ol>
           <p id="home-leaderboard-empty" class="empty-hint">目前還沒有挑戰紀錄，快來搶下第一名！</p>
         </div>
@@ -156,8 +188,36 @@
           </div>
         </div>
 
+        <div id="cloud-compare-box" class="cloud-compare-box">
+          <p id="cloud-compare-text" class="cloud-compare-text">正在比對全班雲端排行榜...</p>
+          <div id="result-auth-cta" class="result-auth-cta" hidden>
+            <button type="button" id="result-open-auth-btn" class="btn btn-primary btn-sm">🔐 登入帳號並將本局成績登錄雲端榜</button>
+          </div>
+          <form id="result-auth-form" class="cloud-auth-form" hidden>
+            <div class="auth-inputs">
+              <input id="result-auth-email" type="email" autocomplete="email" placeholder="輸入 Email" required>
+              <input id="result-auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="密碼（至少 6 碼）" required>
+            </div>
+            <div class="auth-buttons">
+              <button type="submit" id="result-auth-login-btn" class="btn btn-primary btn-sm">登入並上傳本局成績</button>
+              <button type="button" id="result-auth-signup-btn" class="btn btn-secondary btn-sm">註冊帳號</button>
+              <button type="button" id="result-auth-cancel-btn" class="btn btn-ghost btn-sm">取消</button>
+            </div>
+            <p id="result-auth-message" class="field-hint auth-message" hidden></p>
+          </form>
+        </div>
+
         <div class="leaderboard-box">
-          <h3>🏆 排行榜前 10 名</h3>
+          <div class="leaderboard-header">
+            <div class="leaderboard-title-group">
+              <h3 id="result-leaderboard-title">🏆 全班雲端共享排行榜（前 10 名）</h3>
+              <div class="tab-group" role="tablist" aria-label="結果頁排行榜來源切換">
+                <button type="button" id="result-tab-cloud" class="tab-btn is-active" data-board="cloud">🌐 雲端共享榜</button>
+                <button type="button" id="result-tab-local" class="tab-btn" data-board="local">💻 本機試玩榜</button>
+              </div>
+            </div>
+          </div>
+          <p id="result-leaderboard-note" class="empty-hint"></p>
           <ol id="result-leaderboard-list" class="leaderboard-list"></ol>
         </div>
 
@@ -170,6 +230,6 @@
   </div>
 
   <script src="questions.js?v=20261220h"></script>
-  <script src="script.js?v=20261220h"></script>
+  <script src="script.js?v=20261220i"></script>
 </body>
 </html>

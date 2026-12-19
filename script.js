@@ -19,13 +19,27 @@
   const SESSION_GUEST_KEY = "quiz_king_session_guest_v1";
   const SEEN_QUESTIONS_KEY = "quiz_king_seen_questions_v1";
   const LAST_ROUND_KEY = "quiz_king_last_round_v1";
+  const SUPABASE_AUTH_KEY = "quiz_king_supabase_auth_v1";
+  const SUPABASE_URL = "https://uwixdqmzvwghllccmnjl.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1EFu8LrWP0aAvZQpkI7dGg_rUHXVXPx";
   const MAX_LEADERBOARD = 10;
+  const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
 
   const els = {
     homeScreen: document.getElementById("home-screen"),
     quizScreen: document.getElementById("quiz-screen"),
     resultScreen: document.getElementById("result-screen"),
+    cloudAuthStatus: document.getElementById("cloud-auth-status"),
+    toggleAuthBtn: document.getElementById("toggle-auth-btn"),
+    logoutBtn: document.getElementById("logout-btn"),
+    cloudAuthForm: document.getElementById("cloud-auth-form"),
+    authEmail: document.getElementById("auth-email"),
+    authPassword: document.getElementById("auth-password"),
+    authLoginBtn: document.getElementById("auth-login-btn"),
+    authSignupBtn: document.getElementById("auth-signup-btn"),
+    authCancelBtn: document.getElementById("auth-cancel-btn"),
+    authMessage: document.getElementById("auth-message"),
     startForm: document.getElementById("start-form"),
     playerName: document.getElementById("player-name"),
     guestPreview: document.getElementById("guest-preview"),
@@ -33,6 +47,11 @@
     categorySelect: document.getElementById("category-select"),
     difficultySelect: document.getElementById("difficulty-select"),
     seenProgress: document.getElementById("seen-progress"),
+    homeLeaderboardTitle: document.getElementById("home-leaderboard-title"),
+    homeTabCloud: document.getElementById("home-tab-cloud"),
+    homeTabLocal: document.getElementById("home-tab-local"),
+    refreshCloudBtn: document.getElementById("refresh-cloud-btn"),
+    homeLeaderboardNote: document.getElementById("home-leaderboard-note"),
     clearLeaderboardBtn: document.getElementById("clear-leaderboard-btn"),
     homeLeaderboardList: document.getElementById("home-leaderboard-list"),
     homeLeaderboardEmpty: document.getElementById("home-leaderboard-empty"),
@@ -58,6 +77,21 @@
     resultCorrect: document.getElementById("result-correct"),
     resultAccuracy: document.getElementById("result-accuracy"),
     resultMaxStreak: document.getElementById("result-max-streak"),
+    cloudCompareBox: document.getElementById("cloud-compare-box"),
+    cloudCompareText: document.getElementById("cloud-compare-text"),
+    resultAuthCta: document.getElementById("result-auth-cta"),
+    resultOpenAuthBtn: document.getElementById("result-open-auth-btn"),
+    resultAuthForm: document.getElementById("result-auth-form"),
+    resultAuthEmail: document.getElementById("result-auth-email"),
+    resultAuthPassword: document.getElementById("result-auth-password"),
+    resultAuthLoginBtn: document.getElementById("result-auth-login-btn"),
+    resultAuthSignupBtn: document.getElementById("result-auth-signup-btn"),
+    resultAuthCancelBtn: document.getElementById("result-auth-cancel-btn"),
+    resultAuthMessage: document.getElementById("result-auth-message"),
+    resultLeaderboardTitle: document.getElementById("result-leaderboard-title"),
+    resultTabCloud: document.getElementById("result-tab-cloud"),
+    resultTabLocal: document.getElementById("result-tab-local"),
+    resultLeaderboardNote: document.getElementById("result-leaderboard-note"),
     resultLeaderboardList: document.getElementById("result-leaderboard-list"),
     playAgainBtn: document.getElementById("play-again-btn"),
     switchPlayerResultBtn: document.getElementById("switch-player-result-btn")
@@ -68,6 +102,271 @@
   let currentGuestFallback = "";
   let seenFallback = new Set();
   let lastRoundFallback = new Set();
+  let cloudEntries = [];
+  let cloudLoadError = "";
+  let cloudLoading = false;
+  let homeBoardMode = "cloud";
+  let resultBoardMode = "cloud";
+  let lastCloudRoundEntry = null;
+  let pendingCloudUpload = false;
+  let authSessionFallback = null;
+
+  function canUseFetch() {
+    return typeof fetch === "function";
+  }
+
+  function readAuthSession() {
+    try {
+      const raw = localStorage.getItem(SUPABASE_AUTH_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.access_token && parsed.user && parsed.user.id) {
+          authSessionFallback = parsed;
+          return parsed;
+        }
+      }
+    } catch (err) {}
+    return authSessionFallback;
+  }
+
+  function saveAuthSession(data) {
+    if (!data || !data.access_token || !data.user || !data.user.id) {
+      authSessionFallback = null;
+      try {
+        localStorage.removeItem(SUPABASE_AUTH_KEY);
+      } catch (err) {}
+      return null;
+    }
+    const expiresAt =
+      typeof data.expires_at === "number"
+        ? data.expires_at
+        : Math.floor(Date.now() / 1000) + (Number(data.expires_in) || 3600);
+    const session = {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token || "",
+      expires_at: expiresAt,
+      user: {
+        id: data.user.id,
+        email: data.user.email || ""
+      }
+    };
+    authSessionFallback = session;
+    try {
+      localStorage.setItem(SUPABASE_AUTH_KEY, JSON.stringify(session));
+    } catch (err) {}
+    return session;
+  }
+
+  function clearAuthSession() {
+    saveAuthSession(null);
+  }
+
+  function getDefaultAccountDisplayName(email) {
+    const prefix = String(email || "").split("@")[0].trim();
+    return (prefix || "雲端玩家").slice(0, 20);
+  }
+
+  function translateAuthError(message) {
+    const msg = String(message || "");
+    if (/Invalid login credentials/i.test(msg)) return "Email 或密碼錯誤，請再確認一次。";
+    if (/Email not confirmed/i.test(msg)) return "此帳號尚未完成信箱驗證，請先到信箱點擊確認信。";
+    if (/User already registered|already been registered/i.test(msg)) return "這個 Email 已經註冊過，請直接按「登入」。";
+    if (/Password should be at least/i.test(msg)) return "密碼長度至少需要 6 個字元。";
+    if (/Unable to validate email address|invalid format/i.test(msg)) return "Email 格式不正確，請重新輸入。";
+    if (/rate limit|too many requests/i.test(msg)) return "操作太頻繁，請稍候再試一次。";
+    return msg || "連線失敗，請檢查網路後重試。";
+  }
+
+  async function supabaseRequest(path, options) {
+    if (!canUseFetch()) throw new Error("fetch unavailable");
+    const opts = options || {};
+    const headers = Object.assign({ apikey: SUPABASE_PUBLISHABLE_KEY }, opts.headers || {});
+    if (opts.accessToken) {
+      headers.Authorization = `Bearer ${opts.accessToken}`;
+    }
+    const resp = await fetch(`${SUPABASE_URL}${path}`, {
+      method: opts.method || "GET",
+      headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    });
+    const text = await resp.text();
+    let json = null;
+    try {
+      json = text ? JSON.parse(text) : null;
+    } catch (err) {}
+    if (!resp.ok) {
+      const errMsg = (json && (json.msg || json.error_description || json.message || json.error)) || `HTTP ${resp.status}`;
+      const err = new Error(errMsg);
+      err.status = resp.status;
+      err.payload = json;
+      throw err;
+    }
+    return json;
+  }
+
+  async function ensureValidSession() {
+    const session = readAuthSession();
+    if (!session) return null;
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (session.expires_at && session.expires_at - nowSec > 60) {
+      return session;
+    }
+    if (!session.refresh_token || !canUseFetch()) {
+      return session;
+    }
+    try {
+      const refreshed = await supabaseRequest("/auth/v1/token?grant_type=refresh_token", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: { refresh_token: session.refresh_token }
+      });
+      return saveAuthSession(refreshed) || null;
+    } catch (err) {
+      clearAuthSession();
+      updateAuthUI();
+      return null;
+    }
+  }
+
+  async function signInWithEmail(email, password) {
+    const data = await supabaseRequest("/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: { email, password }
+    });
+    return saveAuthSession(data);
+  }
+
+  async function signUpWithEmail(email, password) {
+    const data = await supabaseRequest("/auth/v1/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: { email, password }
+    });
+    if (data && data.access_token) {
+      return { session: saveAuthSession(data), needsEmailConfirm: false };
+    }
+    return { session: null, needsEmailConfirm: true };
+  }
+
+  async function logoutCloudAccount() {
+    const session = readAuthSession();
+    clearAuthSession();
+    if (session && session.access_token && canUseFetch()) {
+      try {
+        await supabaseRequest("/auth/v1/logout", {
+          method: "POST",
+          accessToken: session.access_token
+        });
+      } catch (err) {}
+    }
+    updateAuthUI();
+    updateGuestPreview();
+    renderAllLeaderboards();
+    if (els.resultScreen && !els.resultScreen.hidden && lastCloudRoundEntry) {
+      updateCloudComparisonUI(lastCloudRoundEntry, null);
+    }
+  }
+
+  async function fetchCloudLeaderboard() {
+    if (!canUseFetch()) return cloudEntries;
+    cloudLoading = true;
+    cloudLoadError = "";
+    renderAllLeaderboards();
+    try {
+      const rows = await supabaseRequest(
+        `/rest/v1/quiz_leaderboard?select=user_id,player_name,score,category,difficulty,updated_at&order=score.desc,updated_at.asc&limit=${CLOUD_FETCH_LIMIT}`
+      );
+      cloudEntries = Array.isArray(rows)
+        ? rows.map((row) => ({
+            user_id: row.user_id,
+            name: String(row.player_name || "玩家").trim() || "玩家",
+            score: Number(row.score) || 0,
+            category: row.category || "綜合",
+            difficulty: row.difficulty || "普通",
+            updated_at: row.updated_at || ""
+          }))
+        : [];
+    } catch (err) {
+      cloudLoadError = err && err.message ? err.message : "無法連線雲端排行榜";
+    } finally {
+      cloudLoading = false;
+      renderAllLeaderboards();
+    }
+    return cloudEntries;
+  }
+
+  async function uploadScoreToCloud(entry) {
+    let session = await ensureValidSession();
+    if (!session) return { uploaded: false, reason: "unauthenticated" };
+
+    const rawName = String(entry.name || "").trim();
+    const uploadName = (
+      !rawName || /^玩家\s*\d+$/.test(rawName)
+        ? getDefaultAccountDisplayName(session.user.email)
+        : rawName
+    ).slice(0, 20);
+
+    const payload = {
+      user_id: session.user.id,
+      player_name: uploadName,
+      score: Math.max(0, Math.min(3400, Math.round(Number(entry.score) || 0))),
+      category: entry.category || "綜合",
+      difficulty: entry.difficulty || "普通"
+    };
+
+    const doUpsert = (token) =>
+      supabaseRequest("/rest/v1/quiz_leaderboard?on_conflict=user_id", {
+        method: "POST",
+        accessToken: token,
+        headers: {
+          "Content-Type": "application/json",
+          Prefer: "resolution=merge-duplicates,return=representation"
+        },
+        body: payload
+      });
+
+    let rows;
+    try {
+      rows = await doUpsert(session.access_token);
+    } catch (err) {
+      if (err && err.status === 401) {
+        session = await ensureValidSession();
+        if (session) {
+          rows = await doUpsert(session.access_token);
+        } else {
+          throw err;
+        }
+      } else {
+        throw err;
+      }
+    }
+
+    const savedRow = Array.isArray(rows) && rows[0] ? rows[0] : payload;
+    await fetchCloudLeaderboard();
+    return { uploaded: true, session, savedRow };
+  }
+
+  function showAuthFeedback(el, msg, isError) {
+    if (!el) return;
+    el.textContent = msg || "";
+    el.hidden = !msg;
+    if (el.classList) {
+      el.classList.toggle("is-error", Boolean(isError));
+    }
+  }
+
+  function updateAuthUI() {
+    const session = readAuthSession();
+    if (els.cloudAuthStatus) {
+      els.cloudAuthStatus.textContent = session
+        ? `✅ 已登入雲端帳號：${session.user.email || session.user.id}（1 帳號限 1 席次，自動上傳個人最高分）`
+        : "🌐 試玩模式：免登入即可開玩並比對雲端榜（登入帳號後才會寫入全班雲端榜）";
+    }
+    if (els.toggleAuthBtn) els.toggleAuthBtn.hidden = Boolean(session);
+    if (els.logoutBtn) els.logoutBtn.hidden = !session;
+    if (session && els.cloudAuthForm) els.cloudAuthForm.hidden = true;
+  }
 
   function readLastRoundQuestions() {
     try {
@@ -234,16 +533,26 @@
   function updateGuestPreview() {
     if (!els.guestPreview) return;
     const raw = els.playerName.value.trim();
+    const session = readAuthSession();
     const activeGuest = readSessionGuest();
 
+    if (session) {
+      const display = raw || getDefaultAccountDisplayName(session.user.email);
+      els.guestPreview.textContent = raw
+        ? `將以「${display}」身分開始並同步至你的雲端帳號（1 帳號只保留最高分）`
+        : `未填暱稱將預設使用「${display}」上雲端榜（1 帳號只保留最高分）`;
+      if (els.switchGuestBtn) els.switchGuestBtn.hidden = true;
+      return;
+    }
+
     if (raw) {
-      els.guestPreview.textContent = `將以「${raw}」身分開始（同名只保留最高分）`;
+      els.guestPreview.textContent = `將以「${raw}」身分在本機試玩（同名只保留最高分，不上傳雲端榜）`;
       if (els.switchGuestBtn) els.switchGuestBtn.hidden = true;
     } else if (activeGuest) {
-      els.guestPreview.textContent = `未填名稱將沿用「${activeGuest}」繼續挑戰（連玩不霸榜）`;
+      els.guestPreview.textContent = `未填名稱將沿用「${activeGuest}」在本機試玩（可比對雲端榜）`;
       if (els.switchGuestBtn) els.switchGuestBtn.hidden = false;
     } else {
-      els.guestPreview.textContent = `未填名稱將以「玩家 ${peekNextGuestNumber()}」身分開始`;
+      els.guestPreview.textContent = `未填名稱將以「玩家 ${peekNextGuestNumber()}」身分在本機試玩`;
       if (els.switchGuestBtn) els.switchGuestBtn.hidden = true;
     }
   }
@@ -339,8 +648,10 @@
     if (event) event.preventDefault();
     stopTimer();
 
+    const session = readAuthSession();
     const rawName = els.playerName.value.trim();
-    const playerName = rawName || getOrAssignGuestName();
+    const playerName =
+      rawName || (session ? getDefaultAccountDisplayName(session.user.email) : getOrAssignGuestName());
     const category = els.categorySelect.value;
     const difficulty = els.difficultySelect.value;
     const timeLimit = DIFFICULTY_SECONDS[difficulty] || DIFFICULTY_SECONDS["普通"];
@@ -549,12 +860,15 @@
     return top10;
   }
 
-  function renderLeaderboard(listEl, emptyEl, entries, highlightName) {
+  function renderLeaderboard(listEl, emptyEl, entries, highlightName, highlightUserId, tagLabel) {
+    if (!listEl) return;
     listEl.replaceChildren();
     if (emptyEl) emptyEl.hidden = entries.length > 0;
 
     entries.forEach((entry, idx) => {
-      const isCurrent = Boolean(highlightName && entry.name === highlightName);
+      const isCurrent = highlightUserId
+        ? entry.user_id === highlightUserId
+        : Boolean(highlightName && entry.name === highlightName);
       const li = document.createElement("li");
       li.className = isCurrent ? "leaderboard-item is-current" : "leaderboard-item";
 
@@ -571,7 +885,7 @@
       if (isCurrent) {
         const badge = document.createElement("span");
         badge.className = "current-tag";
-        badge.textContent = "本局";
+        badge.textContent = tagLabel || "本局";
         name.appendChild(badge);
       }
 
@@ -590,6 +904,178 @@
     });
   }
 
+  function renderBoardView(opts) {
+    const {
+      mode,
+      tabCloud,
+      tabLocal,
+      titleEl,
+      noteEl,
+      listEl,
+      emptyEl,
+      highlightLocalName,
+      session
+    } = opts;
+    if (tabCloud && tabCloud.classList) tabCloud.classList.toggle("is-active", mode === "cloud");
+    if (tabLocal && tabLocal.classList) tabLocal.classList.toggle("is-active", mode === "local");
+
+    if (mode === "cloud" && canUseFetch()) {
+      if (titleEl) titleEl.textContent = "🏆 全班雲端共享排行榜（前 10 名）";
+      if (noteEl) {
+        if (cloudLoading && cloudEntries.length === 0) {
+          noteEl.textContent = "正在載入最新雲端排行榜...";
+        } else if (cloudLoadError) {
+          noteEl.textContent = `⚠️ 暫時無法連線雲端榜（${cloudLoadError}），可切換查看本機試玩榜`;
+        } else if (cloudEntries.length > 0) {
+          noteEl.textContent = `目前共 ${cloudEntries.length} 位帳號上榜（每人限 1 席次，只留最高分）`;
+        } else {
+          noteEl.textContent = "";
+        }
+      }
+      renderLeaderboard(
+        listEl,
+        emptyEl,
+        cloudEntries.slice(0, MAX_LEADERBOARD),
+        null,
+        session ? session.user.id : "__none__",
+        "你"
+      );
+      return;
+    }
+
+    if (titleEl) {
+      titleEl.textContent = canUseFetch()
+        ? "🏆 本機試玩排行榜（前 10 名，僅此裝置）"
+        : "🏆 排行榜前 10 名";
+    }
+    if (noteEl) {
+      noteEl.textContent = canUseFetch() ? "僅記錄目前瀏覽器的試玩與挑戰分數，不會上傳雲端。" : "";
+    }
+    renderLeaderboard(listEl, emptyEl, readLeaderboard(), highlightLocalName, null, "本局");
+  }
+
+  function renderAllLeaderboards() {
+    const session = readAuthSession();
+    const useCloudHome = homeBoardMode === "cloud" && canUseFetch();
+    if (els.refreshCloudBtn) els.refreshCloudBtn.hidden = !useCloudHome;
+    if (els.clearLeaderboardBtn) els.clearLeaderboardBtn.hidden = useCloudHome;
+
+    renderBoardView({
+      mode: homeBoardMode,
+      tabCloud: els.homeTabCloud,
+      tabLocal: els.homeTabLocal,
+      titleEl: els.homeLeaderboardTitle,
+      noteEl: els.homeLeaderboardNote,
+      listEl: els.homeLeaderboardList,
+      emptyEl: els.homeLeaderboardEmpty,
+      highlightLocalName: null,
+      session
+    });
+
+    if (els.resultLeaderboardList) {
+      renderBoardView({
+        mode: resultBoardMode,
+        tabCloud: els.resultTabCloud,
+        tabLocal: els.resultTabLocal,
+        titleEl: els.resultLeaderboardTitle,
+        noteEl: els.resultLeaderboardNote,
+        listEl: els.resultLeaderboardList,
+        emptyEl: null,
+        highlightLocalName: state.playerName,
+        session
+      });
+    }
+  }
+
+  function computeVirtualCloudRank(score, entries) {
+    return entries.filter((item) => item.score > score).length + 1;
+  }
+
+  function updateCloudComparisonUI(roundEntry, uploadResult, uploadError) {
+    if (!els.cloudCompareBox || !els.cloudCompareText) return;
+    if (!canUseFetch()) {
+      els.cloudCompareBox.hidden = true;
+      return;
+    }
+    els.cloudCompareBox.hidden = false;
+    const session = readAuthSession();
+
+    if (session) {
+      if (els.cloudCompareBox.classList) els.cloudCompareBox.classList.remove("is-trial");
+      if (els.resultAuthCta) els.resultAuthCta.hidden = true;
+      if (els.resultAuthForm) els.resultAuthForm.hidden = true;
+
+      if (uploadError) {
+        els.cloudCompareText.textContent = `⚠️ 本局得分 ${roundEntry.score} 分（已存本機），但雲端上傳失敗：${uploadError}`;
+        return;
+      }
+      if (cloudLoadError) {
+        els.cloudCompareText.textContent = `⚠️ 已登入帳號，暫時無法讀取雲端榜（${cloudLoadError}）。`;
+        return;
+      }
+      const myIdx = cloudEntries.findIndex((item) => item.user_id === session.user.id);
+      if (myIdx >= 0) {
+        const myRow = cloudEntries[myIdx];
+        if (myRow.score > roundEntry.score) {
+          els.cloudCompareText.textContent = `☁️ 本局 ${roundEntry.score} 分；你的雲端最高紀錄維持 ${myRow.score} 分（全班第 ${myIdx + 1} / ${cloudEntries.length} 名）。`;
+        } else {
+          els.cloudCompareText.textContent = `🎉 已同步至全班雲端榜！你以 ${myRow.score} 分暫居第 ${myIdx + 1} / ${cloudEntries.length} 名（1 帳號只留最高分）。`;
+        }
+      } else if (uploadResult && uploadResult.uploaded) {
+        els.cloudCompareText.textContent = `🎉 本局 ${roundEntry.score} 分已登錄雲端共享排行榜！`;
+      } else {
+        els.cloudCompareText.textContent = "☁️ 正在將本局成績同步至全班雲端榜...";
+      }
+      return;
+    }
+
+    if (els.cloudCompareBox.classList) els.cloudCompareBox.classList.add("is-trial");
+    if (els.resultAuthCta) els.resultAuthCta.hidden = false;
+
+    if (cloudLoading && cloudEntries.length === 0) {
+      els.cloudCompareText.textContent = `📊 你本局獲得 ${roundEntry.score} 分，正在比對全班雲端排行榜...`;
+      return;
+    }
+    if (cloudLoadError) {
+      els.cloudCompareText.textContent = `📊 你本局獲得 ${roundEntry.score} 分（僅存本機、未上雲端榜）；目前無法連線雲端榜：${cloudLoadError}`;
+      return;
+    }
+    if (cloudEntries.length === 0) {
+      els.cloudCompareText.textContent = `📊 你本局獲得 ${roundEntry.score} 分（試玩未上雲端榜）；雲端榜目前還沒有人上榜，登入即可搶下第 1 名！`;
+      return;
+    }
+
+    const virtualRank = computeVirtualCloudRank(roundEntry.score, cloudEntries);
+    const top = cloudEntries[0];
+    if (virtualRank === 1) {
+      els.cloudCompareText.textContent = `📊 雲端排行榜比對（試玩未上榜）：你這局 ${roundEntry.score} 分超越現任第 1 名「${top.name}」（${top.score} 分），若登入可排第 1 名！`;
+    } else if (virtualRank <= MAX_LEADERBOARD) {
+      const gapTop = top.score - roundEntry.score;
+      els.cloudCompareText.textContent = `📊 雲端排行榜比對（試玩未上榜）：你這局 ${roundEntry.score} 分可排第 ${virtualRank} / ${cloudEntries.length + 1} 名，距離第 1 名還差 ${gapTop} 分！`;
+    } else {
+      const tenthScore = cloudEntries[MAX_LEADERBOARD - 1].score;
+      const gapTop10 = Math.max(1, tenthScore - roundEntry.score + 1);
+      els.cloudCompareText.textContent = `📊 雲端排行榜比對（試玩未上榜）：你這局 ${roundEntry.score} 分約在全班第 ${virtualRank} / ${cloudEntries.length + 1} 名，距離前 10 名（${tenthScore} 分）還差 ${gapTop10} 分。`;
+    }
+  }
+
+  async function syncResultWithCloud(roundEntry) {
+    if (!canUseFetch()) return;
+    const session = await ensureValidSession();
+    if (session) {
+      try {
+        const res = await uploadScoreToCloud(roundEntry);
+        updateCloudComparisonUI(roundEntry, res, "");
+      } catch (err) {
+        updateCloudComparisonUI(roundEntry, null, err && err.message ? err.message : "同步失敗");
+      }
+      return;
+    }
+    updateCloudComparisonUI(roundEntry, null, "");
+    await fetchCloudLeaderboard();
+    updateCloudComparisonUI(roundEntry, null, "");
+  }
+
   function finishRound() {
     stopTimer();
     const total = state.questions.length;
@@ -603,30 +1089,38 @@
     els.resultAccuracy.textContent = `${accuracy}%`;
     els.resultMaxStreak.textContent = `${state.maxStreak} 題`;
 
-    let updated = readLeaderboard();
+    const roundEntry = {
+      name: state.playerName,
+      score: state.score,
+      category: state.category,
+      difficulty: state.difficulty
+    };
+    lastCloudRoundEntry = roundEntry;
+
     if (!state.savedThisRound) {
       state.savedThisRound = true;
-      updated = saveLeaderboardEntry({
-        name: state.playerName,
-        score: state.score,
-        category: state.category,
-        difficulty: state.difficulty
-      });
+      saveLeaderboardEntry(roundEntry);
     }
 
-    renderLeaderboard(els.resultLeaderboardList, null, updated, state.playerName);
+    renderAllLeaderboards();
     showScreen("result");
+    if (canUseFetch()) {
+      updateCloudComparisonUI(roundEntry, null, "");
+      syncResultWithCloud(roundEntry);
+    } else if (els.cloudCompareBox) {
+      els.cloudCompareBox.hidden = true;
+    }
   }
 
   function clearLeaderboard() {
-    if (!window.confirm("確定要清除所有排行榜紀錄嗎？")) return;
+    if (!window.confirm("確定要清除本機的所有排行榜紀錄嗎？（不會影響雲端排行榜）")) return;
     guestSeqFallback = 0;
     setSessionGuest("");
     try {
       localStorage.removeItem(LEADERBOARD_KEY);
       localStorage.removeItem(GUEST_SEQ_KEY);
     } catch (err) {}
-    renderLeaderboard(els.homeLeaderboardList, els.homeLeaderboardEmpty, []);
+    renderAllLeaderboards();
     updateGuestPreview();
   }
 
@@ -639,8 +1133,9 @@
     state.category = selectedCategory;
     state.difficulty = selectedDifficulty;
     state.timeLimit = DIFFICULTY_SECONDS[selectedDifficulty] || DIFFICULTY_SECONDS["普通"];
+    pendingCloudUpload = false;
 
-    if (switchPlayer) {
+    if (switchPlayer && !readAuthSession()) {
       els.playerName.value = "";
       allocateNewGuestName();
     }
@@ -651,10 +1146,151 @@
     els.resultCorrect.textContent = `0 / ${QUESTIONS_PER_ROUND}`;
     els.resultAccuracy.textContent = "0%";
     els.resultMaxStreak.textContent = "0 題";
-    renderLeaderboard(els.homeLeaderboardList, els.homeLeaderboardEmpty, readLeaderboard());
+    if (els.resultAuthForm) els.resultAuthForm.hidden = true;
+    renderAllLeaderboards();
+    updateAuthUI();
     updateGuestPreview();
     updateSeenProgress();
     showScreen("home");
+  }
+
+  function bindAuthForm(cfg) {
+    if (!cfg.form) return;
+    async function handleAuth(isSignup) {
+      const email = cfg.emailInput.value.trim();
+      const password = cfg.passwordInput.value;
+      if (!email || !password) {
+        showAuthFeedback(cfg.msgEl, "請輸入 Email 與至少 6 碼密碼。", true);
+        return;
+      }
+      if (password.length < 6) {
+        showAuthFeedback(cfg.msgEl, "密碼長度至少需要 6 個字元。", true);
+        return;
+      }
+      showAuthFeedback(cfg.msgEl, isSignup ? "正在建立帳號..." : "正在登入驗證...", false);
+      try {
+        let session = null;
+        if (isSignup) {
+          const res = await signUpWithEmail(email, password);
+          if (res.needsEmailConfirm) {
+            showAuthFeedback(
+              cfg.msgEl,
+              "註冊成功！請到信箱點擊確認信完成驗證，再按「登入帳號」。",
+              false
+            );
+            return;
+          }
+          session = res.session;
+        } else {
+          session = await signInWithEmail(email, password);
+        }
+        if (session) {
+          cfg.passwordInput.value = "";
+          showAuthFeedback(cfg.msgEl, "", false);
+          cfg.form.hidden = true;
+          updateAuthUI();
+          updateGuestPreview();
+          if (cfg.uploadOnSuccess && lastCloudRoundEntry) {
+            pendingCloudUpload = false;
+            try {
+              const res = await uploadScoreToCloud(lastCloudRoundEntry);
+              updateCloudComparisonUI(lastCloudRoundEntry, res, "");
+            } catch (err) {
+              updateCloudComparisonUI(
+                lastCloudRoundEntry,
+                null,
+                err && err.message ? err.message : "同步失敗"
+              );
+            }
+          } else {
+            await fetchCloudLeaderboard();
+          }
+        }
+      } catch (err) {
+        showAuthFeedback(cfg.msgEl, translateAuthError(err && err.message), true);
+      }
+    }
+
+    cfg.form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleAuth(false);
+    });
+    if (cfg.signupBtn) {
+      cfg.signupBtn.addEventListener("click", () => handleAuth(true));
+    }
+    if (cfg.cancelBtn) {
+      cfg.cancelBtn.addEventListener("click", () => {
+        cfg.form.hidden = true;
+        showAuthFeedback(cfg.msgEl, "", false);
+      });
+    }
+  }
+
+  bindAuthForm({
+    form: els.cloudAuthForm,
+    emailInput: els.authEmail,
+    passwordInput: els.authPassword,
+    signupBtn: els.authSignupBtn,
+    cancelBtn: els.authCancelBtn,
+    msgEl: els.authMessage,
+    uploadOnSuccess: false
+  });
+
+  bindAuthForm({
+    form: els.resultAuthForm,
+    emailInput: els.resultAuthEmail,
+    passwordInput: els.resultAuthPassword,
+    signupBtn: els.resultAuthSignupBtn,
+    cancelBtn: els.resultAuthCancelBtn,
+    msgEl: els.resultAuthMessage,
+    uploadOnSuccess: true
+  });
+
+  if (els.toggleAuthBtn) {
+    els.toggleAuthBtn.addEventListener("click", () => {
+      els.cloudAuthForm.hidden = !els.cloudAuthForm.hidden;
+      showAuthFeedback(els.authMessage, "", false);
+    });
+  }
+  if (els.logoutBtn) {
+    els.logoutBtn.addEventListener("click", logoutCloudAccount);
+  }
+  if (els.resultOpenAuthBtn) {
+    els.resultOpenAuthBtn.addEventListener("click", () => {
+      pendingCloudUpload = true;
+      els.resultAuthForm.hidden = !els.resultAuthForm.hidden;
+      showAuthFeedback(els.resultAuthMessage, "", false);
+    });
+  }
+
+  if (els.homeTabCloud) {
+    els.homeTabCloud.addEventListener("click", () => {
+      homeBoardMode = "cloud";
+      renderAllLeaderboards();
+      fetchCloudLeaderboard();
+    });
+  }
+  if (els.homeTabLocal) {
+    els.homeTabLocal.addEventListener("click", () => {
+      homeBoardMode = "local";
+      renderAllLeaderboards();
+    });
+  }
+  if (els.resultTabCloud) {
+    els.resultTabCloud.addEventListener("click", () => {
+      resultBoardMode = "cloud";
+      renderAllLeaderboards();
+      fetchCloudLeaderboard();
+    });
+  }
+  if (els.resultTabLocal) {
+    els.resultTabLocal.addEventListener("click", () => {
+      resultBoardMode = "local";
+      renderAllLeaderboards();
+    });
+  }
+  if (els.refreshCloudBtn) {
+    els.refreshCloudBtn.addEventListener("click", fetchCloudLeaderboard);
   }
 
   els.startForm.addEventListener("submit", startRound);
@@ -665,8 +1301,16 @@
   els.switchPlayerResultBtn.addEventListener("click", () => playAgain(true));
   els.clearLeaderboardBtn.addEventListener("click", clearLeaderboard);
 
-  renderLeaderboard(els.homeLeaderboardList, els.homeLeaderboardEmpty, readLeaderboard());
+  updateAuthUI();
   updateGuestPreview();
   updateSeenProgress();
+  renderAllLeaderboards();
+  if (canUseFetch()) {
+    ensureValidSession().then(() => {
+      updateAuthUI();
+      updateGuestPreview();
+      fetchCloudLeaderboard();
+    });
+  }
   showScreen("home");
 })();

@@ -299,6 +299,62 @@
       color: rgba(255, 255, 255, 0.85);
     }
 
+    .qr-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 40px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .qr-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .qr-frame {
+      width: 310px;
+      height: 310px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-caption {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .qr-url-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.08rem;
+      font-weight: 700;
+      word-break: break-all;
+      border: 1px solid #334155;
+    }
+
     @page {
       size: 1280px 720px;
       margin: 0;
@@ -330,9 +386,9 @@
 </head>
 <body>
   <div class="toolbar">
-    <span>👑 聰明大挑戰｜期末發表簡報（共 10 頁）</span>
+    <span>👑 聰明大挑戰｜期末發表簡報（共 11 頁）</span>
     <div class="toolbar-actions">
-      <span id="page-indicator">第 1 / 10 頁（可用方向鍵滾動或直接匯出 PDF）</span>
+      <span id="page-indicator">第 1 / 11 頁（可用方向鍵滾動或直接匯出 PDF）</span>
       <button type="button" onclick="window.print()">匯出 / 列印 PDF</button>
     </div>
   </div>
@@ -350,7 +406,7 @@
       </div>
       <div class="slide-footer">
         <span>期末專題成果發表</span>
-        <span>1 / 10</span>
+        <span>1 / 11</span>
       </div>
     </section>
 
@@ -386,7 +442,7 @@
       </div>
       <div class="slide-footer">
         <span>聰明大挑戰｜期末專題成果發表</span>
-        <span>2 / 10</span>
+        <span>2 / 11</span>
       </div>
     </section>
 
@@ -426,7 +482,7 @@
       </div>
       <div class="slide-footer">
         <span>聰明大挑戰｜期末專題成果發表</span>
-        <span>3 / 10</span>
+        <span>3 / 11</span>
       </div>
     </section>
 
@@ -466,7 +522,7 @@
       </div>
       <div class="slide-footer">
         <span>聰明大挑戰｜期末專題成果發表</span>
-        <span>4 / 10</span>
+        <span>4 / 11</span>
       </div>
     </section>
 
@@ -505,7 +561,7 @@
       </div>
       <div class="slide-footer">
         <span>聰明大挑戰｜期末專題成果發表</span>
-        <span>5 / 10</span>
+        <span>5 / 11</span>
       </div>
     </section>
 
@@ -542,7 +598,7 @@
             </tr>
             <tr>
               <td><strong>4. 部署與發表準備</strong></td>
-              <td>補齊 <code>README.md</code>、推上 GitHub、啟用 GitHub Pages 並匯出 10 頁簡報 PDF。</td>
+              <td>補齊 <code>README.md</code>、推上 GitHub、啟用 GitHub Pages 並匯出 11 頁簡報 PDF。</td>
               <td>產出線上公開網站與發表素材，確保任何人在任何裝置皆可開啟測試。</td>
             </tr>
           </tbody>
@@ -550,7 +606,7 @@
       </div>
       <div class="slide-footer">
         <span>聰明大挑戰｜期末專題成果發表</span>
-        <span>6 / 10</span>
+        <span>6 / 11</span>
       </div>
     </section>
 
@@ -581,7 +637,7 @@
       </div>
       <div class="slide-footer">
         <span>聰明大挑戰｜期末專題成果發表</span>
-        <span>7 / 10</span>
+        <span>7 / 11</span>
       </div>
     </section>
 
@@ -614,7 +670,7 @@
       </div>
       <div class="slide-footer">
         <span>聰明大挑戰｜期末專題成果發表</span>
-        <span>8 / 10</span>
+        <span>8 / 11</span>
       </div>
     </section>
 
@@ -649,7 +705,7 @@
       </div>
       <div class="slide-footer">
         <span>聰明大挑戰｜期末專題成果發表</span>
-        <span>9 / 10</span>
+        <span>9 / 11</span>
       </div>
     </section>
 
@@ -680,7 +736,42 @@
       </div>
       <div class="slide-footer">
         <span>聰明大挑戰｜感謝聆聽與指教</span>
-        <span>10 / 10</span>
+        <span>10 / 11</span>
+      </div>
+    </section>
+
+    <!-- Slide 11: 手機版 QR Code 掃碼開玩 -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2>十、手機掃碼立即開玩（行動版體驗）</h2>
+        <span class="slide-kicker">MOBILE QR CODE</span>
+      </div>
+      <div class="slide-body">
+        <div class="qr-layout">
+          <div class="qr-card">
+            <div class="qr-frame">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="聰明大挑戰手機版 QR Code（https://vikyeh.github.io/quiz-king/）"><rect width="37" height="37" fill="#ffffff"/><path fill="#0f172a" d="M4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM7,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM10,4h1v1h-1zM13,4h1v1h-1zM16,4h1v1h-1zM18,4h1v1h-1zM21,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM26,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM29,4h1v1h-1zM30,4h1v1h-1zM31,4h1v1h-1zM32,4h1v1h-1zM4,5h1v1h-1zM10,5h1v1h-1zM13,5h1v1h-1zM14,5h1v1h-1zM16,5h1v1h-1zM20,5h1v1h-1zM21,5h1v1h-1zM26,5h1v1h-1zM32,5h1v1h-1zM4,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM19,6h1v1h-1zM21,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM30,6h1v1h-1zM32,6h1v1h-1zM4,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM13,7h1v1h-1zM14,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM22,7h1v1h-1zM26,7h1v1h-1zM28,7h1v1h-1zM29,7h1v1h-1zM30,7h1v1h-1zM32,7h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM16,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM32,8h1v1h-1zM4,9h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM16,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM21,9h1v1h-1zM22,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM26,9h1v1h-1zM32,9h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM26,10h1v1h-1zM27,10h1v1h-1zM28,10h1v1h-1zM29,10h1v1h-1zM30,10h1v1h-1zM31,10h1v1h-1zM32,10h1v1h-1zM13,11h1v1h-1zM17,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM4,12h1v1h-1zM7,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM12,12h1v1h-1zM14,12h1v1h-1zM18,12h1v1h-1zM19,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM25,12h1v1h-1zM27,12h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM15,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM29,13h1v1h-1zM32,13h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM20,14h1v1h-1zM21,14h1v1h-1zM23,14h1v1h-1zM25,14h1v1h-1zM27,14h1v1h-1zM28,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM31,14h1v1h-1zM4,15h1v1h-1zM7,15h1v1h-1zM8,15h1v1h-1zM9,15h1v1h-1zM13,15h1v1h-1zM16,15h1v1h-1zM17,15h1v1h-1zM20,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM28,15h1v1h-1zM30,15h1v1h-1zM31,15h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM8,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM15,16h1v1h-1zM18,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM25,16h1v1h-1zM26,16h1v1h-1zM27,16h1v1h-1zM29,16h1v1h-1zM31,16h1v1h-1zM32,16h1v1h-1zM4,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM11,17h1v1h-1zM13,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM21,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM5,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM12,18h1v1h-1zM13,18h1v1h-1zM15,18h1v1h-1zM17,18h1v1h-1zM18,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM29,18h1v1h-1zM30,18h1v1h-1zM31,18h1v1h-1zM32,18h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM11,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM20,19h1v1h-1zM21,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM25,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM29,19h1v1h-1zM31,19h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM7,20h1v1h-1zM10,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM15,20h1v1h-1zM16,20h1v1h-1zM17,20h1v1h-1zM19,20h1v1h-1zM21,20h1v1h-1zM24,20h1v1h-1zM31,20h1v1h-1zM5,21h1v1h-1zM6,21h1v1h-1zM7,21h1v1h-1zM8,21h1v1h-1zM11,21h1v1h-1zM12,21h1v1h-1zM14,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM20,21h1v1h-1zM22,21h1v1h-1zM25,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM29,21h1v1h-1zM32,21h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM7,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM16,22h1v1h-1zM18,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM27,22h1v1h-1zM28,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM6,23h1v1h-1zM9,23h1v1h-1zM11,23h1v1h-1zM15,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM31,23h1v1h-1zM32,23h1v1h-1zM4,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM13,24h1v1h-1zM15,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM30,24h1v1h-1zM12,25h1v1h-1zM13,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM20,25h1v1h-1zM24,25h1v1h-1zM28,25h1v1h-1zM30,25h1v1h-1zM31,25h1v1h-1zM32,25h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM7,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM10,26h1v1h-1zM15,26h1v1h-1zM20,26h1v1h-1zM22,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM31,26h1v1h-1zM4,27h1v1h-1zM10,27h1v1h-1zM12,27h1v1h-1zM16,27h1v1h-1zM18,27h1v1h-1zM22,27h1v1h-1zM24,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM32,27h1v1h-1zM4,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM14,28h1v1h-1zM16,28h1v1h-1zM19,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM32,28h1v1h-1zM4,29h1v1h-1zM6,29h1v1h-1zM7,29h1v1h-1zM8,29h1v1h-1zM10,29h1v1h-1zM12,29h1v1h-1zM14,29h1v1h-1zM15,29h1v1h-1zM16,29h1v1h-1zM17,29h1v1h-1zM22,29h1v1h-1zM23,29h1v1h-1zM26,29h1v1h-1zM27,29h1v1h-1zM28,29h1v1h-1zM29,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM4,30h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM15,30h1v1h-1zM17,30h1v1h-1zM18,30h1v1h-1zM22,30h1v1h-1zM24,30h1v1h-1zM28,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM32,30h1v1h-1zM4,31h1v1h-1zM10,31h1v1h-1zM15,31h1v1h-1zM19,31h1v1h-1zM20,31h1v1h-1zM21,31h1v1h-1zM23,31h1v1h-1zM24,31h1v1h-1zM27,31h1v1h-1zM28,31h1v1h-1zM31,31h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM7,32h1v1h-1zM8,32h1v1h-1zM9,32h1v1h-1zM10,32h1v1h-1zM12,32h1v1h-1zM14,32h1v1h-1zM19,32h1v1h-1zM21,32h1v1h-1zM22,32h1v1h-1zM24,32h1v1h-1zM25,32h1v1h-1zM26,32h1v1h-1zM27,32h1v1h-1zM28,32h1v1h-1zM31,32h1v1h-1z"/></svg>
+            </div>
+            <span class="qr-caption">📱 拿起手機相機或 LINE 掃描，立即遊玩</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="box box-blue">
+              <h3>📱 手機版專屬體驗亮點</h3>
+              <ul>
+                <li><strong>免安裝 App・免註冊登入：</strong>開啟瀏覽器或掃碼即玩，打開課堂投影即可全班同時挑戰。</li>
+                <li><strong>RWD 單手直式介面：</strong>針對 600px 以下螢幕自動切換緊湊單欄排版，大按鈕設計好按不誤觸。</li>
+                <li><strong>完整同步九大領域：</strong>手機也能選玩 1,800 題與 4 種難度，並保留本機前 10 名排行榜。</li>
+              </ul>
+            </div>
+            <div class="qr-url-box">
+              🌐 手機版網址：https://vikyeh.github.io/quiz-king/
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>聰明大挑戰｜手機掃碼立即開玩</span>
+        <span>11 / 11</span>
       </div>
     </section>
   </main>

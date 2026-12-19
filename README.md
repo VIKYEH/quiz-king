@@ -34,8 +34,8 @@
 | `style.css` | 活潑漸層樣式、答題回饋動畫與手機版 RWD 排版 |
 | `questions.js` | 1,800 題九大類別平均題庫陣列（每類 200 題） |
 | `script.js` | 抽題洗牌、計時器、計分、稱號、訪客編號與 `localStorage` 排行榜邏輯 |
-| `presentation.html` | 期末發表用 10 頁簡報網頁（支援鍵盤左右鍵切換與列印輸出 PDF） |
-| `聰明大挑戰-成果簡報.pdf` | 匯出完成的 10 頁發表簡報 PDF |
+| `presentation.html` | 期末發表用 11 頁簡報網頁（含手機掃碼 QR Code 與列印輸出 PDF） |
+| `聰明大挑戰-成果簡報.pdf` | 匯出完成的 11 頁發表簡報 PDF |
 | `README.md` | 專案說明文件 |
 
 ---

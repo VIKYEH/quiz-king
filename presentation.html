@@ -439,10 +439,10 @@
       <div class="slide-body">
         <div class="grid-2">
           <div class="box">
-            <h3>📚 1,000 題五大類平均題庫</h3>
+            <h3>📚 1,800 題九大類平均題庫</h3>
             <ul>
-              <li><strong>五大類別各 200 題：</strong>生活常識、歷史地理、科學、娛樂、文學（共 1,000 題）。</li>
-              <li><strong>單類／綜合皆可玩：</strong>選單類從 200 題抽 10 題；選綜合從 1,000 題抽 10 題，不重複。</li>
+              <li><strong>九大類別各 200 題：</strong>生活常識、歷史地理、科學、娛樂、文學、電影、公民、台灣政治、流行樂曲（共 1,800 題）。</li>
+              <li><strong>單類／綜合皆可玩：</strong>選單類從 200 題抽 10 題；選綜合從 1,800 題抽 10 題，不重複。</li>
               <li><strong>選項動態洗牌：</strong>每局重新排序 A–D 並重算答案索引。</li>
             </ul>
           </div>
@@ -488,7 +488,7 @@
           </div>
           <div class="box box-green">
             <h3>questions.js + script.js</h3>
-            <p><code>questions.js</code> 獨立存放 1,000 題題庫；<code>script.js</code> 負責洗牌、<code>setInterval</code> 倒數、計分與狀態管理。</p>
+            <p><code>questions.js</code> 獨立存放 1,800 題題庫；<code>script.js</code> 負責洗牌、<code>setInterval</code> 倒數、計分與狀態管理。</p>
           </div>
           <div class="box">
             <h3>localStorage</h3>
@@ -532,8 +532,8 @@
             </tr>
             <tr>
               <td><strong>2. 擴充題庫規模</strong></td>
-              <td>先請 AI 提出規劃並經過我確認後，新增「文學」分類並擴充至五大類各 200 題（共 1,000 題）。</td>
-              <td>獨立為 <code>questions.js</code>，以腳本檢查 0 重複題目、0 重複選項、各類平均 200 題。</td>
+              <td>先請 AI 提出規劃並確認後，陸續新增文學、電影、公民、台灣政治、流行樂曲至九大類各 200 題（共 1,800 題）。</td>
+              <td>獨立為 <code>questions.js</code>，以腳本檢查 0 重複、去括號提示與選項字數平衡，各類平均 200 題。</td>
             </tr>
             <tr>
               <td><strong>3. 實測驗收除錯</strong></td>
@@ -608,7 +608,7 @@
           </div>
           <div class="quote-box">
             <strong style="color:#fde047;">🗣️ 1 分鐘 Demo 重點講稿：</strong><br><br>
-            「我的專題是聰明大挑戰。內建生活常識、歷史地理、科學、娛樂、文學五大類各 200 題、共 1,000 題，選好類別與難度後限時搶答，答錯會顯示正解與解說。結束後依答對題數給稱號並寫入前 10 名排行榜。我也在實測中主動發現並修正了同人洗榜與訪客重複霸榜問題。」
+            「我的專題是聰明大挑戰。內建生活常識、歷史地理、科學、娛樂、文學、電影、公民、台灣政治、流行樂曲九大類各 200 題、共 1,800 題，選好類別與難度後限時搶答，答錯會顯示正解與解說。結束後依答對題數給稱號並寫入前 10 名排行榜。我也在實測中主動發現並修正了同人洗榜與訪客重複霸榜問題。」
           </div>
         </div>
       </div>
@@ -630,7 +630,7 @@
             <h3>👍 目前優勢</h3>
             <ul>
               <li><strong>零後端依賴：</strong>純 HTML/CSS/JS，部署免費快速、離線也能單機 Demo。</li>
-              <li><strong>題庫扎實平衡：</strong>1,000 題五大類各 200 題平均分布，搭配選項洗牌耐玩度高。</li>
+              <li><strong>題庫扎實平衡：</strong>1,800 題九大類各 200 題平均分布，搭配選項洗牌耐玩度高。</li>
               <li><strong>使用者體驗細緻：</strong>防連點、重玩沿用訪客編號不霸榜、換人挑戰與本局高亮。</li>
             </ul>
           </div>

@@ -22,25 +22,29 @@
         <h2>準備開始挑戰</h2>
         <form id="start-form" class="setup-form">
           <div class="form-group">
-            <label for="player-name">玩家名稱（空白將自動編號為「玩家 1、玩家 2…」）</label>
+            <label for="player-name">玩家名稱（空白將自動配發編號，同人連玩不霸榜）</label>
             <input
               id="player-name"
               type="text"
               maxlength="20"
               placeholder="輸入你的暱稱（可留空）"
             >
-            <p id="guest-preview" class="field-hint"></p>
+            <div class="guest-bar">
+              <p id="guest-preview" class="field-hint"></p>
+              <button type="button" id="switch-guest-btn" class="btn btn-ghost btn-sm" hidden>🔀 換人玩</button>
+            </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="category-select">題目類別</label>
               <select id="category-select">
-                <option value="綜合">綜合（200 題隨機抽 10 題）</option>
+                <option value="綜合">綜合（1000 題隨機抽 10 題）</option>
                 <option value="生活常識">生活常識</option>
                 <option value="歷史地理">歷史地理</option>
                 <option value="科學">科學</option>
                 <option value="娛樂">娛樂</option>
+                <option value="文學">文學</option>
               </select>
             </div>
 
@@ -152,12 +156,14 @@
         </div>
 
         <div class="result-actions">
-          <button type="button" id="play-again-btn" class="btn btn-primary btn-lg">🔄 再玩一次</button>
+          <button type="button" id="play-again-btn" class="btn btn-primary btn-lg">🔄 再玩一次（同玩家）</button>
+          <button type="button" id="switch-player-result-btn" class="btn btn-secondary btn-lg">🔀 換人挑戰</button>
         </div>
       </section>
     </main>
   </div>
 
+  <script src="questions.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

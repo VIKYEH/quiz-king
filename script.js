@@ -7,7 +7,8 @@
   const DIFFICULTY_SECONDS = {
     "簡單": 20,
     "普通": 15,
-    "困難": 10
+    "困難": 10,
+    "綜合難度": 15
   };
   const BASE_POINTS = 100;
   const SPEED_MULTIPLIER = 10;
@@ -185,30 +186,55 @@
     els.resultScreen.hidden = target !== "result";
   }
 
-  // 依類別抽 10 題（難度不篩選題目），並將每題 4 個選項洗牌後重算 answer 索引
-  function pickQuestions(category) {
+  // 依類別抽 10 題；選「綜合難度」時確保簡單（4）、普通（4）、困難（2）都有出到；再將選項洗牌並重算 answer 索引
+  function pickQuestions(category, difficulty) {
     const source =
       category === "綜合"
         ? QUESTIONS
         : QUESTIONS.filter((q) => q.category === category);
 
-    return shuffle(source)
-      .slice(0, QUESTIONS_PER_ROUND)
-      .map((q) => {
-        const taggedOptions = q.options.map((text, idx) => ({
-          text,
-          isCorrect: idx === q.answer
-        }));
-        const shuffledOptions = shuffle(taggedOptions);
-        return {
-          category: q.category,
-          difficulty: q.difficulty,
-          question: q.question,
-          explanation: q.explanation,
-          options: shuffledOptions.map((item) => item.text),
-          answer: shuffledOptions.findIndex((item) => item.isCorrect)
-        };
-      });
+    let selected;
+    if (difficulty === "綜合難度") {
+      const quotas = [
+        { level: "簡單", count: 4 },
+        { level: "普通", count: 4 },
+        { level: "困難", count: 2 }
+      ];
+      const chosen = [];
+      const used = new Set();
+
+      for (const { level, count } of quotas) {
+        const pool = shuffle(source.filter((q) => q.difficulty === level));
+        for (const q of pool.slice(0, count)) {
+          chosen.push(q);
+          used.add(q);
+        }
+      }
+
+      if (chosen.length < QUESTIONS_PER_ROUND) {
+        const extras = shuffle(source.filter((q) => !used.has(q)));
+        chosen.push(...extras.slice(0, QUESTIONS_PER_ROUND - chosen.length));
+      }
+      selected = shuffle(chosen);
+    } else {
+      selected = shuffle(source).slice(0, QUESTIONS_PER_ROUND);
+    }
+
+    return selected.map((q) => {
+      const taggedOptions = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.answer
+      }));
+      const shuffledOptions = shuffle(taggedOptions);
+      return {
+        category: q.category,
+        difficulty: q.difficulty,
+        question: q.question,
+        explanation: q.explanation,
+        options: shuffledOptions.map((item) => item.text),
+        answer: shuffledOptions.findIndex((item) => item.isCorrect)
+      };
+    });
   }
 
   function startRound(event) {
@@ -226,7 +252,7 @@
       category,
       difficulty,
       timeLimit,
-      questions: pickQuestions(category),
+      questions: pickQuestions(category, difficulty),
       currentIndex: 0,
       score: 0,
       streak: 0,
@@ -266,7 +292,10 @@
     els.progressBar.style.width = `${((state.currentIndex + 1) / total) * 100}%`;
 
     els.questionCategory.textContent = current.category;
-    els.questionDifficulty.textContent = `難度：${state.difficulty}（限時 ${state.timeLimit} 秒）`;
+    els.questionDifficulty.textContent =
+      state.difficulty === "綜合難度"
+        ? `綜合難度・本題${current.difficulty}（限時 ${state.timeLimit} 秒）`
+        : `難度：${state.difficulty}（限時 ${state.timeLimit} 秒）`;
     els.questionText.textContent = current.question;
 
     els.feedbackBox.hidden = true;

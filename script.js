@@ -70,6 +70,8 @@
     feedbackBox: document.getElementById("feedback-box"),
     feedbackTitle: document.getElementById("feedback-title"),
     feedbackExplanation: document.getElementById("feedback-explanation"),
+    feedbackOptionList: document.getElementById("feedback-option-list"),
+    feedbackSource: document.getElementById("feedback-source"),
     nextBtn: document.getElementById("next-btn"),
     resultPlayer: document.getElementById("result-player"),
     resultTitleBadge: document.getElementById("result-title-badge"),
@@ -628,8 +630,10 @@
     saveLastRoundQuestions(selected);
 
     return selected.map((q) => {
+      const optExps = Array.isArray(q.optionExplanations) ? q.optionExplanations : [];
       const taggedOptions = q.options.map((text, idx) => ({
         text,
+        exp: optExps[idx] || "",
         isCorrect: idx === q.answer
       }));
       const shuffledOptions = shuffle(taggedOptions);
@@ -638,7 +642,9 @@
         difficulty: q.difficulty,
         question: q.question,
         explanation: q.explanation,
+        source: q.source || "",
         options: shuffledOptions.map((item) => item.text),
+        optionExplanations: shuffledOptions.map((item) => item.exp),
         answer: shuffledOptions.findIndex((item) => item.isCorrect)
       };
     });
@@ -709,6 +715,14 @@
 
     els.feedbackBox.hidden = true;
     els.feedbackBox.className = "feedback-box";
+    if (els.feedbackOptionList) {
+      els.feedbackOptionList.replaceChildren();
+      els.feedbackOptionList.hidden = true;
+    }
+    if (els.feedbackSource) {
+      els.feedbackSource.textContent = "";
+      els.feedbackSource.hidden = true;
+    }
     els.optionsContainer.replaceChildren();
 
     current.options.forEach((optionText, index) => {
@@ -795,7 +809,59 @@
 
     els.currentScore.textContent = state.score;
     els.currentStreak.textContent = `${state.streak} 🔥`;
-    els.feedbackExplanation.textContent = `解說：${current.explanation}`;
+    els.feedbackExplanation.textContent = `總結解說：${current.explanation}`;
+
+    if (els.feedbackOptionList) {
+      els.feedbackOptionList.replaceChildren();
+      const optExps = Array.isArray(current.optionExplanations) ? current.optionExplanations : [];
+      current.options.forEach((optText, idx) => {
+        const li = document.createElement("li");
+        const isAns = idx === current.answer;
+        const isChosenWrong = !isAns && idx === selectedIndex;
+        li.className = isAns
+          ? "feedback-option-item is-correct"
+          : isChosenWrong
+          ? "feedback-option-item is-chosen-wrong"
+          : "feedback-option-item";
+
+        const head = document.createElement("div");
+        head.className = "feedback-option-head";
+
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = `${OPTION_LABELS[idx]}. ${optText}`;
+        head.appendChild(titleSpan);
+
+        if (isAns) {
+          const badge = document.createElement("span");
+          badge.className = "feedback-option-badge correct";
+          badge.textContent = "正解";
+          head.appendChild(badge);
+        } else if (isChosenWrong) {
+          const badge = document.createElement("span");
+          badge.className = "feedback-option-badge wrong";
+          badge.textContent = "你的選擇";
+          head.appendChild(badge);
+        }
+
+        const expP = document.createElement("p");
+        expP.className = "feedback-option-exp";
+        expP.textContent = optExps[idx] || (isAns ? current.explanation : "此選項非本題正確答案。");
+
+        li.append(head, expP);
+        els.feedbackOptionList.appendChild(li);
+      });
+      els.feedbackOptionList.hidden = false;
+    }
+
+    if (els.feedbackSource) {
+      if (current.source) {
+        els.feedbackSource.textContent = `📚 參考來源：${current.source}`;
+        els.feedbackSource.hidden = false;
+      } else {
+        els.feedbackSource.hidden = true;
+      }
+    }
+
     els.nextBtn.textContent =
       state.currentIndex + 1 < state.questions.length ? "下一題 ➡️" : "查看成績 🏆";
     els.feedbackBox.hidden = false;

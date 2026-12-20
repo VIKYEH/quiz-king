@@ -495,11 +495,11 @@
       <div class="slide-body">
         <div class="grid-2">
           <div class="box">
-            <h3>📚 1,800 題九大類平均題庫</h3>
+            <h3>📚 1,800 題原創題庫與四選項解析</h3>
             <ul>
-              <li><strong>九大類別各 200 題：</strong>生活常識、歷史地理、科學、娛樂、文學、電影、公民、台灣政治、流行樂曲（共 1,800 題）。</li>
-              <li><strong>單類／綜合皆可玩：</strong>選單類從 200 題抽 10 題；選綜合從 1,800 題抽 10 題，不重複。</li>
-              <li><strong>選項動態洗牌：</strong>每局重新排序 A–D 並重算答案索引。</li>
+              <li><strong>九大類各 200 題：</strong>生活常識、歷史地理、科學、娛樂、文學、電影、公民、台灣政治、流行樂曲。</li>
+              <li><strong>四個選項都給解說：</strong>作答後逐一說明 A–D 每個選項代表什麼，並附上公開官方參考來源。</li>
+              <li><strong>選項動態洗牌：</strong>文字與對應解說綁定一起洗牌，不重複抽題。</li>
             </ul>
           </div>
           <div class="box">
@@ -526,36 +526,36 @@
       </div>
     </section>
 
-    <!-- Slide 5: 系統架構與實作原理 -->
+    <!-- Slide 5: 系統架構與實作原理（白話版） -->
     <section class="slide">
       <div class="slide-header">
-        <h2>四、系統架構與技術實作</h2>
-        <span class="slide-kicker">ARCHITECTURE</span>
+        <h2>四、系統怎麼運作？（白話架構圖）</h2>
+        <span class="slide-kicker">HOW IT WORKS</span>
       </div>
       <div class="slide-body">
         <div class="grid-4">
           <div class="box box-blue">
-            <h3>index.html</h3>
-            <p>單頁三區塊切換（首頁 <code>home</code>／答題 <code>quiz</code>／結果 <code>result</code>），透過 <code>hidden</code> 屬性控制顯示。</p>
+            <h3>📄 網頁骨架（index.html）</h3>
+            <p>把「首頁、答題、成績」三個畫面都放進同一頁，哪一幕要出現就顯示它、隱藏其他兩幕，換畫面不用重整、反應超快。</p>
           </div>
           <div class="box box-amber">
-            <h3>style.css</h3>
-            <p>CSS Grid 與 <code>@media (max-width: 600px)</code> 手機 RWD，加上答對彈跳與答錯晃動動畫。</p>
+            <h3>🎨 美編排版（style.css）</h3>
+            <p>負責配色、按鈕與答對／答錯動畫；並會依螢幕寬度自動排版，手機一打開就是好按的單手直式大按鈕。</p>
           </div>
           <div class="box box-green">
-            <h3>questions.js + script.js</h3>
-            <p><code>questions.js</code> 獨立存放 1,800 題題庫；<code>script.js</code> 負責洗牌、<code>setInterval</code> 倒數、計分與狀態管理。</p>
+            <h3>🧠 題庫本＋裁判（JS 檔）</h3>
+            <p>把 1,800 題與 7,200 條四選項解說獨立放成題庫檔；遊戲程式專心負責隨機抽題、倒數計時與計分。</p>
           </div>
           <div class="box">
-            <h3>Supabase + localStorage</h3>
-            <p>Supabase Auth + REST 儲存全班雲端榜並以 <code>user_id</code> 防分身霸榜；離線試玩則退回 <code>localStorage</code>。</p>
+            <h3>☁️ 雙軌記分板</h3>
+            <p>沒登入就暫存在自己手機裡試玩；登入後成績才送進 Supabase 雲端資料庫，全班共用且每人只留最高分一筆。</p>
           </div>
         </div>
         <div class="box">
-          <h3>🔍 關鍵程式邏輯重點</h3>
+          <h3>🔍 兩個最關鍵的防呆設計</h3>
           <ul>
-            <li><strong>選項洗牌不判錯：</strong>先將選項與 <code>isCorrect</code> 布林值綁定一起洗牌，再用 <code>findIndex</code> 找回新答案索引。</li>
-            <li><strong>防連點重複計分：</strong>進入 <code>handleAnswer</code> 先檢查 <code>state.answered</code>，立刻 <code>clearInterval</code> 並停用所有選項按鈕。</li>
+            <li><strong>選項打亂也不會判錯：</strong>洗牌前先幫「正確答案」和「四個選項解說」貼上標籤跟著文字一起移動，洗完照樣找得回正確答案與對應解說。</li>
+            <li><strong>點下去就鎖定防連點：</strong>選好答案的那一瞬間立刻停錶、鎖住所有按鈕，防止手速太快連點兩下被重複加分。</li>
           </ul>
         </div>
       </div>
@@ -587,9 +587,9 @@
               <td>建立 <code>index.html</code>、<code>style.css</code>、<code>script.js</code>，並對照 DOM ID 與規則驗收。</td>
             </tr>
             <tr>
-              <td><strong>2. 擴充題庫規模</strong></td>
-              <td>先請 AI 提出規劃並確認後，陸續新增文學、電影、公民、台灣政治、流行樂曲至九大類各 200 題（共 1,800 題）。</td>
-              <td>獨立為 <code>questions.js</code>，以腳本檢查 0 重複、去括號提示與選項字數平衡，各類平均 200 題。</td>
+              <td><strong>2. 擴充與來源把關</strong></td>
+              <td>要求補齊九大類 1,800 題，並進一步改寫原 40 題、補全四個選項各自解說與公開參考來源。</td>
+              <td>重寫原題消除疑慮、完成 7,200 條逐項解析與公開來源標註，並通過去重與防洩題檢查。</td>
             </tr>
             <tr>
               <td><strong>3. 實測驗收除錯</strong></td>

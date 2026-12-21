@@ -26,8 +26,17 @@
   const MAX_LEADERBOARD = 10;
   const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
-  const APP_VERSION = "2026-12-22-d";
+  const APP_VERSION = "2026-12-22-e";
   const CHANGELOG_ENTRIES = [
+    {
+      version: "2026-12-22-e",
+      date: "2026/12/22",
+      title: "「冷笑話」活字謎、情境歇後語與誤導冷笑話再升級",
+      items: [
+        "全面汰換純相對位置拆字謎與制式填空題，改以「減筆（許願不說出口→午、九十九→白）／換算（二十一日→昔、半個月→胖）／擬人動作（十八子→李、草木藏人→茶）」讓燈謎活起來。",
+        "將 20 題歇後語改寫為情境式謎面並設計字面誤導誘答選項，新增 40 題「誤導思路＋借代跳轉／荒謬神展開」冷笑話（紅豆泥、遇叔叔、壁虎拍手等）。"
+      ]
+    },
     {
       version: "2026-12-22-d",
       date: "2026/12/22",

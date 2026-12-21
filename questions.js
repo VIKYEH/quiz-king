@@ -40003,7 +40003,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "一口咬掉牛尾巴，猜一個字？",
+    "question": "一口咬掉牛尾巴，打一字？",
     "options": [
       "失",
       "告",
@@ -40023,7 +40023,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "千里之外還長著一張嘴，天天幫你嚐味道，猜一個字？",
+    "question": "千里之外還長著一張嘴，天天幫你嚐味道，射一字？",
     "options": [
       "合",
       "舌",
@@ -40043,7 +40043,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "王先生與白小姐並肩坐在石頭上約會，猜一個字？",
+    "question": "王先生與白小姐並肩坐在石頭上約會，猜一字？",
     "options": [
       "破",
       "碧",
@@ -40063,7 +40063,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "九點鐘才慢悠悠起飛的一隻鳥，猜一個字？",
+    "question": "九點鐘才慢悠悠起飛的一隻鳥，打一字？",
     "options": [
       "鳴",
       "鳳",
@@ -40083,7 +40083,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "拿竹子去換一個本子，卻被大家笑不夠聰明，猜一個字？",
+    "question": "拿竹子去換一個本子，卻被大家笑不夠聰明，射一字？",
     "options": [
       "笨",
       "笑",
@@ -40103,7 +40103,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "魚和羊放在同一個鍋裡熬煮，湯頭特別美味，猜一個字？",
+    "question": "魚和羊放在同一個鍋裡熬煮，湯頭特別美味，猜一字？",
     "options": [
       "鮭",
       "群",
@@ -40123,7 +40123,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "用舌頭舔一口甘蔗，嚐到滿滿的幸福滋味，猜一個字？",
+    "question": "用舌頭舔一口甘蔗，嚐到滿滿的幸福滋味，打一字？",
     "options": [
       "味",
       "辣",
@@ -40143,7 +40143,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "一頭牛穩穩站在獨木橋一橫上，展現十足活力，猜一個字？",
+    "question": "一頭牛穩穩站在獨木橋一橫上，展現十足活力，射一字？",
     "options": [
       "牛",
       "失",
@@ -40163,7 +40163,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "用言語對身邊的人獻上一寸心意，猜一個字？",
+    "question": "用言語對身邊的人獻上一寸心意，猜一字？",
     "options": [
       "計",
       "射",
@@ -40403,7 +40403,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "棒球比賽中投手投出「兩好球三壞球」，面對關鍵的下一球究竟投不投呢，猜一個台灣地名？",
+    "question": "「兩好球三壞球」，關鍵一球究竟投不投，打一台灣地名？",
     "options": [
       "南投",
       "苗栗",
@@ -40423,7 +40423,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "一塊完整的大餅被切得「四分五裂」，合起來一共有幾塊，猜一個台灣地名？",
+    "question": "一塊大餅被切得「四分五裂」，合起來共有幾塊，射一台灣地名？",
     "options": [
       "十分",
       "九份",
@@ -40443,7 +40443,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "夜晚山林裡「老鼠當道」橫行無阻，表示抓老鼠的天敵全部不在這裡，猜一個台灣地名？",
+    "question": "夜晚山林裡「老鼠當道」橫行無阻，表示抓老鼠的天敵全部不在這裡，打一台灣地名？",
     "options": [
       "猴硐",
       "鹿谷",
@@ -40463,7 +40463,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "這個地方文風鼎盛、書香氣息濃厚，「這裡沒有文盲」，猜一個台灣地名？",
+    "question": "這個地方文風鼎盛、書香氣息濃厚，「這裡沒有文盲」，射一台灣地名？",
     "options": [
       "北投",
       "松山",
@@ -40483,7 +40483,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "女性「身懷六甲」準備迎接新生命時，身形外觀最明顯的變化是什麼，猜一個台灣地名？",
+    "question": "女性「身懷六甲」時外觀最明顯的變化，猜一台灣地名？",
     "options": [
       "大肚",
       "大甲",
@@ -40503,7 +40503,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "熱鬧的商店街角掛起紅布條、放完鞭炮慶祝「開張大吉」，這是一間什麼樣的商號，猜一個台灣地名？",
+    "question": "街角掛起紅布條慶祝「開張大吉」，這是一間什麼商號，打一台灣地名？",
     "options": [
       "板橋",
       "新店",
@@ -40523,7 +40523,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "暴風雨來臨前只見「天昏地暗」，連頭頂的太陽都變得黑漆漆一片，猜一個台灣地名？",
+    "question": "暴風雨來臨前只見「天昏地暗」，連頭頂的太陽都變得黑漆漆一片，猜一台灣地名？",
     "options": [
       "霧峰",
       "清水",
@@ -40543,7 +40543,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "當地因環境變遷導致「地層下陷」，地面硬生生凹出一個大洞，猜一個台灣地名？",
+    "question": "當地因環境變遷導致「地層下陷」，地面硬生生凹出一個大洞，打一台灣地名？",
     "options": [
       "平溪",
       "石碇",
@@ -40563,7 +40563,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "黃昏海邊「退潮」過後，原本拍打岸邊的晚潮終於停了下來，猜一個台灣地名？",
+    "question": "黃昏海邊「退潮」過後，原本拍打岸邊的晚潮終於停了下來，射一台灣地名？",
     "options": [
       "汐止",
       "淡水",
@@ -40583,7 +40583,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "晚輩向長輩祝壽時常祝福他「一生無恙」，這四個字能化為哪一個台灣地名？",
+    "question": "晚輩祝壽常賀「一生無恙」，射一台灣地名？",
     "options": [
       "歸仁",
       "永康",
@@ -40603,7 +40603,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "去海邊玩耍時異想天開拿著「菜籃裝沙」，結果沙子沿著洞口一路漏光光，猜一個台灣地名？",
+    "question": "去海邊玩耍時異想天開拿著「菜籃裝沙」，結果沙子沿著洞口一路漏光光，猜一台灣地名？",
     "options": [
       "清水",
       "梧棲",
@@ -40623,7 +40623,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "夏天傍晚穿短袖在河邊散步，沒擦防蚊液就「被蚊子咬」了一大包，猜一個台灣地名？",
+    "question": "夏天傍晚穿短袖在河邊散步，沒擦防蚊液就「被蚊子咬」了一大包，打一台灣地名？",
     "options": [
       "鹿港",
       "安平",
@@ -40643,7 +40643,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "春雷響起一場及時雨落下，山坡泥土裡冒出滿地「雨後春筍」，猜一個台灣地名？",
+    "question": "春雷響起一場及時雨落下，山坡泥土裡冒出滿地「雨後春筍」，射一台灣地名？",
     "options": [
       "竹山",
       "新竹",
@@ -40663,7 +40663,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "這裡一年到頭氣候溫暖宜人，堪稱「四季如春」，猜一個台灣地名？",
+    "question": "這裡一年到頭氣候溫暖宜人，堪稱「四季如春」，猜一台灣地名？",
     "options": [
       "潮州",
       "東港",
@@ -40683,7 +40683,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "花園裡盛開的植物一朵接一朵緊密相連，開得滿園繽紛，猜一個台灣地名？",
+    "question": "花園裡盛開的植物一朵接一朵緊密相連，開得滿園繽紛，打一台灣地名？",
     "options": [
       "桃園",
       "宜蘭",
@@ -40703,7 +40703,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "劉備、關羽、張飛三人當年「結義成為異姓兄弟」的庭園，對應哪一個台灣地名？",
+    "question": "劉備、關羽、張飛當年「結義成為異姓兄弟」的庭園，猜一台灣地名？",
     "options": [
       "桃園",
       "苗栗",
@@ -40723,7 +40723,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "形容一位男兒「體格挺拔魁梧、氣勢威武不凡」，宛如豪傑之姿，猜一個台灣地名？",
+    "question": "形容一位男兒「體格挺拔魁梧、氣勢威武不凡」，宛如豪傑之姿，射一台灣地名？",
     "options": [
       "台北",
       "高雄",
@@ -40743,7 +40743,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "大考放榜了，這位勤奮苦讀的學生果然「考上第一名」獨占鰲頭，猜一個台灣地名？",
+    "question": "大考放榜了，這位勤奮苦讀的學生果然「考上第一名」獨占鰲頭，猜一台灣地名？",
     "options": [
       "六甲",
       "佳里",
@@ -40763,7 +40763,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "這條重要幹道連續一整個星期「從禮拜一塞車到禮拜天」，天天動彈不得，猜一個台灣地名？",
+    "question": "這條重要幹道連續一整個星期「從禮拜一塞車到禮拜天」，天天動彈不得，打一台灣地名？",
     "options": [
       "五堵",
       "六堵",
@@ -40783,7 +40783,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "「春夏秋冬」四個時序依序輪流替換，合起來剛好是哪一個台灣地名？",
+    "question": "「春夏秋冬」四時依序輪替，打一台灣地名？",
     "options": [
       "四季",
       "八德",
@@ -40803,7 +40803,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "秋收時節望去，只見「五穀富饒、一望無際的平疇沃野」，猜一個台灣地名？",
+    "question": "秋收時節望去，只見「五穀富饒、一望無際的平疇沃野」，射一台灣地名？",
     "options": [
       "大雅",
       "豐原",
@@ -40823,7 +40823,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "清晨登山遠眺，只見「白嵐水氣繚繞在最高山巔之上」，宛如仙境，猜一個台灣地名？",
+    "question": "清晨登山遠眺，只見「白嵐水氣繚繞在最高山巔之上」，宛如仙境，猜一台灣地名？",
     "options": [
       "竹山",
       "集集",
@@ -40843,7 +40843,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "清代官府設立新縣時，期盼藉此「顯揚禮教、感服民心」，猜一個台灣地名？",
+    "question": "清代官府設立新縣時，期盼藉此「顯揚禮教、感服民心」，打一台灣地名？",
     "options": [
       "基隆",
       "新竹",
@@ -40863,7 +40863,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "廟口酬神戲開演了，主角選在「戲臺正中央」的位置登台亮相，猜一個台灣地名？",
+    "question": "廟口酬神戲開演了，主角選在「戲臺正中央」的位置登台亮相，射一台灣地名？",
     "options": [
       "台中",
       "台南",
@@ -40883,7 +40883,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "古人離鄉背井前往京城趕考，一路「長途跋涉」走過極為遙遠的路程，猜一個台灣地名？",
+    "question": "古人離鄉背井前往京城趕考，一路「長途跋涉」走過極為遙遠的路程，猜一台灣地名？",
     "options": [
       "金山",
       "萬里",
@@ -40903,7 +40903,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "採礦工人走進陡峭高嶺，竟然挖到一整座「閃耀黃澄寶藏的高峰」，頓時歡聲雷動，猜一個台灣地名？",
+    "question": "採礦工人走進陡峭高嶺，竟然挖到一整座「閃耀黃澄寶藏的高峰」，頓時歡聲雷動，打一台灣地名？",
     "options": [
       "玉山",
       "竹山",
@@ -40923,7 +40923,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "大學生為了趕期末報告，從天黑一路寫到天亮「整夜都沒睡覺」，猜一個台灣地名？",
+    "question": "大學生為了趕期末報告，從天黑一路寫到天亮「整夜都沒睡覺」，射一台灣地名？",
     "options": [
       "苑裡",
       "後龍",
@@ -40943,7 +40943,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "寒流過境後「歲末嚴寒大雪紛飛覆蓋整座高嶺」，呈現一片銀白世界，猜一個台灣地名？",
+    "question": "寒流過境後「歲末嚴寒大雪紛飛覆蓋整座高嶺」，呈現一片銀白世界，猜一台灣地名？",
     "options": [
       "冬山",
       "員山",
@@ -40963,7 +40963,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "戰場上的敗軍不再向南撤退，決定改往北方舉起雙手「歸順」，猜一個台灣地名？",
+    "question": "戰場上的敗軍不再向南撤退，決定改往北方舉起雙手「歸順」，打一台灣地名？",
     "options": [
       "南港",
       "北投",
@@ -40983,7 +40983,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "在房子的那一側立起一面大牆壁，剛好把「清晨日出方向」的朝陽遮蔽起來，猜一個台灣地名？",
+    "question": "在房子的那一側立起一面大牆壁，剛好把「清晨日出方向」的朝陽遮蔽起來，射一台灣地名？",
     "options": [
       "台東",
       "東港",
@@ -41003,7 +41003,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "傍晚太陽準備落下去了，守城士兵趕緊把「日落那一側的城門闔上」，猜一個台灣地名？",
+    "question": "傍晚太陽準備落下去了，守城士兵趕緊把「日落那一側的城門闔上」，猜一台灣地名？",
     "options": [
       "關山",
       "西螺",
@@ -41023,7 +41023,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "這匹馳騁沙場多年的老千里駒德高望重，連晚輩都尊稱牠一聲「老前輩」，猜一個台灣地名？",
+    "question": "這匹馳騁沙場多年的老千里駒德高望重，連晚輩都尊稱牠一聲「老前輩」，打一台灣地名？",
     "options": [
       "馬公",
       "白沙",
@@ -41043,7 +41043,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "《論語》名言說「一日克己復禮」，就能讓天下人心皆有所歸屬並實踐仁愛，猜一個台灣地名？",
+    "question": "《論語》名言說「一日克己復禮」，就能讓天下人心皆有所歸屬並實踐仁愛，射一台灣地名？",
     "options": [
       "仁德",
       "歸仁",
@@ -41063,7 +41063,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "古代朝廷中專責輔佐皇太子修養德行、位高權重的重臣官銜，成了台灣哪一個市鎮的名字？",
+    "question": "古代專責輔佐皇太子修德的朝廷重臣官銜，射一台灣地名？",
     "options": [
       "朴子",
       "布袋",
@@ -41083,7 +41083,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "一天是二十四小時，那麼「七十二小時」合起來會變成哪一個國字？",
+    "question": "七十二小時，打一字？",
     "options": [
       "昌",
       "早",
@@ -41103,7 +41103,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "「需要一半，留下一半」，兩邊各取一半拼湊起來就成了天上響徹雲霄的哪一個國字？",
+    "question": "「需要一半，留下一半」，射一字？",
     "options": [
       "雪",
       "雷",
@@ -41123,7 +41123,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "書生仔細研讀了「半部春秋」，把這兩字各取一半重新拼起來，猜一個國字？",
+    "question": "「半部春秋」，猜一字？",
     "options": [
       "泰",
       "春",
@@ -41143,7 +41143,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "「雖有十張口，只有一顆心」，這句謎面形容的是哪一個國字？",
+    "question": "「雖有十張口，只有一顆心」，打一字？",
     "options": [
       "想",
       "思",
@@ -41163,7 +41163,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "「夕陽西下，還張著嘴巴說話」，這幅暮色畫面拼出了哪一個國字？",
+    "question": "「夕陽西下，還張著嘴巴說話」，射一字？",
     "options": [
       "多",
       "外",
@@ -41183,7 +41183,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "「一個人急急忙忙躲進門裡面」，身影一晃而過就看不見了，猜一個國字？",
+    "question": "「一個人急急忙忙躲進門裡面」，身影一晃而過就看不見了，打一字？",
     "options": [
       "閉",
       "閃",
@@ -41203,7 +41203,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "「把一顆心緊緊關在門裡面」，難怪整天覺得鬱卒喘不過氣，猜一個國字？",
+    "question": "「把一顆心緊緊關在門裡面」，難怪整天覺得鬱卒喘不過氣，射一字？",
     "options": [
       "閒",
       "聞",
@@ -41223,7 +41223,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "「千里迢迢相逢成一線」，字面份量卻沉甸甸有千斤之感，猜一個國字？",
+    "question": "「千里迢迢相逢成一線」，字面份量卻沉甸甸有千斤之感，猜一字？",
     "options": [
       "懂",
       "重",
@@ -41243,7 +41243,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "「有心就令人討厭，無心卻能奪得第二名」，這說的是哪一個國字？",
+    "question": "「有心令人討厭，無心卻奪第二名」，猜一字？",
     "options": [
       "惡",
       "次",
@@ -41263,7 +41263,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "「大太陽底下卻乾得連一滴水都沒有」，農田龜裂讓農夫看了直發愁，猜一個國字？",
+    "question": "「大太陽底下卻乾得連一滴水都沒有」，農田龜裂讓農夫看了直發愁，打一字？",
     "options": [
       "早",
       "旦",
@@ -41283,7 +41283,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "「眼睛已經失去了光彩」，眼前一片漆黑什麼景物都瞧不見，猜一個國字？",
+    "question": "「眼睛已經失去了光彩」，眼前一片漆黑什麼景物都瞧不見，射一字？",
     "options": [
       "忘",
       "盲",
@@ -41303,7 +41303,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "「三個朋友聚在茶館裡高談闊論」，三張嘴巴說個沒完，猜一個國字？",
+    "question": "「三個朋友聚在茶館裡高談闊論」，三張嘴巴說個沒完，猜一字？",
     "options": [
       "呂",
       "囂",
@@ -41323,7 +41323,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "「大丈夫始終不願出頭」，反而撐起頭頂上的一片蒼穹，猜一個國字？",
+    "question": "「大丈夫始終不願出頭」，反而撐起頭頂上的一片蒼穹，打一字？",
     "options": [
       "大",
       "太",
@@ -41343,7 +41343,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "「太陽剛剛躍出地平線」，象徵清晨破曉、萬象更新的時刻，猜一個國字？",
+    "question": "「太陽剛剛躍出地平線」，象徵清晨破曉、萬象更新的時刻，射一字？",
     "options": [
       "早",
       "旦",
@@ -41363,7 +41363,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "原本是個「自大」的人，偏偏又多了一「點」壞毛病，反而讓大家避之唯恐不及，猜一個國字？",
+    "question": "原本是個「自大」的人，偏偏又多了一「點」壞毛病，反而讓大家避之唯恐不及，猜一字？",
     "options": [
       "息",
       "鼻",
@@ -41383,7 +41383,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "「上不在上，下不在下，人有它大，天沒有它大」，這首經典流傳的字謎猜哪一個國字？",
+    "question": "「上不在上，下不在下，人有它大，天沒有它大」，打一字？",
     "options": [
       "一",
       "二",
@@ -41403,7 +41403,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "「有馬能行千里，有土能種莊稼，有人不是你我，有水能養魚蝦」，請問共通的核心是哪一個國字？",
+    "question": "「有馬能行千里，有土能種莊稼，有人不是你我，有水能養魚蝦」，射一字？",
     "options": [
       "皮",
       "也",
@@ -41423,7 +41423,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "「十位哥哥聚在一塊兒」，個個身懷本領、能克服萬難，猜一個國字？",
+    "question": "「十位哥哥聚在一塊兒」，個個身懷本領、能克服萬難，打一字？",
     "options": [
       "古",
       "競",
@@ -41443,7 +41443,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "「田裡的禾苗遇見了一把火」，連帶讓人的心頭也跟著泛起層層煩憂，猜一個國字？",
+    "question": "「田裡的禾苗遇見了一把火」，連帶讓人的心頭也跟著泛起層層煩憂，射一字？",
     "options": [
       "愁",
       "怨",
@@ -41463,7 +41463,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "「一顆心被斜飛而過的一箭直直刺穿」，象徵非達成不可的堅定決意，猜一個國字？",
+    "question": "「一顆心被斜飛而過的一箭直直刺穿」，象徵非達成不可的堅定決意，猜一字？",
     "options": [
       "心",
       "志",
@@ -41483,7 +41483,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "整套系列小說買回家後，清點發現偏偏少了一本書，猜一句成語？",
+    "question": "整套系列小說買回家後，清點發現偏偏少了一本書，打一成語？",
     "options": [
       "缺一不可",
       "一應俱全",
@@ -41503,7 +41503,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "走在森林步道時，突然看見一隻大黑熊迎面走來，猜一句成語？",
+    "question": "走在森林步道時，突然看見一隻大黑熊迎面走來，射一成語？",
     "options": [
       "虎背熊腰",
       "有備而來",
@@ -41523,7 +41523,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "走遍這整條街道，竟然找不到半個郵筒可以投遞信件，猜一句成語？",
+    "question": "走遍這整條街道，竟然找不到半個郵筒可以投遞信件，猜一成語？",
     "options": [
       "音訊全無",
       "半信半疑",
@@ -41543,7 +41543,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "知名量販賣場「好市多」在半夜居然傳出鬧鬼的消息，猜一句成語？",
+    "question": "知名量販賣場「好市多」在半夜居然傳出鬧鬼的消息，打一成語？",
     "options": [
       "群魔亂舞",
       "鬼哭神號",
@@ -41563,7 +41563,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "哪一種說話浮誇油滑的人，最不適合到加油站應徵上班，猜一句成語？",
+    "question": "哪一種說話浮誇油滑的人，最不適合到加油站應徵上班，射一成語？",
     "options": [
       "油腔滑調",
       "添油加醋",
@@ -41583,7 +41583,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "一輛高速列車在八萬六千四百秒內，恰好行駛完一千公里路程，猜一句成語？",
+    "question": "一輛高速列車在八萬六千四百秒內，恰好行駛完一千公里路程，猜一成語？",
     "options": [
       "風馳電掣",
       "一日千里",
@@ -41603,7 +41603,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "一隻小蜜蜂飛進書房，安安靜靜地停在桌上的日曆上，猜一句成語？",
+    "question": "一隻小蜜蜂飛進書房，安安靜靜地停在桌上的日曆上，打一成語？",
     "options": [
       "花團錦簇",
       "春暖花開",
@@ -41623,7 +41623,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "一群小狗圍坐成一圈開會討論事情，現場半個人類也沒有，猜一句成語？",
+    "question": "一群小狗圍坐成一圈開會討論事情，現場半個人類也沒有，射一成語？",
     "options": [
       "犬馬之勞",
       "雞犬相聞",
@@ -41643,7 +41643,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "阿明買了一台完全沒有任何刻度和數字的電子體重計，猜一句成語？",
+    "question": "阿明買了一台完全沒有任何刻度和數字的電子體重計，猜一成語？",
     "options": [
       "不知輕重",
       "斤斤計較",
@@ -41663,7 +41663,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "連擲十次普通六面骰子，每次點數卻永遠只落在一、二、五或六點，猜一句成語？",
+    "question": "連擲十次普通六面骰子，每次點數卻永遠只落在一、二、五或六點，打一成語？",
     "options": [
       "五花八門",
       "不三不四",
@@ -41683,7 +41683,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "玩數字點名遊戲時故意漏掉一號，直接從二號開始往下喊出三號，猜一句成語？",
+    "question": "玩數字點名遊戲時故意漏掉一號，直接從二號開始往下喊出三號，射一成語？",
     "options": [
       "一呼百應",
       "獨一無二",
@@ -41703,7 +41703,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "選手在舉重比賽上台只舉起一次槓鈴，就同時抱走金牌與破紀錄雙重獎金，猜一句成語？",
+    "question": "選手在舉重比賽上台只舉起一次槓鈴，就同時抱走金牌與破紀錄雙重獎金，猜一成語？",
     "options": [
       "一箭雙鵰",
       "雙管齊下",
@@ -41723,7 +41723,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "消防局總機在同一分鐘內湧入十萬通失火報案電話，現場警鈴大作，猜一句成語？",
+    "question": "消防局總機在同一分鐘內湧入十萬通失火報案電話，現場警鈴大作，打一成語？",
     "options": [
       "十萬火急",
       "火燒眉毛",
@@ -41743,7 +41743,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "長途客運才剛開到這段路程的中間就突然拋錨熄火，車廠判定只能直接報銷淘汰，猜一句成語？",
+    "question": "長途客運才剛開到這段路程的中間就突然拋錨熄火，車廠判定只能直接報銷淘汰，射一成語？",
     "options": [
       "前功盡棄",
       "半途而廢",
@@ -41763,7 +41763,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "威猛的哥吉拉突然現身，把旁邊一隻迷你的妖精嚇得跳起來，猜一句成語？",
+    "question": "威猛的哥吉拉突然現身，把旁邊一隻迷你的妖精嚇得跳起來，猜一成語？",
     "options": [
       "魂飛魄散",
       "膽戰心驚",
@@ -41783,7 +41783,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "動物園為了節省空間，決定將兩匹駿馬與兩隻孟加拉虎合養在同一個園區，猜一句成語？",
+    "question": "動物園為了節省空間，決定將兩匹駿馬與兩隻孟加拉虎合養在同一個園區，打一成語？",
     "options": [
       "龍爭虎鬥",
       "人仰馬翻",
@@ -41803,7 +41803,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "台灣傳統市場買菜時，天平左盤放半台斤豬肉、右盤放八台兩青菜，兩邊竟剛好一樣重，猜一句成語？",
+    "question": "台灣傳統市場買菜時，天平左盤放半台斤豬肉、右盤放八台兩青菜，兩邊竟剛好一樣重，射一成語？",
     "options": [
       "半斤八兩",
       "不相上下",
@@ -41823,7 +41823,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "考卷上只是一格一分的簡單填充格，阿明卻洋洋灑灑寫了三千字長文，猜一句成語？",
+    "question": "考卷上只是一格一分的簡單填充格，阿明卻洋洋灑灑寫了三千字長文，猜一成語？",
     "options": [
       "長篇大論",
       "小題大作",
@@ -41843,7 +41843,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "力量大賽已經頒獎結束，冠軍選手卻又折返舞台把槓鈴重新扛起來一次，猜一句成語？",
+    "question": "力量大賽已經頒獎結束，冠軍選手卻又折返舞台把槓鈴重新扛起來一次，打一成語？",
     "options": [
       "畫蛇添足",
       "錦上添花",
@@ -41863,7 +41863,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "客廳桌上擺了兩座故障的古董老時鐘，指針卡死完全不會走，猜一句成語？",
+    "question": "客廳桌上擺了兩座故障的古董老時鐘，指針卡死完全不會走，射一成語？",
     "options": [
       "分秒必爭",
       "光陰似箭",
@@ -41883,7 +41883,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "這家養生館的足底按摩師傅對腳部穴道瞭若指掌，每天上班都笑咪咪的，猜一句成語？",
+    "question": "這家養生館的足底按摩師傅對腳部穴道瞭若指掌，每天上班都笑咪咪的，猜一成語？",
     "options": [
       "知足常樂",
       "樂不可支",
@@ -41903,7 +41903,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "國際鋼琴大師才剛坐上舞台舉起雙手，工作人員立刻把三角鋼琴推到他面前，猜一句成語？",
+    "question": "國際鋼琴大師才剛坐上舞台舉起雙手，工作人員立刻把三角鋼琴推到他面前，打一成語？",
     "options": [
       "得心應手",
       "手到擒來",
@@ -41923,7 +41923,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "兩位老友在海邊迎著強勁海風邊聊天邊大笑，耳邊呼呼作響，猜一句成語？",
+    "question": "兩位老友在海邊迎著強勁海風邊聊天邊大笑，耳邊呼呼作響，射一成語？",
     "options": [
       "春風得意",
       "笑逐顏開",
@@ -41943,7 +41943,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "魔術師輕輕一揮魔杖，就把一張千元大鈔變成整整一萬朵鮮花，猜一句成語？",
+    "question": "魔術師輕輕一揮魔杖，就把一張千元大鈔變成整整一萬朵鮮花，猜一成語？",
     "options": [
       "花團錦簇",
       "曇花一現",
@@ -41963,7 +41963,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "小象生平第一次去非洲大草原旅行，太喜歡當地景色，結果連續去了兩趟非洲，猜一句成語？",
+    "question": "小象生平第一次去非洲大草原旅行，太喜歡當地景色，結果連續去了兩趟非洲，打一成語？",
     "options": [
       "想入非非",
       "異想天開",
@@ -41983,7 +41983,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "有個人趁著大家熟睡，半夜暗中把牆上標著今天日期的月曆撕下改成明天的，猜一句成語？",
+    "question": "有個人趁著大家熟睡，半夜暗中把牆上標著今天日期的月曆撕下改成明天的，射一成語？",
     "options": [
       "改朝換代",
       "偷天換日",
@@ -42003,7 +42003,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "寒流飄雪的夜裡，朋友冒寒帶了一箱烤肉用的黑亮木炭來替你生火取暖，猜一句成語？",
+    "question": "寒流飄雪的夜裡，朋友冒寒帶了一箱烤肉用的黑亮木炭來替你生火取暖，猜一成語？",
     "options": [
       "冰天雪地",
       "錦上添花",
@@ -42023,7 +42023,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "動物園裡的黑猩猩穿上筆挺西裝、繫好領帶，頭上還戴著一頂紳士禮帽，猜一句成語？",
+    "question": "動物園裡的黑猩猩穿上筆挺西裝、繫好領帶，頭上還戴著一頂紳士禮帽，打一成語？",
     "options": [
       "人模人樣",
       "西裝筆挺",
@@ -42043,7 +42043,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "桌上一大疊流行漫畫書裡面，竟然只有最上面這一本是貨真價實的儒家經書，猜一句成語？",
+    "question": "桌上一大疊流行漫畫書裡面，竟然只有最上面這一本是貨真價實的儒家經書，射一成語？",
     "options": [
       "一本正經",
       "開卷有益",
@@ -42063,7 +42063,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "企鵝天生沒有靠翅膀飛翔的能力，某天夜裡卻從封閉的動物園裡憑空消失，猜一句成語？",
+    "question": "企鵝天生沒有靠翅膀飛翔的能力，某天夜裡卻從封閉的動物園裡憑空消失，猜一成語？",
     "options": [
       "插翅難飛",
       "不翼而飛",
@@ -42083,7 +42083,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "山羊打電話給老鷹，電話卻響了半天始終沒有人接聽，猜一句成語？",
+    "question": "山羊打電話給老鷹，電話卻響了半天始終沒有人接聽，打一成語？",
     "options": [
       "置若罔聞",
       "音訊全無",
@@ -42103,7 +42103,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "去家具店挑選客廳沙發時，阿強堅持身體既不往旁邊傾斜靠牆，也不坐上任何椅子，猜一句成語？",
+    "question": "去家具店挑選客廳沙發時，阿強堅持身體既不往旁邊傾斜靠牆，也不坐上任何椅子，射一成語？",
     "options": [
       "正襟危坐",
       "坐立難安",
@@ -42123,7 +42123,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "小腿被蚊子叮了好幾個紅腫包癢得要命，他卻咬牙忍住不彎腰，也不伸手抓癢，猜一句成語？",
+    "question": "小腿被蚊子叮了好幾個紅腫包癢得要命，他卻咬牙忍住不彎腰，也不伸手抓癢，猜一成語？",
     "options": [
       "不屈不撓",
       "咬牙切齒",
@@ -42143,7 +42143,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "傳統打擊樂手演奏大鼓時，故意不敲打鼓面正中央，反而專挑鼓框邊緣和側面敲打，猜一句成語？",
+    "question": "傳統打擊樂手演奏大鼓時，故意不敲打鼓面正中央，反而專挑鼓框邊緣和側面敲打，打一成語？",
     "options": [
       "一鳴驚人",
       "旁敲側擊",
@@ -42163,7 +42163,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "在博物館看見一隻從沒見過的奇特珍獸後，他回家就一直想著要立刻搬家，猜一句成語？",
+    "question": "在博物館看見一隻從沒見過的奇特珍獸後，他回家就一直想著要立刻搬家，射一成語？",
     "options": [
       "喜新厭舊",
       "安土重遷",
@@ -42203,7 +42203,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "桌面上擺著「一口井、一杯茶、兩個空杯子」，猜一種在台灣街頭常見的職業稱呼？",
+    "question": "桌上擺著「一口井、一杯茶、兩個空杯子」，猜一常見街頭職業？",
     "options": [
       "警察伯伯",
       "茶行老闆",
@@ -42323,7 +42323,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "大野狼突然衝進羊圈準備飽餐一頓，羊群卻瞬間拔腿跑得一隻不剩，猜一種台灣常見水果？",
+    "question": "大野狼衝進羊圈想飽餐一頓，羊群卻瞬間跑得一隻不剩，打一水果？",
     "options": [
       "葡萄",
       "楊桃",
@@ -42783,7 +42783,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "烈焰雙雙落入清溪裡，喝起來卻毫不鹹澀，猜一個台灣地名？",
+    "question": "烈焰雙雙落入清溪裡，喝起來卻毫不鹹澀，猜一台灣地名？",
     "options": [
       "淡水",
       "清水",
@@ -42803,7 +42803,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "旅人趕路走到累了，靜靜靠著一棵大樹乘涼歇口氣，猜一個國字？",
+    "question": "旅人趕路走到累了，靜靜靠著一棵大樹乘涼歇口氣，打一字？",
     "options": [
       "體",
       "休",
@@ -42823,7 +42823,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "家裡同時有女兒也有兒子陪伴，生活過得幸福美滿，猜一個國字？",
+    "question": "家裡同時有女兒也有兒子陪伴，生活過得幸福美滿，射一字？",
     "options": [
       "媽",
       "妙",
@@ -42843,7 +42843,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "站沒站相、坐沒坐相，做事偏偏就是不夠端正，猜一個國字？",
+    "question": "站沒站相、坐沒坐相，做事偏偏就是不夠端正，猜一字？",
     "options": [
       "斜",
       "傾",
@@ -42863,7 +42863,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "進也進不去、退也退不出來，不上不下僵在半路上，猜一個國字？",
+    "question": "進也進不去、退也退不出來，不上不下僵在半路上，打一字？",
     "options": [
       "卡",
       "停",
@@ -42883,7 +42883,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "簡單",
-    "question": "三棵大樹肩並肩聚在一起遮蔭乘涼，變成一片綠意，猜一個國字？",
+    "question": "三棵大樹肩並肩聚在一起遮蔭乘涼，變成一片綠意，射一字？",
     "options": [
       "林",
       "森",
@@ -42903,7 +42903,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "許願不說出口，只在心裡默默祈禱，猜一個國字？",
+    "question": "許願不說出口，只在心裡默默祈禱，猜一字？",
     "options": [
       "牛",
       "許",
@@ -42923,7 +42923,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "小兔子跑得太急，不小心把身後的短尾巴弄丟了，猜一個國字？",
+    "question": "小兔子跑得太急，不小心把身後的短尾巴弄丟了，打一字？",
     "options": [
       "兔",
       "逸",
@@ -42943,7 +42943,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "考卷滿分少了一分，只能遺憾拿下九十九，猜一個國字？",
+    "question": "考卷滿分少了一分，只能遺憾拿下九十九，射一字？",
     "options": [
       "白",
       "百",
@@ -42963,7 +42963,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "天天吃消夜剛好滿半個月，體重果然立刻橫向發展，猜一個國字？",
+    "question": "天天吃消夜剛好滿半個月，體重果然立刻橫向發展，猜一字？",
     "options": [
       "肥",
       "胖",
@@ -42983,7 +42983,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "七位朋友跑進草叢玩躲貓貓，結果每個人頭頂都長出青草，猜一個國字？",
+    "question": "七位朋友跑進草叢玩躲貓貓，結果每個人頭頂都長出青草，打一字？",
     "options": [
       "草",
       "葉",
@@ -43003,7 +43003,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "這棵會結果的植物裡，居然一口氣住著十八個小孩，猜一個國字？",
+    "question": "這棵會結果的植物裡，居然一口氣住著十八個小孩，射一字？",
     "options": [
       "桃",
       "杏",
@@ -43023,7 +43023,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "三個人趁著天氣晴朗，相約出門一起去曬太陽，猜一個國字？",
+    "question": "三個人趁著天氣晴朗，相約出門一起去曬太陽，猜一字？",
     "options": [
       "春",
       "夏",
@@ -43043,7 +43043,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "有個人背起簡單行囊，決定搬進深山裡修煉長生，猜一個國字？",
+    "question": "有個人背起簡單行囊，決定搬進深山裡修煉長生，打一字？",
     "options": [
       "佛",
       "仙",
@@ -43063,7 +43063,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "普通",
-    "question": "陽光太刺眼了，他趕緊把手舉到額頭前遮住眼睛往遠方張望，猜一個國字？",
+    "question": "陽光太刺眼了，他趕緊把手舉到額頭前遮住眼睛往遠方張望，射一字？",
     "options": [
       "瞄",
       "視",
@@ -43083,7 +43083,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "這隻黑漆漆的小飛禽，黑到連眼睛都消失不見了，猜一個國字？",
+    "question": "這隻黑漆漆的小飛禽，黑到連眼睛都消失不見了，猜一字？",
     "options": [
       "鴉",
       "鳥",
@@ -43103,7 +43103,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "算算已經過了整整二十一天，彷彿是很久以前的事了，猜一個國字？",
+    "question": "算算已經過了整整二十一天，彷彿是很久以前的事了，打一字？",
     "options": [
       "昔",
       "舊",
@@ -43123,7 +43123,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "剛好選在十月十日雙十節這天迎來第一道曙光，猜一個國字？",
+    "question": "剛好選在十月十日雙十節這天迎來第一道曙光，射一字？",
     "options": [
       "晨",
       "朝",
@@ -43143,7 +43143,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "這個人箭術明明一流，面對大家卻老是委屈地低頭彎腰，猜一個國字？",
+    "question": "這個人箭術明明一流，面對大家卻老是委屈地低頭彎腰，猜一字？",
     "options": [
       "短",
       "低",
@@ -43163,7 +43163,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "一位旅人走進草木茂密的樹林裡歇腳解渴，猜一個國字？",
+    "question": "一位旅人走進草木茂密的樹林裡歇腳解渴，打一字？",
     "options": [
       "水",
       "葉",
@@ -43183,7 +43183,7 @@ window.QUIZ_QUESTIONS = [
   {
     "category": "冷笑話",
     "difficulty": "困難",
-    "question": "這戶人家不算大，每天開飯卻整整有十一張嘴等著吃，猜一個國字？",
+    "question": "這戶人家不算大，每天開飯卻整整有十一張嘴等著吃，射一字？",
     "options": [
       "吉",
       "家",

@@ -19,17 +19,61 @@
   const SESSION_GUEST_KEY = "quiz_king_session_guest_v1";
   const SEEN_QUESTIONS_KEY = "quiz_king_seen_questions_v1";
   const LAST_ROUND_KEY = "quiz_king_last_round_v1";
+  const SEEN_CHANGELOG_VERSION_KEY = "quiz_king_seen_version_v1";
   const SUPABASE_AUTH_KEY = "quiz_king_supabase_auth_v1";
   const SUPABASE_URL = "https://uwixdqmzvwghllccmnjl.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1EFu8LrWP0aAvZQpkI7dGg_rUHXVXPx";
   const MAX_LEADERBOARD = 10;
   const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
+  const APP_VERSION = "2026-12-22-d";
+  const CHANGELOG_ENTRIES = [
+    {
+      version: "2026-12-22-d",
+      date: "2026/12/22",
+      title: "「冷笑話」台灣燈謎大升級（共 11 類 2,200 題）＋ 更新日誌",
+      items: [
+        "依《臺灣燈謎》《燈謎菁華》等公開來源補入 150 題台灣地名、會意拆字、雙關成語與台語諧音燈謎，並移出純科學題。",
+        "首頁新增可收合更新紀錄膠囊與 NEW 提示，以後改版一眼就知道新內容。"
+      ]
+    },
+    {
+      version: "2026-12-22-a",
+      date: "2026/12/22",
+      title: "拆分「自然」與「電腦程式」分類",
+      items: [
+        "將原本科學分類獨立拆為自然（200 題）與電腦程式（200 題），含前後端、演算法、網路與資安題目。"
+      ]
+    },
+    {
+      version: "2026-12-20-j",
+      date: "2026/12/20",
+      title: "四選項逐一解說 ＋ 公開參考來源標註",
+      items: [
+        "作答後不只顯示正解，A–D 四個選項各自都有詳細解說，並附上法規／辭典／官方典藏參考來源。",
+        "徹底重寫最早 40 題起步題庫，確保全數原創且無版權疑慮。"
+      ]
+    },
+    {
+      version: "2026-12-20-i",
+      date: "2026/12/20",
+      title: "Supabase 雲端共享排行榜上線",
+      items: [
+        "不登入即可免費試玩並即時比對全班雲端排名落點；登入帳號後 1 人限 1 席次，防止開無痕與換名霸榜。"
+      ]
+    }
+  ];
 
   const els = {
     homeScreen: document.getElementById("home-screen"),
     quizScreen: document.getElementById("quiz-screen"),
     resultScreen: document.getElementById("result-screen"),
+    changelogToggleBtn: document.getElementById("changelog-toggle-btn"),
+    changelogNewBadge: document.getElementById("changelog-new-badge"),
+    changelogLatestText: document.getElementById("changelog-latest-text"),
+    changelogArrow: document.getElementById("changelog-arrow"),
+    changelogPanel: document.getElementById("changelog-panel"),
+    changelogList: document.getElementById("changelog-list"),
     cloudAuthStatus: document.getElementById("cloud-auth-status"),
     toggleAuthBtn: document.getElementById("toggle-auth-btn"),
     logoutBtn: document.getElementById("logout-btn"),
@@ -1359,6 +1403,81 @@
     els.refreshCloudBtn.addEventListener("click", fetchCloudLeaderboard);
   }
 
+  function hasSeenLatestChangelog() {
+    try {
+      return localStorage.getItem(SEEN_CHANGELOG_VERSION_KEY) === APP_VERSION;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function markChangelogSeen() {
+    try {
+      localStorage.setItem(SEEN_CHANGELOG_VERSION_KEY, APP_VERSION);
+    } catch (err) {}
+    if (els.changelogNewBadge) els.changelogNewBadge.hidden = true;
+  }
+
+  function renderChangelog() {
+    if (!els.changelogList || CHANGELOG_ENTRIES.length === 0) return;
+    if (els.changelogPanel) els.changelogPanel.hidden = true;
+    const latest = CHANGELOG_ENTRIES[0];
+    if (els.changelogLatestText) {
+      els.changelogLatestText.textContent = `🆕 ${latest.date} 更新：${latest.title}`;
+    }
+    if (els.changelogNewBadge) {
+      els.changelogNewBadge.hidden = hasSeenLatestChangelog();
+    }
+    els.changelogList.replaceChildren();
+    CHANGELOG_ENTRIES.forEach((entry) => {
+      const li = document.createElement("li");
+      li.className = "changelog-item";
+
+      const head = document.createElement("div");
+      head.className = "changelog-item-head";
+
+      const dateSpan = document.createElement("span");
+      dateSpan.className = "changelog-date";
+      dateSpan.textContent = entry.date;
+
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "changelog-item-title";
+      titleSpan.textContent = entry.title;
+
+      head.append(dateSpan, titleSpan);
+
+      const subList = document.createElement("ul");
+      subList.className = "changelog-sublist";
+      entry.items.forEach((text) => {
+        const sub = document.createElement("li");
+        sub.textContent = text;
+        subList.appendChild(sub);
+      });
+
+      li.append(head, subList);
+      els.changelogList.appendChild(li);
+    });
+  }
+
+  function toggleChangelog() {
+    if (!els.changelogPanel || !els.changelogToggleBtn) return;
+    const opening = els.changelogPanel.hidden;
+    els.changelogPanel.hidden = !opening;
+    if (els.changelogToggleBtn.setAttribute) {
+      els.changelogToggleBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+    }
+    if (els.changelogArrow) {
+      els.changelogArrow.textContent = opening ? "收起 ▴" : "展開 ▾";
+    }
+    if (opening) {
+      markChangelogSeen();
+    }
+  }
+
+  if (els.changelogToggleBtn) {
+    els.changelogToggleBtn.addEventListener("click", toggleChangelog);
+  }
+
   els.startForm.addEventListener("submit", startRound);
   els.playerName.addEventListener("input", updateGuestPreview);
   els.switchGuestBtn.addEventListener("click", switchToNextGuest);
@@ -1367,6 +1486,7 @@
   els.switchPlayerResultBtn.addEventListener("click", () => playAgain(true));
   els.clearLeaderboardBtn.addEventListener("click", clearLeaderboard);
 
+  renderChangelog();
   updateAuthUI();
   updateGuestPreview();
   updateSeenProgress();

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>聰明大挑戰</title>
-  <link rel="stylesheet" href="style.css?v=20261222c">
+  <link rel="stylesheet" href="style.css?v=20261222d">
 </head>
 <body>
   <div class="app-shell">
@@ -19,6 +19,25 @@
     <main>
       <!-- 首頁畫面 -->
       <section id="home-screen" class="card screen">
+        <div class="changelog-bar" id="changelog-box">
+          <button
+            type="button"
+            id="changelog-toggle-btn"
+            class="changelog-toggle"
+            aria-expanded="false"
+            aria-controls="changelog-panel"
+          >
+            <span class="changelog-summary">
+              <span id="changelog-new-badge" class="changelog-new-badge">NEW</span>
+              <span id="changelog-latest-text">🆕 最近更新內容</span>
+            </span>
+            <span id="changelog-arrow" class="changelog-arrow">展開 ▾</span>
+          </button>
+          <div id="changelog-panel" class="changelog-panel" hidden>
+            <ul id="changelog-list" class="changelog-list"></ul>
+          </div>
+        </div>
+
         <div class="cloud-auth-bar" id="cloud-auth-bar">
           <div class="cloud-auth-summary">
             <span id="cloud-auth-status" class="cloud-status-text">🌐 試玩模式：可自由遊玩並比對雲端榜（登入後才會上傳成績）</span>
@@ -237,6 +256,6 @@
   </div>
 
   <script src="questions.js?v=20261222c"></script>
-  <script src="script.js?v=20261222c"></script>
+  <script src="script.js?v=20261222d"></script>
 </body>
 </html>

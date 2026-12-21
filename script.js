@@ -21,20 +21,21 @@
   const LAST_ROUND_KEY = "quiz_king_last_round_v1";
   const SEEN_CHANGELOG_VERSION_KEY = "quiz_king_seen_version_v1";
   const SUPABASE_AUTH_KEY = "quiz_king_supabase_auth_v1";
+  const ACCOUNT_NAMES_KEY = "quiz_king_account_names_v1";
   const SUPABASE_URL = "https://uwixdqmzvwghllccmnjl.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1EFu8LrWP0aAvZQpkI7dGg_rUHXVXPx";
   const MAX_LEADERBOARD = 10;
   const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
-  const APP_VERSION = "2026-12-22-h";
+  const APP_VERSION = "2026-12-22-i";
   const CHANGELOG_ENTRIES = [
     {
-      version: "2026-12-22-h",
+      version: "2026-12-22-i",
       date: "2026/12/22",
-      title: "雲端帳號即時改名 ＋ 排行榜自動同步更新",
+      title: "雲端帳號自動記憶暱稱 ＋ 排行榜即時改名同步",
       items: [
-        "登入帳號後可直接設定或修改暱稱，點擊「套用暱稱並同步榜單」或開局時都會即時同步更新雲端排行榜名稱，不影響既有最高分。",
-        "排行榜在切換分頁或回到網頁時會自動更新最新名單，其他玩家改名也能即時看到。"
+        "登入帳號後只需設定一次暱稱，之後重新開啟網頁、重玩或跨裝置重新登入都會自動帶入，不需每次重填。",
+        "修改暱稱按「套用暱稱並同步榜單」或直接開局都會即時更新榜上名稱，且排行榜在回到分頁時也會自動同步別人最新改名。"
       ]
     },
     {
@@ -177,6 +178,8 @@
   let lastCloudRoundEntry = null;
   let pendingCloudUpload = false;
   let authSessionFallback = null;
+  let accountNamesFallback = {};
+  let hasUserEditedPlayerName = false;
 
   function canUseFetch() {
     return typeof fetch === "function";
@@ -243,20 +246,51 @@
     return (prefix || "雲端玩家").slice(0, 20);
   }
 
+  function readAccountNameCache(userId) {
+    if (!userId) return "";
+    try {
+      const raw = localStorage.getItem(ACCOUNT_NAMES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          accountNamesFallback = parsed;
+        }
+      }
+    } catch (err) {}
+    return String(accountNamesFallback[userId] || "").trim().slice(0, 20);
+  }
+
+  function saveAccountNameCache(userId, name) {
+    const clean = String(name || "").trim().slice(0, 20);
+    if (!userId || !clean) return;
+    accountNamesFallback[userId] = clean;
+    try {
+      const raw = localStorage.getItem(ACCOUNT_NAMES_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      const nextMap = parsed && typeof parsed === "object" ? parsed : {};
+      nextMap[userId] = clean;
+      accountNamesFallback = nextMap;
+      localStorage.setItem(ACCOUNT_NAMES_KEY, JSON.stringify(nextMap));
+    } catch (err) {}
+  }
+
   function getResolvedAccountName(session) {
     if (!session || !session.user) return "玩家";
     const row = cloudEntries.find((item) => item.user_id === session.user.id);
+    if (row && row.name) return String(row.name).trim().slice(0, 20);
     const saved = String(session.user.displayName || "").trim();
     if (saved) return saved.slice(0, 20);
-    if (row && row.name) return String(row.name).trim().slice(0, 20);
+    const cached = readAccountNameCache(session.user.id);
+    if (cached) return cached;
     return getDefaultAccountDisplayName(session.user.email);
   }
 
   function prefillLoggedInPlayerName(force) {
     const session = readAuthSession();
     if (!session || !els.playerName) return;
-    if (force || !els.playerName.value.trim()) {
+    if (force || !hasUserEditedPlayerName || !els.playerName.value.trim()) {
       els.playerName.value = getResolvedAccountName(session);
+      if (force) hasUserEditedPlayerName = false;
     }
   }
 
@@ -355,6 +389,7 @@
       } catch (err) {}
     }
     if (els.playerName) els.playerName.value = "";
+    hasUserEditedPlayerName = false;
     showAuthFeedback(els.cloudNameFeedback, "", false);
     updateAuthUI();
     updateGuestPreview();
@@ -390,9 +425,12 @@
       const session = readAuthSession();
       if (session) {
         const myRow = cloudEntries.find((item) => item.user_id === session.user.id);
-        if (myRow && myRow.name && !session.user.displayName) {
-          session.user.displayName = myRow.name.slice(0, 20);
-          saveAuthSession(session);
+        if (myRow && myRow.name) {
+          saveAccountNameCache(session.user.id, myRow.name);
+          if (session.user.displayName !== myRow.name.slice(0, 20)) {
+            session.user.displayName = myRow.name.slice(0, 20);
+            saveAuthSession(session);
+          }
         }
         prefillLoggedInPlayerName(false);
         updateAuthUI();
@@ -473,6 +511,8 @@
 
       session.user.displayName = nextName;
       saveAuthSession(session);
+      saveAccountNameCache(session.user.id, nextName);
+      hasUserEditedPlayerName = false;
       if (els.playerName) els.playerName.value = nextName;
       renameLocalLeaderboardUser(session.user.id, nextName);
       if (lastCloudRoundEntry) {
@@ -560,6 +600,16 @@
 
     session.user.displayName = uploadName;
     saveAuthSession(session);
+    saveAccountNameCache(session.user.id, uploadName);
+    hasUserEditedPlayerName = false;
+    try {
+      await supabaseRequest("/auth/v1/user", {
+        method: "PUT",
+        accessToken: session.access_token,
+        headers: { "Content-Type": "application/json" },
+        body: { data: { display_name: uploadName } }
+      });
+    } catch (metaErr) {}
     const savedRow = Array.isArray(rows) && rows[0] ? rows[0] : payload;
     await fetchCloudLeaderboard({ silent: true });
     return { uploaded: true, session, savedRow };
@@ -1462,7 +1512,8 @@
     els.resultAccuracy.textContent = "0%";
     els.resultMaxStreak.textContent = "0 題";
     if (els.resultAuthForm) els.resultAuthForm.hidden = true;
-    prefillLoggedInPlayerName(false);
+    hasUserEditedPlayerName = false;
+    prefillLoggedInPlayerName(true);
     renderAllLeaderboards();
     updateAuthUI();
     updateGuestPreview();
@@ -1523,11 +1574,13 @@
             }
           } else {
             const typedBeforeLogin = els.playerName ? els.playerName.value.trim() : "";
-            if (typedBeforeLogin && !/^玩家\s*\d+$/.test(typedBeforeLogin)) {
+            if (hasUserEditedPlayerName && typedBeforeLogin && !/^玩家\s*\d+$/.test(typedBeforeLogin)) {
               await syncCloudPlayerName(typedBeforeLogin, { silent: false });
             } else {
-              if (typedBeforeLogin && els.playerName) els.playerName.value = "";
               await fetchCloudLeaderboard();
+              prefillLoggedInPlayerName(true);
+              updateAuthUI();
+              updateGuestPreview();
             }
           }
         }
@@ -1700,6 +1753,7 @@
 
   els.startForm.addEventListener("submit", startRound);
   els.playerName.addEventListener("input", () => {
+    hasUserEditedPlayerName = true;
     showAuthFeedback(els.cloudNameFeedback, "", false);
     updateGuestPreview();
   });

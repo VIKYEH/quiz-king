@@ -1,4 +1,4 @@
-// 聰明大挑戰題庫：共 1,800 題（九大類別各 200 題；附四選項逐一解析與公開權威參考來源）
+// 聰明大挑戰題庫：共 2,000 題（十大類別各 200 題；附四選項逐一解析與公開權威參考來源）
 window.QUIZ_QUESTIONS = [
   {
     "category": "生活常識",
@@ -8001,7 +8001,7 @@ window.QUIZ_QUESTIONS = [
     "source": "聯合國氣候變化綱要公約官方公開文件"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "地球上生命不可或缺的純水屬於化合物，它的每一個分子是由哪兩種化學元素化合而成？",
     "options": [
@@ -8021,7 +8021,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 國際純粹與應用化學聯合會分子命名與基礎化學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "我們在夜空中每個月都會看見新月、上弦月與滿月等週期性的「月相盈虧」變化，主要成因是什麼？",
     "options": [
@@ -8041,7 +8041,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽系公開觀測資料與基礎天文學教材"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "綠色植物在葉綠體中進行光合作用時，除了水與光能之外，還需要從空氣中吸收哪一種氣體來合成葡萄糖？",
     "options": [
@@ -8061,7 +8061,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎植物生理學與光合作用代謝機制"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "人類皮膚表皮層在適度照射陽光中的紫外線後，能夠協助體內合成哪一種有助於鈣質吸收與骨骼健康的維生素？",
     "options": [
@@ -8081,7 +8081,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎人體解剖生理學與臨床營養學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "正常人類的心臟內部一共分為幾個腔室，藉由瓣膜開合與收縮舒張將血液分別送往肺部與全身？",
     "options": [
@@ -8101,7 +8101,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎人體解剖生理學與循環系統常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "自 1983 年起，國際單位制將「真空中的光速」定為精確常數並據此定義一公尺的長度，該精確光速值為每秒多少公尺？",
     "options": [
@@ -8121,7 +8121,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際度量衡局（BIPM）國際單位制 SI 光速與公尺定義"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "組成遺傳物質 DNA 雙股螺旋階梯的含氮鹼基共有四種，除了腺嘌呤、鳥糞嘌呤與胞嘧啶之外，第四種專屬於 DNA 而非一般 RNA 的鹼基是什麼？",
     "options": [
@@ -8141,7 +8141,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎分子生物學與核酸化學結構通則"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "絕大多數哺乳類動物皆為胎生，但棲息於澳洲的「鴨嘴獸」卻以卵生方式繁殖，牠仍然被歸類為哺乳類的最關鍵特徵是什麼？",
     "options": [
@@ -8161,7 +8161,7 @@ window.QUIZ_QUESTIONS = [
     "source": "脊椎動物分類學與單孔目生物學特徵"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "地球乾燥大氣中佔比高達約 78% 的氮氣分子由兩個氮原子結合而成，在常溫下極難參與燃燒與化學反應，主要原因是兩個氮原子之間存在什麼化學鍵結？",
     "options": [
@@ -8181,27 +8181,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎無機化學鍵結理論與地球大氣化學常識"
   },
   {
-    "category": "科學",
-    "difficulty": "普通",
-    "question": "中央處理器規格常見標示「3.5 GHz」等時脈頻率數值，這個規格主要用來表示處理器的哪一項運作特性？",
-    "options": [
-      "主機內建固態硬碟的儲存容量",
-      "網路連線每秒可下載的資料量",
-      "內部時鐘訊號每秒震盪的週期數",
-      "顯示卡螢幕輸出的最高解析度"
-    ],
-    "answer": 2,
-    "explanation": "赫茲（Hz）為每秒週期次數，3.5 GHz 表示處理器內部石英振盪器時脈訊號每秒震盪約 35 億次，用以同步控制指令執行節奏。",
-    "optionExplanations": [
-      "固態硬碟的儲存空間是以位元組（GB 或 TB）作為計量單位，與處理器時脈頻率無關。",
-      "網路下載速率通常以每秒位元數（Mbps 或 Gbps）衡量，屬於網路頻寬指標而非 CPU 頻率。",
-      "正確，時脈頻率（Clock Rate）代表 CPU 每秒可進行的基本時鐘脈衝次數，GHz 為十億赫茲。",
-      "螢幕顯示解析度是以水平與垂直像素數量（例如 1920×1080）來表示，不以 GHz 計量。"
-    ],
-    "source": "ACM／計算機科學基礎架構與微處理器時脈通則"
-  },
-  {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "太陽系中體積最大的行星是哪一顆？",
     "options": [
@@ -8221,7 +8201,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽系公開觀測資料與行星尺度基準"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "在標準一大氣壓下，純水結冰的溫度是攝氏幾度？",
     "options": [
@@ -8241,7 +8221,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際單位制 SI 定義與基礎熱力學物理定律"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "聲音無法在下列哪一種環境中傳播？",
     "options": [
@@ -8261,7 +8241,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎物理學波動與聲學原理"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "人體血液中主要負責運送氧氣的細胞是什麼？",
     "options": [
@@ -8281,7 +8261,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎生物學與人體解剖生理常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "元素週期表中，化學符號「Fe」代表哪一種金屬？",
     "options": [
@@ -8301,7 +8281,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 國際純粹與應用化學聯合會元素週期表"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "人類呼吸時主要吸入空氣中的哪一種氣體以維持生命？",
     "options": [
@@ -8321,7 +8301,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎生物學與人體呼吸生理常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "太陽光穿過三稜鏡或水滴時，會分解出幾種主要彩虹顏色光帶？",
     "options": [
@@ -8341,7 +8321,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎光學色散定律與牛頓《光學》經典文獻"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "地球繞著太陽公轉一圈大約需要多久？",
     "options": [
@@ -8361,7 +8341,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽系公開觀測資料與基礎天文學教材"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "下列哪一種金屬在常溫常壓下是「液態」？",
     "options": [
@@ -8381,7 +8361,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 元素週期表與基礎無機化學性質"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "磁鐵有兩個磁極，同極相斥，異極會如何？",
     "options": [
@@ -8401,7 +8381,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎物理學電磁與磁學定律"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "昆蟲的身體通常分為頭、胸、腹三部分，而且成蟲有幾隻腳？",
     "options": [
@@ -8421,7 +8401,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎動物學與節肢動物門分類通則"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "我們看到的閃電與聽到的雷聲幾乎同時發生，為什麼總是先看到閃電才聽到雷聲？",
     "options": [
@@ -8441,7 +8421,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎物理學光學與聲學傳播速度比較"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "標準一大氣壓下，純水沸騰變成水蒸氣的溫度是攝氏幾度？",
     "options": [
@@ -8461,27 +8441,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際單位制 SI 定義與基礎熱力學相變常識"
   },
   {
-    "category": "科學",
-    "difficulty": "簡單",
-    "question": "電腦資料儲存單位中，1 個位元組 Byte 等於幾個 bit？",
-    "options": [
-      "2 個",
-      "4 個",
-      "8 個",
-      "16 個"
-    ],
-    "answer": 2,
-    "explanation": "電腦系統標準規定 1 Byte = 8 bits，可以表示 256 種不同數值。",
-    "optionExplanations": [
-      "2 個 bit 只能組合出 4 種狀態（00、01、10、11），不足以表示完整的英文字母或常用字元。",
-      "4 個 bit 在計算機術語中稱為一個半位元組（Nibble），剛好對應一個十六進位數字。",
-      "正確，現代計算機架構統一以 8 個位元（bits）組成 1 個位元組（Byte），是記憶體定址的基本單位。",
-      "16 個 bit 等於 2 個位元組，早期常被定義為一個字組（Word）的長度。"
-    ],
-    "source": "ACM／計算機科學基礎架構與 ISO/IEC 80000 資訊單位標準"
-  },
-  {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "植物吸收水分與礦物質的主要器官是什麼？",
     "options": [
@@ -8501,7 +8461,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎植物學與植物生理構造常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "下列哪一種資源屬於「再生能源」？",
     "options": [
@@ -8521,7 +8481,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際能源總署（IEA）能源分類標準與環境科學基礎"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "成年人正常情況下包含智齒在內，一共有多少顆恆齒？",
     "options": [
@@ -8541,7 +8501,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎人體解剖生理學與口腔解剖常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "提出「萬有引力定律」與三大運動定律的英國物理學家是誰？",
     "options": [
@@ -8561,7 +8521,7 @@ window.QUIZ_QUESTIONS = [
     "source": "古典力學史與牛頓《自然哲學的數學原理》"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "食鹽的主要化學成分是「氯化鈉」，其化學式為何？",
     "options": [
@@ -8581,7 +8541,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 無機化合物命名規則與基礎化學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "人體哪一個器官負責過濾血液中的廢物並製造尿液？",
     "options": [
@@ -8601,7 +8561,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎人體解剖生理學與泌尿系統常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "下列哪一顆行星因為表面富含氧化鐵而呈現紅色，被稱為「紅色星球」？",
     "options": [
@@ -8621,7 +8581,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽系公開觀測資料與火星探測文獻"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "在室溫下，純水的酸鹼 pH 值大約是多少？",
     "options": [
@@ -8641,7 +8601,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 酸鹼度定義與基礎化學水溶液常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "白血球在人體免疫系統中主要扮演什麼角色？",
     "options": [
@@ -8661,7 +8621,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎生物學與人體免疫系統常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "太陽之所以能持續發光發熱，是因為核心正在進行什麼核反應？",
     "options": [
@@ -8681,7 +8641,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽物理學公開資料與基礎天文物理定律"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "下列哪一種現象是「光的折射」造成的？",
     "options": [
@@ -8701,7 +8661,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎物理學幾何光學折射定律（司乃耳定律）"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "地震儀記錄地震時，所謂的「地震規模」主要是用來衡量什麼？",
     "options": [
@@ -8721,7 +8681,7 @@ window.QUIZ_QUESTIONS = [
     "source": "台灣中央氣象署地震測報中心與地球科學地震學基準"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "下列哪一種細胞構造存在於植物細胞中，但一般動物細胞並不具備？",
     "options": [
@@ -8741,7 +8701,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎細胞生物學與動植物細胞構造比較"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "地球上海洋潮汐現象最主要的引力來源是哪一顆天體？",
     "options": [
@@ -8761,7 +8721,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎地球科學海洋學與牛頓萬有引力定律"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "溫度計中常見的酒精或水銀是利用物質的哪一種特性來測量溫度？",
     "options": [
@@ -8781,7 +8741,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎物理學熱膨脹定律與熱學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "在電學國際單位制中，「伏特」是用來衡量哪一種物理量？",
     "options": [
@@ -8801,7 +8761,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際單位制 SI 衍生單位與基礎電磁學定義"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "提出「相對論」並寫出著名質能等價公式 E = mc² 的科學家是誰？",
     "options": [
@@ -8821,7 +8781,7 @@ window.QUIZ_QUESTIONS = [
     "source": "近代物理學史與狹義相對論基礎文獻"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "人體內胰臟分泌的哪一種荷爾蒙負責降低血糖濃度？",
     "options": [
@@ -8841,7 +8801,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎人體內分泌生理學與臨床醫學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "天然鑽石與鉛筆芯中的石墨，主要都是由哪一種化學元素所構成？",
     "options": [
@@ -8861,7 +8821,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 元素化學與同素異形體晶體結構基礎"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "在太陽系八大行星中，除了躺著自轉的天王星之外，哪一顆行星呈現由東向西逆向自轉？",
     "options": [
@@ -8881,7 +8841,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽系行星自轉參數公開資料庫"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "「都卜勒效應」常用來解釋救護車靠近與遠離時，警笛的什麼會產生變化？",
     "options": [
@@ -8901,7 +8861,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎物理學波動與聲學都卜勒效應原理"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "化學元素週期表中，原子序為 1、宇宙中含量最豐富的元素是哪一個？",
     "options": [
@@ -8921,27 +8881,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 元素週期表與宇宙學核合成觀測資料"
   },
   {
-    "category": "科學",
-    "difficulty": "困難",
-    "question": "電腦網路通訊中，俗稱「網頁安全加密協定」讓網址變成 https:// 的主要加密層名稱是什麼？",
-    "options": [
-      "FTP",
-      "TLS",
-      "DNS",
-      "DHCP"
-    ],
-    "answer": 1,
-    "explanation": "HTTPS 是在 HTTP 上加上 TLS（前身為 SSL）加密傳輸協定，保護資料不被竊聽。",
-    "optionExplanations": [
-      "FTP（檔案傳輸協定）主要用於在網路主機之間上傳與下載檔案，本身預設為明文傳輸並不加密。",
-      "正確，TLS（Transport Layer Security，傳輸層安全協定）提供身分驗證、資料加密與完整性校驗，是 HTTPS 的安全核心。",
-      "DNS（網域名稱系統）負責將網域名稱解析為 IP 位址，並不負責網頁內容的加密保護。",
-      "DHCP（動態主機設定協定）用於自動指派區域網路裝置的 IP 位址與網路參數。"
-    ],
-    "source": "IETF RFC 網際網路傳輸層安全協定（TLS）標準與計算機網路架構"
-  },
-  {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "生物細胞內負責產生能量、常被稱為「細胞發電廠」的胞器是什麼？",
     "options": [
@@ -8961,7 +8901,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎細胞生物學胞器功能通則"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "世界上第一位獲得兩次諾貝爾獎並發現放射性元素「鐳」的科學家是誰？",
     "options": [
@@ -8981,7 +8921,7 @@ window.QUIZ_QUESTIONS = [
     "source": "諾貝爾獎官方歷史檔案與近代物理化學史"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "在氣象學上，北半球的颱風中心氣流旋轉方向通常是哪一種？",
     "options": [
@@ -9001,7 +8941,7 @@ window.QUIZ_QUESTIONS = [
     "source": "大氣動力學科氏力原理與台灣中央氣象署颱風知識庫"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "聲音在下列哪一種介質中的傳播速度最快？",
     "options": [
@@ -9021,7 +8961,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎物理學波動與聲學介質特性"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "在國際單位制中，用來表示「力」大小的標準單位是什麼？",
     "options": [
@@ -9041,7 +8981,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際單位制 SI 定義與基礎力學標準"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "我們每天早上照平面鏡看到自己的影像，主要是利用光的哪一種性質？",
     "options": [
@@ -9061,7 +9001,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎物理學幾何光學反射定律"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "冬天用手觸摸金屬門把會覺得比木頭門把更冰冷，主要原因是金屬的什麼能力較強？",
     "options": [
@@ -9081,7 +9021,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎熱力學熱傳導定律與材料物理常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "冬天脫毛衣時常聽見劈啪聲甚至產生靜電火花，這類「摩擦起電」現象主要是由哪一種粒子在物體間轉移造成的？",
     "options": [
@@ -9101,7 +9041,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎電磁學靜電原理與原子結構常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "依據槓桿原理，日常使用下列哪一種工具的主要設計目的是為了「省力」？",
     "options": [
@@ -9121,7 +9061,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎古典力學簡單機械與阿基米德槓桿原理"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "在國際單位制中，用來衡量「能量」或「功」的標準單位是什麼？",
     "options": [
@@ -9141,7 +9081,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際單位制 SI 定義與基礎熱力學力學標準"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "太陽的熱能可以穿越幾乎真空的宇宙空間到達地球，主要是透過哪一種熱傳遞方式？",
     "options": [
@@ -9161,7 +9101,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎熱力學三種熱傳遞方式通則"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "一般健康年輕人的耳朵能夠聽見的聲音頻率範圍，大約從 20 赫茲到多少赫茲之間？",
     "options": [
@@ -9181,7 +9121,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎人體感官生理學與聲學聽覺範圍標準"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "浴室地板常鋪設表面粗糙的防滑磁磚，主要是為了增大鞋底或腳掌與地面之間的什麼力？",
     "options": [
@@ -9201,7 +9141,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎古典力學摩擦力性質與生活物理常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "根據阿基米德原理，物體浸在液體中所受到的「浮力」大小等於什麼？",
     "options": [
@@ -9221,7 +9161,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎流體力學與阿基米德浮力原理"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "在白色陽光照射下，一顆紅蘋果看起來是紅色的，最主要的原因是什麼？",
     "options": [
@@ -9241,7 +9181,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎物理學色光反射與視覺色彩感知原理"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "一般家庭牆壁上的多個電源插座採用「並聯」而非串聯接線，最主要的優點是什麼？",
     "options": [
@@ -9261,7 +9201,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎電磁學直流與交流電路串並聯通則"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "汽車行駛時突然緊急煞車，車內未繫安全帶的乘客身體會向前傾，這主要可以用哪一條物理定律解釋？",
     "options": [
@@ -9281,7 +9221,7 @@ window.QUIZ_QUESTIONS = [
     "source": "古典力學牛頓三大運動定律"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "近視眼的成因是遠方物體影像聚焦在視網膜前方，配戴眼鏡矯正時通常使用哪一種鏡片？",
     "options": [
@@ -9301,7 +9241,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎幾何光學透鏡成像原理與視覺生理常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "潛水員潛入海中越深處，耳膜感受到的水壓越大，這是因為靜止液體內部的壓力與哪一項因素成正比？",
     "options": [
@@ -9321,7 +9261,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎流體靜力學帕斯卡原理與液壓公式"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "電磁爐的加熱原理能讓金屬鍋具自行發熱烹煮食物，主要是利用交變磁場在鍋底引發哪一種現象？",
     "options": [
@@ -9341,7 +9281,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎電磁學法拉第感應定律與焦耳加熱原理"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "在聲學與環境噪音測量中，用來表示聲音「響度」的常用單位是什麼？",
     "options": [
@@ -9361,7 +9301,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際電工委員會（IEC）聲學單位標準與基礎物理常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "根據牛頓第二運動定律，若施加在物體上的固定合力不變，物體的質量越大，產生的加速度會如何變化？",
     "options": [
@@ -9381,7 +9321,7 @@ window.QUIZ_QUESTIONS = [
     "source": "古典力學牛頓第二運動定律"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "19 世紀英國科學家法拉第發現「磁場變化可以產生感應電流」，這項電磁感應原理奠定了哪一種現代電力設備的運作基礎？",
     "options": [
@@ -9401,7 +9341,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎電磁學法拉第電磁感應定律與電機工程基礎"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "熱力學溫標的最低理論極限「絕對零度」，換算為攝氏溫度大約是多少度？",
     "options": [
@@ -9421,7 +9361,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際單位制 SI 克氏溫標定義與基礎熱力學定律"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "電學中的「歐姆定律」描述在定溫金屬導體中，電壓 V、電流 I 與電阻 R 之間的關係，正確公式為何？",
     "options": [
@@ -9441,7 +9381,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎電磁學歐姆定律與電路分析通則"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "光纖通訊能讓雷射光訊號在細長彎曲的玻璃纖維內部不斷向前傳遞而不容易外洩，主要是利用光的哪一種現象？",
     "options": [
@@ -9461,7 +9401,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎物理學波動光學與現代光纖通訊原理"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "阿爾伯特·愛因斯坦在 1921 年獲得諾貝爾物理學獎，主要是因為他對哪一項物理現象提出了量子論解釋？",
     "options": [
@@ -9481,7 +9421,7 @@ window.QUIZ_QUESTIONS = [
     "source": "諾貝爾獎官方歷史檔案與量子物理學史"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "在電磁波譜中，下列哪一種電磁波的「波長最長、頻率最低」？",
     "options": [
@@ -9501,7 +9441,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎電磁學電磁波譜分類與物理常數標準"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "蠟燭或木炭在空氣中燃燒時，必須有空氣中的哪一種氣體作為助燃物才能持續燃燒？",
     "options": [
@@ -9521,7 +9461,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎化學氧化還原與燃燒三要素通則"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "派對或慶典用的空飄氣球為了兼顧比空氣輕又不會燃燒爆炸，內部通常填充哪一種安全氣體？",
     "options": [
@@ -9541,7 +9481,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 惰性氣體化學性質與日常化學安全常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "常用於製作電線與導線的紅褐色金屬「銅」，在元素週期表中的化學符號是什麼？",
     "options": [
@@ -9561,7 +9501,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 國際純粹與應用化學聯合會元素週期表"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "鐵門或鐵釘長期暴露在潮濕的空氣中容易生鏽，這主要是指鐵與空氣中的氧氣及水氣反應生成了什麼？",
     "options": [
@@ -9581,7 +9521,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎無機化學金屬腐蝕與氧化反應常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "廚房裡常見的「食用醋」帶有酸味，其主要含有的酸類成分是什麼？",
     "options": [
@@ -9601,7 +9541,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 有機酸命名規則與日常食品化學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "舞台特效或低溫保鮮常用的「乾冰」，在常溫常壓下會直接氣化並產生白霧，乾冰其實是固態的哪一種物質？",
     "options": [
@@ -9621,7 +9561,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎化學物質相圖與昇華現象常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "下列哪一種日常生活常見的水溶液，在化學性質上屬於「酸性」？",
     "options": [
@@ -9641,7 +9581,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎化學酸鹼性質與日常溶液 pH 常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "喝可樂、汽水或氣泡水時，瓶中不斷冒出的刺激性氣泡主要是溶解了哪一種氣體？",
     "options": [
@@ -9661,7 +9601,7 @@ window.QUIZ_QUESTIONS = [
     "source": "亨利氣體溶解度定律與基礎食品化學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "在物質的三態變化中，液態水受熱轉變成氣態水蒸氣的過程稱為什麼？",
     "options": [
@@ -9681,7 +9621,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎物理化學物質三態相變定義"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "元素週期表中，化學符號「Au」代表哪一種貴重金屬？",
     "options": [
@@ -9701,7 +9641,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 國際純粹與應用化學聯合會元素週期表"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "烘焙糕點與清潔除垢時常使用的「小蘇打粉」，其正式的化學名稱是什麼？",
     "options": [
@@ -9721,7 +9661,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 無機化合物命名與日常化學物質常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "餐具與建築常用的「不鏽鋼」之所以能抵抗生鏽腐蝕，主要是因為在鐵合金中添加了足夠比例的哪一種金屬元素？",
     "options": [
@@ -9741,7 +9681,7 @@ window.QUIZ_QUESTIONS = [
     "source": "材料科學與國際標準化組織（ISO）不鏽鋼合金定義"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "切洋蔥時容易刺激眼睛流出淚水，是因為洋蔥細胞破裂後酵素反應釋出了含有哪一種元素的揮發性催淚分子？",
     "options": [
@@ -9761,7 +9701,7 @@ window.QUIZ_QUESTIONS = [
     "source": "農業食品生物化學與有機含硫化合物研究"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "現代化學元素週期表主要是依照元素的哪一項數值由小到大順序排列的？",
     "options": [
@@ -9781,7 +9721,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 元素週期表與莫斯利原子序定律"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "高空大氣中的「臭氧」能吸收太陽紫外線，請問一個臭氧分子是由幾個氧原子構成的？",
     "options": [
@@ -9801,7 +9741,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 化學命名與世界氣象組織（WMO）大氣臭氧科學評估"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "家用含氯漂白水切忌與鹽酸類馬桶清潔劑混用，因為兩者反應會立刻釋出哪一種劇毒氣體？",
     "options": [
@@ -9821,7 +9761,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎無機化學反應與居家化學品安全規範"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "切開的蘋果或香蕉放置於空氣中一段時間後果肉會變成褐色，這主要屬於哪一種化學變化？",
     "options": [
@@ -9841,7 +9781,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎食品生物化學與酵素催化原理"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "台灣家庭管線輸送的「天然氣」，其最主要的氣體成分是哪一種碳氫化合物？",
     "options": [
@@ -9861,7 +9801,7 @@ window.QUIZ_QUESTIONS = [
     "source": "有機化學烷類基礎與能源科學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "人類歷史上「青銅器時代」所鑄造的青銅，主要是由銅與哪一種金屬熔合製成的合金？",
     "options": [
@@ -9881,7 +9821,7 @@ window.QUIZ_QUESTIONS = [
     "source": "材料冶金史與基礎金屬合金知識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "部分緩解胃酸過多的「制酸劑」含有弱鹼性成分，這是利用化學的哪一種反應原理？",
     "options": [
@@ -9901,7 +9841,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎化學酸鹼中和定律與基礎藥理學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "決定一個原子屬於哪一種化學元素的關鍵次原子粒子是什麼？",
     "options": [
@@ -9921,7 +9861,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IUPAC 原子序定義與基礎核物理常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "在化學計量中，「1 莫耳」任何物質所包含的粒子數目大約是多少個？",
     "options": [
@@ -9941,7 +9881,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際度量衡局（BIPM）國際單位制 SI 莫耳定義"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "地球乾燥空氣中含量約占 0.93%、僅次於氮氣和氧氣的第三豐富氣體是哪一種？",
     "options": [
@@ -9961,7 +9901,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 地球大氣成分公開觀測表與大氣化學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "肥皂分子具有「親油端」與「親水端」，清洗油污時能將油脂包裹成微小液滴並分散在水中沖走，這個現象稱為什麼？",
     "options": [
@@ -9981,7 +9921,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎有機化學界面活性劑與膠體化學通則"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "石灰岩洞穴中，經年累月滴水沉積形成的鐘乳石與石筍，其主要化學成分是什麼？",
     "options": [
@@ -10001,7 +9941,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎地球科學喀斯特地形與碳酸鹽化學平衡"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "人類咀嚼米飯或麵包一段時間後會覺得微甜，是因為唾液中的消化酵素將哪一種營養素初步分解成了麥芽糖？",
     "options": [
@@ -10021,7 +9961,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎人體消化生理學與生物化學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "奧地利科學家蘭德施泰納發現的人類「ABO 血型系統」，一共包含 A、B、AB 以及哪一種血型？",
     "options": [
@@ -10041,7 +9981,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際輸血學會（ISBT）人類血型系統標準與免疫學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "植物葉片在春夏季節通常呈現翠綠色，主要是因為葉肉細胞的葉綠體中含有大量的哪一種色素？",
     "options": [
@@ -10061,7 +10001,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎植物生理學光合色素光譜特性"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "當皮膚不小心劃傷流血時，血液中主要負責聚集止血與促進凝血的成分是什麼？",
     "options": [
@@ -10081,7 +10021,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎人體血液生理學與止血機制常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "在生物分類學上，下列哪一種動物「不屬於」兩棲類？",
     "options": [
@@ -10101,7 +10041,7 @@ window.QUIZ_QUESTIONS = [
     "source": "脊椎動物比較分類學與基礎動物學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "常見於居家角落或戶外結網捕蟲的蜘蛛，成年個體總共有幾隻腳？",
     "options": [
@@ -10121,7 +10061,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎動物學節肢動物門分類通則"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "人體中負責製造膽汁並兼負代謝解毒功能的最大內臟腺體是什麼？",
     "options": [
@@ -10141,7 +10081,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎人體解剖生理學與消化系統常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "蝙蝠長有皮膜狀的翅膀且能在夜間靈活飛行，但牠在動物分類上屬於哪一類？",
     "options": [
@@ -10161,7 +10101,7 @@ window.QUIZ_QUESTIONS = [
     "source": "脊椎動物分類學與哺乳綱翼手目生物學"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "植物葉片表皮上由保衛細胞圍成的微小開口「氣孔」，其主要生理功能是什麼？",
     "options": [
@@ -10181,7 +10121,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎植物生理學氣孔調節機制"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "蜜蜂與蝴蝶在花朵間穿梭採蜜時，順帶將雄蕊花粉黏附並帶到另一朵花的雌蕊柱頭上，這個過程對植物完成什麼非常重要？",
     "options": [
@@ -10201,7 +10141,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎植物生殖生物學與生態授粉關係"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "在人體消化道中，食物消化後的葡萄糖、胺基酸與脂肪酸等主要養分，最主要在哪一個部位被吸收進入血液與淋巴？",
     "options": [
@@ -10221,7 +10161,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎人體解剖生理學消化吸收系統常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "在生態系的食物鏈角色中，綠色植物與藻類能利用光能將無機物合成有機養分，因此被稱為什麼？",
     "options": [
@@ -10241,7 +10181,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎生態學食物鏈與營養階層定義"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "正常人類的體細胞細胞核內，總共含有多少條染色體？",
     "options": [
@@ -10261,7 +10201,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎遺傳學與人類細胞遺傳學標準"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "人類眼球構造中，哪一個部位的肌肉能收縮或舒張以調節「瞳孔」大小，進而控制進入眼睛的光線量，功能如同相機光圈？",
     "options": [
@@ -10281,7 +10221,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎人體解剖生理學感覺器官構造常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "大多數會飛翔的鳥類為了減輕體重並維持骨架支撐力，牠們的骨骼通常具備什麼特徵？",
     "options": [
@@ -10301,7 +10241,7 @@ window.QUIZ_QUESTIONS = [
     "source": "脊椎動物比較解剖學與鳥類飛行適應生物學"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "大豆、花生等豆科植物的根部常與根瘤菌共生，根瘤菌能進行「固氮作用」，將空氣中的哪一種氣體轉化為植物可利用的含氮化合物？",
     "options": [
@@ -10321,7 +10261,7 @@ window.QUIZ_QUESTIONS = [
     "source": "生態學氮循環理論與植物微生物共生學"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "人類中樞神經系統中，主要負責維持身體姿勢平衡與協調肌肉精細動作的腦部構造是哪一區？",
     "options": [
@@ -10341,7 +10281,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎人體神經解剖生理學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "生活於南半球的企鵝雖然無法飛上天空、翅膀演化成鰭狀適合潛泳，在生物學分類上企鵝仍屬於哪一綱？",
     "options": [
@@ -10361,7 +10301,7 @@ window.QUIZ_QUESTIONS = [
     "source": "脊椎動物分類學與鳥綱演化生物學常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "過去遠洋航行的水手常因長期缺乏新鮮蔬果而罹患「壞血病」，這主要是因為缺乏哪一種維生素？",
     "options": [
@@ -10381,7 +10321,7 @@ window.QUIZ_QUESTIONS = [
     "source": "臨床營養學與醫學史維生素缺乏症基準"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "高大喬木能將根部吸收的水分一路往上輸送到數十公尺高的樹冠頂端，最主要的向上拉力來自葉片的哪一種生理作用？",
     "options": [
@@ -10401,7 +10341,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎植物生理學內聚力-張力理論（Cohesion-Tension Theory）"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "生物在產生精子或卵子等配子時，會進行一種使染色體套數減半的特殊細胞分裂，這種分裂方式稱為什麼？",
     "options": [
@@ -10421,7 +10361,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎細胞生物學與孟德爾／摩根遺傳學機制"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "1859 年出版《物種起源》、提出「天擇說」以解釋生物演化的英國博物學家是誰？",
     "options": [
@@ -10441,7 +10381,7 @@ window.QUIZ_QUESTIONS = [
     "source": "演化生物學史與達爾文《物種起源》原始文獻"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "人類與多數哺乳動物的「紅血球」在骨髓成熟並進入血液循環後，為了騰出更多空間攜帶血紅素，會失去哪一種常見的細胞構造？",
     "options": [
@@ -10461,7 +10401,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎血液組織學與人體細胞生物學"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "維管束植物體內，主要負責將葉片光合作用製造的蔗糖等有機養分輸送到根、莖或果實儲存部位的組織是什麼？",
     "options": [
@@ -10481,7 +10421,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎植物解剖學與維管束輸導生理學"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "1953 年華生與克里克結合羅莎琳·富蘭克林的 X 光繞射證據，提出 DNA 分子的三維立體結構模型為何？",
     "options": [
@@ -10501,7 +10441,7 @@ window.QUIZ_QUESTIONS = [
     "source": "《Nature》1953 經典分子生物學文獻與遺傳學史"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "地球內部構造由外而內主要可分為三個圈層，最外層由堅硬岩石構成、供人類與生物棲息的是哪一層？",
     "options": [
@@ -10521,7 +10461,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎地球科學內部圈層構造與地震波探測模型"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "地球上之所以會有春、夏、秋、冬四季交替的變化，最主要的原因是什麼？",
     "options": [
@@ -10541,7 +10481,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎天文地理學與 NASA 地球季節成因科普基準"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "每天清晨太陽總是從東方升起、傍晚從西方落下，這主要是因為地球進行了哪一種運動？",
     "options": [
@@ -10561,7 +10501,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎地球科學地球自轉與天球視運動常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "氣象天氣圖上常見一圈一圈封閉或彎曲的「等壓線」，這條線是將地圖上哪一項氣象數值相同的地點連接起來？",
     "options": [
@@ -10581,7 +10521,7 @@ window.QUIZ_QUESTIONS = [
     "source": "世界氣象組織（WMO）地面天氣圖繪製規範與基礎氣象學"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "自然界中海水蒸發、凝結成雲、降雨並流回海洋的「水循環」，其最主要的能量驅動來源是什麼？",
     "options": [
@@ -10601,7 +10541,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎地球科學水文循環與全球能量收支"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "台灣地處環太平洋地震帶上、地震活動頻繁，主要位於哪兩個大地構造板塊的交界擠壓處？",
     "options": [
@@ -10621,7 +10561,7 @@ window.QUIZ_QUESTIONS = [
     "source": "台灣中央氣象署地震知識庫與地質學板塊構造論"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "空氣中的水蒸氣上升冷卻後，凝結成極微小的水滴或冰晶懸浮在高空中聚集起來，形成我們抬頭常見的什麼？",
     "options": [
@@ -10641,7 +10581,7 @@ window.QUIZ_QUESTIONS = [
     "source": "世界氣象組織（WMO）《國際雲圖》與基礎大氣物理學"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "地質學依據岩石的生成原因將地球岩石分為三大類，除了火成岩與沉積岩之外，第三大類是什麼？",
     "options": [
@@ -10661,7 +10601,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎地質學岩石循環與三大岩類分類標準"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "台灣夏季氣候炎熱潮濕、午後常有雷陣雨，此時主要吹拂並帶來南方海洋水氣的季風是哪一個方向？",
     "options": [
@@ -10681,7 +10621,7 @@ window.QUIZ_QUESTIONS = [
     "source": "台灣中央氣象署氣候百科與東亞季風系統常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "地震發生時，地底下岩石實際發生斷裂錯動的起始位置稱為「震源」，那麼震源正上方垂直對應到地表的位置稱為什麼？",
     "options": [
@@ -10701,7 +10641,7 @@ window.QUIZ_QUESTIONS = [
     "source": "台灣中央氣象署地震名詞定義與基礎地球科學"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "地球表面約 71% 是鹹水海洋，而在僅占少數的全球「淡水」資源中，比例最高的是哪一項？",
     "options": [
@@ -10721,7 +10661,7 @@ window.QUIZ_QUESTIONS = [
     "source": "美國地質調查局（USGS）全球水資源分布統計基準"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "在地面天氣圖上，標記「H」代表高氣壓中心，高氣壓中心附近的空氣垂直流動方向與天氣狀況通常如何？",
     "options": [
@@ -10741,7 +10681,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎大氣科學高低氣壓環流與台灣中央氣象署天氣圖判讀指南"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "氣象觀測坪中，通常利用帶有三個或四個半球形風杯旋轉的儀器來測量哪一項氣象要素？",
     "options": [
@@ -10761,7 +10701,7 @@ window.QUIZ_QUESTIONS = [
     "source": "世界氣象組織（WMO）氣象觀測儀器與觀測方法指南"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "古生物遺骸或活動痕跡形成的化石，幾乎都只保存在哪一大類岩石地層中？",
     "options": [
@@ -10781,7 +10721,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎地質學古生物化石形成與沉積環境常識"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "地球大氣層依垂直溫度變化分為四層，請問雲、雨與颱風等大部分天氣現象主要發生在哪一層？",
     "options": [
@@ -10801,7 +10741,7 @@ window.QUIZ_QUESTIONS = [
     "source": "世界氣象組織（WMO）大氣垂直結構標準與基礎大氣科學"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "20 世紀初提出「大陸漂移學說」、主張各大陸在數億年前曾合為一塊「盤古大陸」的德國科學家是誰？",
     "options": [
@@ -10821,7 +10761,7 @@ window.QUIZ_QUESTIONS = [
     "source": "地球科學發展史與板塊構造學說文獻"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "台灣花蓮太魯閣峽谷壯觀的「大理岩」峭壁，是由海底石灰岩經板塊擠壓的高溫高壓作用轉變而來，大理岩屬於哪一類岩石？",
     "options": [
@@ -10841,7 +10781,7 @@ window.QUIZ_QUESTIONS = [
     "source": "經濟部地質調查及礦業管理中心台灣地質知識與基礎岩石學"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "終年沿著台灣東部海域向北快速流動、對台灣氣候與漁業影響深遠的「黑潮」，屬於哪一種性質的洋流？",
     "options": [
@@ -10861,7 +10801,7 @@ window.QUIZ_QUESTIONS = [
     "source": "物理海洋學西邊界流與台灣海洋中心黑潮觀測資料"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "地質學常用的「摩氏硬度表」將礦物相對硬度分為 1 到 10 級，其中最軟的第 1 級與最硬的第 10 級標準礦物分別是什麼？",
     "options": [
@@ -10881,7 +10821,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎礦物學摩氏相對硬度標準（Mohs Scale）"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "依據台灣中央氣象署的颱風分級標準，颱風近中心最大風速必須達到每秒幾公尺以上，才會被歸類為「強烈颱風」？",
     "options": [
@@ -10901,7 +10841,7 @@ window.QUIZ_QUESTIONS = [
     "source": "台灣中央氣象署颱風分級標準官方規範"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "地震發生時向外傳遞的地震波中，傳播速度最快、最先抵達地表測站的縱波稱為什麼波？",
     "options": [
@@ -10921,7 +10861,7 @@ window.QUIZ_QUESTIONS = [
     "source": "台灣中央氣象署地震測報中心與地球物理學地震波原理"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "每隔數年發生一次、會擾亂全球氣候型態的「聖嬰現象」，其最主要的海洋異常特徵是哪一個海域海水表面溫度異常偏高？",
     "options": [
@@ -10941,7 +10881,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NOAA 美國國家海洋暨大氣總署聖嬰-南方震盪（ENSO）監測基準"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "大氣層中能吸收太陽致命紫外線、保護地球地表生物的「臭氧層」，主要集中在大氣垂直分層的哪一層？",
     "options": [
@@ -10961,7 +10901,7 @@ window.QUIZ_QUESTIONS = [
     "source": "世界氣象組織（WMO）／聯合國環境署（UNEP）臭氧層科學評估"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "地球之所以擁有能偏轉太陽風粒子的全球性磁場，主要是地球內部的哪一個區域存在液態鐵鎳對流產生發電機效應？",
     "options": [
@@ -10981,7 +10921,7 @@ window.QUIZ_QUESTIONS = [
     "source": "美國地質調查局（USGS）地磁學基準與地球內部物理學"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "高緯度南北極夜空中常見如夢似幻的綠色或紫色「極光」，其主要的形成機制是什麼？",
     "options": [
@@ -11001,7 +10941,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽與磁層物理學極光公開教育資料"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "在太陽系八大行星之中，距離太陽「最近」的類地行星是哪一顆？",
     "options": [
@@ -11021,7 +10961,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽系公開觀測資料與國際天文學聯合會（IAU）行星軌道參數"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "太陽系行星之中，以擁有最寬廣、明亮且由無數冰塊與岩石碎屑構成的壯觀「行星環」而聞名的是哪一顆？",
     "options": [
@@ -11041,7 +10981,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽系公開觀測資料與卡西尼號土星探測任務報告"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "在現行太陽系八大行星排序中，軌道距離太陽「最遠」的行星是哪一顆？",
     "options": [
@@ -11061,7 +11001,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際天文學聯合會（IAU）2006 年行星定義決議與 NASA 太陽系資料"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "天文學常用來表示星體之間遙遠間隔的「光年」，本質上是衡量哪一種物理量的單位？",
     "options": [
@@ -11081,7 +11021,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際天文學聯合會（IAU）天文常數與單位定義"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "當月球運行到太陽與地球正中間，三者幾乎連成一線使月球影子投射到地球表面遮蔽太陽時，會發生什麼天文現象？",
     "options": [
@@ -11101,7 +11041,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 日月食公開觀測指南與基礎天文學"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "在北半球的夜空中，因為幾乎正位於地球自轉軸北端延伸線上而看似位置固定不動、常被用來辨認正北方向的星星是哪一顆？",
     "options": [
@@ -11121,7 +11061,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎球面天文學與國際天文學聯合會（IAU）星座恆星命名"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "我們的太陽系所隸屬、包含數千億顆恆星的巨大棒旋星系稱為什麼？",
     "options": [
@@ -11141,7 +11081,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA／歐洲太空總署（ESA）蓋亞任務（Gaia）銀河系結構公開資料"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "1957 年 10 月由蘇聯發射升空、揭開人類太空時代序幕的史上第一顆人造衛星名稱為何？",
     "options": [
@@ -11161,7 +11101,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 航太史檔案與聯合國和平利用外層空間委員會史料"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "夜空中突然一閃而逝的「流星」，其實大多是什麼物體高速闖入地球大氣層時劇烈壓縮空氣摩擦生熱發光產生的？",
     "options": [
@@ -11181,7 +11121,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 流星體與流星雨科普資料庫"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "太陽系中的四顆類地岩石行星包含水星、金星、地球以及哪一顆行星？",
     "options": [
@@ -11201,7 +11141,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽系行星分類公開資料"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "太陽系八大行星中，哪一顆行星因為濃厚二氧化碳大氣造成失控的溫室效應，使平均地表溫度高達約 460°C 以上？",
     "options": [
@@ -11221,7 +11161,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽系行星大氣與表面溫度觀測資料庫"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "太陽光從太陽表面出發以光速穿越太空到達地球，大約需要花費多少時間？",
     "options": [
@@ -11241,7 +11181,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽系基本天文常數與國際天文學聯合會（IAU）基準"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "2006 年國際天文學聯合會重新制定行星定義後，將原本的「第九大行星」降級改列為「矮行星」的是哪一顆天體？",
     "options": [
@@ -11261,7 +11201,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際天文學聯合會（IAU）2006 年第 26 屆大會決議 B5"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "在太陽系八大行星中，哪一顆行星的自轉軸傾角約 98 度、看起來就像是「躺在公轉軌道面上滾動」？",
     "options": [
@@ -11281,7 +11221,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽系公開觀測資料與行星傾角參數表"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "人類最早確認為週期性回歸的著名「哈雷彗星」，大約每隔多少年會回到地球附近一次？",
     "options": [
@@ -11301,7 +11241,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 噴射推進實驗室（JPL）小天體資料庫與天文學史"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "2021 年底發射升空、配備 6.5 公尺黃金塗層拼接主鏡且主要在「紅外線」波段觀測早期宇宙的新一代太空望遠鏡是哪一座？",
     "options": [
@@ -11321,7 +11261,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA／ESA 詹姆斯·韋伯太空望遠鏡（JWST）官方任務公開資料"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "1977 年美國 NASA 發射、上面攜帶記載地球生命與音樂「金唱片」且已進入星際空間的雙胞胎探測器屬於哪一個計畫？",
     "options": [
@@ -11341,7 +11281,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 航海家任務（Voyager Interstellar Mission）官方檔案"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "從地球上長期仰望月亮，我們永遠只能看到月球的同一面而看不到背面，最主要的原因是什麼？",
     "options": [
@@ -11361,7 +11301,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 月球科學資料庫與天體力學潮汐鎖定原理"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "太陽系中「火星」與「木星」軌道之間分布著大量不規則岩石與金屬天體，這個環狀區域稱為什麼？",
     "options": [
@@ -11381,7 +11321,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 太陽系小天體觀測資料與國際天文學聯合會（IAU）"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "撇開白天的太陽不計，在地球夜空中肉眼能看見視星等最亮的一顆「恆星」是位於大犬座的哪一顆星？",
     "options": [
@@ -11401,7 +11341,7 @@ window.QUIZ_QUESTIONS = [
     "source": "歐洲太空總署（ESA）依巴谷／蓋亞星表與基礎天文學資料"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "17 世紀初首位用自製望遠鏡觀測到木星四顆大衛星與金星盈虧、為「日心說」提供關鍵證據的義大利科學家是誰？",
     "options": [
@@ -11421,7 +11361,7 @@ window.QUIZ_QUESTIONS = [
     "source": "科學史文獻與伽利略《星際信使》（Sidereus Nuncius, 1610）"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "天文學測量太陽系尺度時，將「地球繞太陽公轉軌道的平均半徑」定義為 1 個什麼標準單位？",
     "options": [
@@ -11441,7 +11381,7 @@ window.QUIZ_QUESTIONS = [
     "source": "國際天文學聯合會（IAU）2012 年決議 B2 天文單位定義"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "1929 年天文學家愛德溫·哈伯透過觀測遙遠星系光譜的「紅移」速度與距離關係，證實了宇宙的哪一項重大事實？",
     "options": [
@@ -11461,7 +11401,7 @@ window.QUIZ_QUESTIONS = [
     "source": "現代宇宙學史與國際天文學聯合會（IAU）哈伯-勒梅特定律決議"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "2019 年「事件視界望遠鏡」國際合作團隊公布了人類史上第一張直接拍攝到的哪種極端天體影像？",
     "options": [
@@ -11481,7 +11421,7 @@ window.QUIZ_QUESTIONS = [
     "source": "事件視界望遠鏡（EHT）合作組織 2019 年公開科學成果與《Astrophysical Journal Letters》"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "大質量恆星在生命末期核心燃料耗盡並發生重力塌縮時，會引發足以短暫照亮整個宿主星系的劇烈爆炸，這稱為什麼現象？",
     "options": [
@@ -11501,47 +11441,7 @@ window.QUIZ_QUESTIONS = [
     "source": "NASA 恆星演化天文物理學與基礎天體核合成理論"
   },
   {
-    "category": "科學",
-    "difficulty": "簡單",
-    "question": "現代電子電腦底層所有的數位運算與資料儲存，都是建立在僅使用 0 與 1 兩個符號的哪一種記數系統上？",
-    "options": [
-      "十進位制",
-      "二進位制",
-      "八進位制",
-      "十二進位制"
-    ],
-    "answer": 1,
-    "explanation": "數位電子電路以低電位與高電位對應 0 和 1 兩種狀態，因此電腦底層完全採用二進位制（Binary）運算。",
-    "optionExplanations": [
-      "十進位制使用 0 到 9 十個數字，是人類日常習慣的計數系統，在電子電路中需區分十種穩定電壓等級，實作容易出錯。",
-      "正確，電晶體與邏輯閘透過開與關、高電位與低電位兩種極穩定狀態來代表二進位制（Base-2）的 1 與 0，構成所有數位資料與程式指令的基石。",
-      "八進位制使用 0 到 7 八個數字，早期常作為人類簡寫三組二進位位元的輔助表示法，並非硬體底層實體儲存系統。",
-      "十二進位制常用於計數一打（12 個）或時鐘小時劃分，不是現代電子計算機的底層進位制。"
-    ],
-    "source": "ACM／計算機科學基礎架構與數位邏輯設計通則"
-  },
-  {
-    "category": "科學",
-    "difficulty": "簡單",
-    "question": "電腦中用來暫時存放正在執行的作業系統與程式資料、但一旦電腦關機斷電內容就會清空的記憶體通常簡稱為什麼？",
-    "options": [
-      "HDD（傳統硬碟）",
-      "SSD（固態硬碟）",
-      "RAM（隨機存取記憶體）",
-      "ROM（唯讀記憶體）"
-    ],
-    "answer": 2,
-    "explanation": "RAM 屬於揮發性主記憶體，讀寫速度極快但斷電後資料即消失；HDD 與 SSD 則屬於非揮發性長期儲存裝置。",
-    "optionExplanations": [
-      "HDD（傳統機械硬碟）透過磁性碟片長期保存作業系統與檔案，屬於非揮發性輔助儲存裝置，關機斷電後資料不會消失。",
-      "SSD（固態硬碟）利用 NAND 快閃記憶體晶片儲存資料，斷電後檔案依然完整保留，屬於非揮發性永久儲存裝置。",
-      "正確，RAM（Random Access Memory）作為電腦的主記憶體，提供 CPU 高速隨機讀寫運行中的程式與資料，屬於需供電維持的揮發性記憶體。",
-      "ROM（Read-Only Memory，唯讀記憶體）通常用來燒錄開機韌體等重要基礎程式，屬於非揮發性記憶體，斷電後資料不會清空。"
-    ],
-    "source": "ACM／計算機組織與記憶體階層基礎架構"
-  },
-  {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "在傳統歐幾里得平面幾何中，任何一個三角形的三個內角相加總和必定等於多少度？",
     "options": [
@@ -11561,7 +11461,7 @@ window.QUIZ_QUESTIONS = [
     "source": "歐幾里得《幾何原本》平面幾何公理系統"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "數學中定義大於 1 且除了 1 與本身之外沒有其他正因數的自然數為「質數」，請問「最小的質數」是哪一個數？",
     "options": [
@@ -11581,7 +11481,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎數論與算術基本定理（質數定義標準）"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "圓周率 π 代表圓的周長與直徑的比值，其數值四捨五入取到小數點後兩位最接近下列何者？",
     "options": [
@@ -11601,27 +11501,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎幾何學圓周率常數標準"
   },
   {
-    "category": "科學",
-    "difficulty": "簡單",
-    "question": "網際網路運作時，負責將人類容易記憶的網域名稱翻譯成電腦連線所需 IP 位址的系統簡稱是什麼？",
-    "options": [
-      "USB",
-      "PDF",
-      "DNS",
-      "PNG"
-    ],
-    "answer": 2,
-    "explanation": "DNS（Domain Name System，網域名稱系統）宛如網際網路的電話簿，能將網址轉換成對應的數位 IP 位址。",
-    "optionExplanations": [
-      "USB（Universal Serial Bus，通用序列匯流排）是電腦與周邊硬體裝置連接傳輸與供電的實體介面標準。",
-      "PDF（Portable Document Format，可攜式文件格式）是由 Adobe 發展的跨平台電子文件檔案格式，與網址解析無關。",
-      "正確，DNS（網域名稱系統）採用分散式階層資料庫架構，能將如 example.com 的文字網址快速解析成路由器可導向的 IP 位址。",
-      "PNG（Portable Network Graphics）是一種支援透明背景的無失真壓縮點陣圖檔格式。"
-    ],
-    "source": "IETF RFC 網域名稱系統（DNS）網際網路標準"
-  },
-  {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "平面直角三角形中，兩條直角邊長度的平方和等於斜邊長度的平方，這條著名的幾何定理稱為什麼？",
     "options": [
@@ -11641,7 +11521,7 @@ window.QUIZ_QUESTIONS = [
     "source": "歐幾里得《幾何原本》與基礎平面幾何學"
   },
   {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "簡單",
     "question": "在數學指數運算規則中，任何一個不等於 0 的實數，它的「0 次方」計算結果等於多少？",
     "options": [
@@ -11661,47 +11541,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎代數學指數律與實數運算定義"
   },
   {
-    "category": "科學",
-    "difficulty": "簡單",
-    "question": "撰寫電腦程式時，如果因為終止條件設定錯誤而導致某段迴圈永遠執行不停、無法結束，這種常見程式錯誤通常稱為什麼？",
-    "options": [
-      "硬碟重組",
-      "無窮迴圈",
-      "檔案壓縮",
-      "位元反轉"
-    ],
-    "answer": 1,
-    "explanation": "當迴圈條件恆為真且缺少跳出機制時，程式會陷入無窮迴圈，造成資源耗盡或畫面卡死。",
-    "optionExplanations": [
-      "硬碟重組（磁碟重組）是將傳統機械硬碟上分散的檔案磁區重新排列連續以提升讀取效能的系統維護作業，並非程式錯誤。",
-      "正確，當 while 或 for 迴圈的結束條件永遠無法達成（或缺乏 break 跳出），程式就會陷入無窮迴圈（Infinite Loop）持續耗用 CPU 資源。",
-      "檔案壓縮是透過演算法（如 Huffman 編碼或 ZIP）縮減資料檔案體積的技術，與迴圈邏輯失誤無關。",
-      "位元反轉是指將二進位數列中的 0 變 1、1 變 0（或顛倒位元順序）的位元邏輯運算操作。"
-    ],
-    "source": "ACM／計算機科學程式設計與控制流程基礎通則"
-  },
-  {
-    "category": "科學",
-    "difficulty": "簡單",
-    "question": "在世界各地的程式設計入門教材與教學範例中，習慣作為第一個範例程式螢幕輸出的經典文字是什麼？",
-    "options": [
-      "404 Not Found",
-      "Access Denied",
-      "Hello, World!",
-      "System Ready"
-    ],
-    "answer": 2,
-    "explanation": "「Hello, World!」自 1970 年代 C 語言經典教材沿用至今，成為學習幾乎所有新程式語言的第一個測試範例。",
-    "optionExplanations": [
-      "404 Not Found 是網站伺服器在找不到用戶端請求資源時回傳的 HTTP 錯誤狀態碼訊息，並非入門教學範例文字。",
-      "Access Denied 是作業系統或伺服器在權限驗證失敗時顯示的「拒絕存取」錯誤提示訊息。",
-      "正確，布萊恩·克尼漢在 1970 年代 B 語言教材與《C 程式設計語言》名著中使用「Hello, World!」作為首支驗證編譯與輸出正常運作的範例，流傳至今成為業界傳統。",
-      "System Ready 常見於早期電腦開機或嵌入式裝置初始化完成時的硬體狀態提示，而非程式設計入門傳統範例。"
-    ],
-    "source": "《The C Programming Language》（K&R, 1978）與計算機科學教育傳統"
-  },
-  {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "數學中著名的「費波那契數列」規則為每項等於前兩項之和：1, 1, 2, 3, 5, 8, 13, ...，請問緊接在 13 後面的下一個數字是多少？",
     "options": [
@@ -11721,87 +11561,7 @@ window.QUIZ_QUESTIONS = [
     "source": "離散數學遞迴數列與費波那契《算盤書》歷史文獻"
   },
   {
-    "category": "科學",
-    "difficulty": "普通",
-    "question": "瀏覽網頁時如果網址輸入錯誤或網頁已被刪除，伺服器常會回傳 HTTP 狀態碼「404」，這代表什麼意義？",
-    "options": [
-      "找不到請求的網頁或資源",
-      "伺服器已完成網頁資料載入",
-      "使用者的網路連線已經中斷",
-      "電腦主機硬體記憶體已損壞"
-    ],
-    "answer": 0,
-    "explanation": "HTTP 404 Not Found 表示伺服器正常運作且收到請求，但找不到該指定路徑對應的頁面或檔案。",
-    "optionExplanations": [
-      "正確，HTTP 狀態碼 4xx 代表用戶端請求錯誤，其中 404（Not Found）明確表示伺服器雖成功連線，但無法在指定 URI 路徑找到對應資源。",
-      "伺服器成功處理並順利回傳網頁內容時，所對應的 HTTP 狀態碼為「200 OK」。",
-      "若使用者本身的網際網路連線中斷，請求根本無法抵達遠端伺服器，因此瀏覽器會直接顯示斷線錯誤而非收到遠端回傳的 HTTP 404。",
-      "HTTP 狀態碼反映的是網路應用層通訊與伺服器資源狀態，與本機主機記憶體硬體是否損壞無關。"
-    ],
-    "source": "IETF RFC 9110 HTTP 語義與狀態碼標準規範"
-  },
-  {
-    "category": "科學",
-    "difficulty": "普通",
-    "question": "1936 年提出抽象「圖靈機」計算模型並於二戰期間協助破解德軍密碼、被後世譽為「電腦科學與人工智慧之父」的英國數學家是誰？",
-    "options": [
-      "約翰·馮·諾伊曼",
-      "艾倫·圖靈",
-      "丹尼斯·里奇",
-      "唐納·高德納"
-    ],
-    "answer": 1,
-    "explanation": "艾倫·圖靈奠定了可計算性理論基礎，著名的「圖靈測試」與電腦界最高榮譽「圖靈獎」皆以他命名。",
-    "optionExplanations": [
-      "約翰·馮·諾伊曼是匈牙利裔美國數學家，提出現代電腦沿用的「儲存程式馮·諾伊曼架構」（將程式與資料同存於記憶體中），但圖靈機與破解 Enigma 密碼的貢獻屬於圖靈。",
-      "正確，英國數學家艾倫·圖靈在 1936 年定義了現代計算理論核心「圖靈機」，二戰時在布萊切利園主導破解德軍恩尼格瑪密碼機，戰後亦提出判斷機器智慧的「圖靈測試」。",
-      "丹尼斯·里奇是美國電腦科學家，以創造「C 程式語言」並與肯·湯普遜共同開發 Unix 作業系統聞名。",
-      "唐納·高德納（Donald Knuth）是美國電腦科學家，以著有《計算機程式設計藝術》及開發 TeX 排版系統聞名於演算法分析領域。"
-    ],
-    "source": "ACM 圖靈獎官方生平檔案與計算理論史"
-  },
-  {
-    "category": "科學",
-    "difficulty": "普通",
-    "question": "資訊科學資料結構中的「堆疊」，就像疊放盤子一樣最後放上去的資料會最先被取出，這種存取原則簡稱為什麼？",
-    "options": [
-      "先進先出（FIFO）",
-      "隨機存取（Random Access）",
-      "後進先出（LIFO）",
-      "平行處理（Parallel）"
-    ],
-    "answer": 2,
-    "explanation": "堆疊遵循後進先出（Last In, First Out，LIFO）原則；先進先出（FIFO）則是佇列（Queue）的特性。",
-    "optionExplanations": [
-      "先進先出（First In, First Out，FIFO）像是排隊買票，是最早加入的資料最先被取出，屬於「佇列（Queue）」資料結構的原則。",
-      "隨機存取（Random Access）是指可透過索引或記憶體位址在常數時間內直接讀取任意位置元素的能力，例如陣列（Array）或 RAM。",
-      "正確，堆疊（Stack）僅允許在同一端（頂端）進行推入（Push）與彈出（Pop）操作，因此最後放入的資料會最先取出，即後進先出（LIFO）。",
-      "平行處理是指利用多個處理器核心同時執行多項運算任務的計算架構，並非線性資料結構的存取順序原則。"
-    ],
-    "source": "ACM／計算機科學資料結構與演算法基礎通則"
-  },
-  {
-    "category": "科學",
-    "difficulty": "普通",
-    "question": "現代電腦與手機螢幕上的數百萬種色彩，大多是透過調整紅、綠與哪一種顏色的「光的三原色」亮度比例混合而成？",
-    "options": [
-      "黃（Y）",
-      "青（C）",
-      "黑（K）",
-      "藍（B）"
-    ],
-    "answer": 3,
-    "explanation": "光線的加法混色三原色為紅（Red）、綠（Green）、藍（Blue），合稱 RGB；顏料的減法三原色則是青、洋紅、黃（CMY）。",
-    "optionExplanations": [
-      "黃色（Yellow）在光學加法混色中是由紅光與綠光疊加而成，屬於印刷顏料減法三原色（CMYK）之一，而非螢幕發光三原色。",
-      "青色（Cyan）在光學中是由綠光與藍光混合而成，屬於彩色印表機墨水的減法混色三原色之一。",
-      "黑色（Key/Black）代表完全沒有光線發射（RGB 皆為 0），在螢幕發光中並非用來疊加的色光原色，而是四色印刷 CMYK 中的黑色油墨。",
-      "正確，人類視網膜分別含有對紅、綠、藍波段敏感的三種視錐細胞，因此電子螢幕每個像素皆由紅（R）、綠（G）、藍（B）三原色子像素發光混色。"
-    ],
-    "source": "國際照明委員會（CIE）色彩空間標準與計算機圖學基礎"
-  },
-  {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "統計學中，把一組數值資料「由小到大依序排列」後，剛好位於正中間位置的數值稱為什麼？",
     "options": [
@@ -11821,67 +11581,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎敘述統計學集中趨勢量數定義"
   },
   {
-    "category": "科學",
-    "difficulty": "普通",
-    "question": "在網際網路通訊協定中，常見形如「192.168.1.1」的傳統「IPv4」位址，是由多少個位元組成的？",
-    "options": [
-      "16 位元",
-      "32 位元",
-      "64 位元",
-      "128 位元"
-    ],
-    "answer": 1,
-    "explanation": "IPv4 位址為 32 位元（分為四組各 8 位元數字），理論上約有 43 億個位址；新世代的 IPv6 則擴增為 128 位元。",
-    "optionExplanations": [
-      "16 位元僅能表示 65,536 個數字，在 TCP/UDP 通訊協定中常用來表示「連接埠號（Port Number）」，而非 IPv4 位址總長度。",
-      "正確，IPv4 位址由 32 個二進位位元（4 個位元組）構成，通常以點分十進位記法寫成四個 0 至 255 之間的數字，理論總位址數為 2³²（約 42.9 億個）。",
-      "乙太網路卡的實體硬體位址（MAC Address）為 48 位元，IP 位址並未採用 64 位元格式（僅 IPv6 位址常將前 64 位元作為網路前綴）。",
-      "128 位元是為了解決 IPv4 枯竭問題而設計的新一代「IPv6」協定所使用的位址長度。"
-    ],
-    "source": "IETF RFC 791 網際網路協定第四版（IPv4）技術標準"
-  },
-  {
-    "category": "科學",
-    "difficulty": "普通",
-    "question": "將個人檔案或企業資料透過網際網路備份與存取於遠端多台伺服器構成的虛擬化資源池中，這種技術服務通常稱為什麼？",
-    "options": [
-      "光線追蹤",
-      "硬體超頻",
-      "雲端儲存",
-      "韌體燒錄"
-    ],
-    "answer": 2,
-    "explanation": "雲端儲存讓使用者能跨裝置透過網路隨時存取遠端資料中心維護的檔案，並具備高可用性與備份優勢。",
-    "optionExplanations": [
-      "光線追蹤（Ray Tracing）是一種三維電腦圖學的逼真光影渲染演算法，用來模擬光線反射與折射，與資料儲存無關。",
-      "硬體超頻是指讓處理器或記憶體以高於原廠額定時脈的頻率運行以榨取效能，屬於本機硬體調整技術。",
-      "正確，雲端儲存（Cloud Storage）將分散於資料中心伺服器的儲存空間抽象化為網路服務，讓使用者隨時隨地透過網路安全存取與同步檔案。",
-      "韌體燒錄是指將控制硬體晶片底層運作的永久性軟體寫入快閃記憶體或 EEPROM 的工程步驟。"
-    ],
-    "source": "美國國家標準暨技術研究院（NIST）雲端運算定義與計算機架構常識"
-  },
-  {
-    "category": "科學",
-    "difficulty": "普通",
-    "question": "在已經「由小到大排好順序」的陣列中尋找特定數值時，每次比對中間元素並直接淘汰一半搜尋範圍的高效率演算法稱為什麼？",
-    "options": [
-      "循序搜尋法",
-      "氣泡排序法",
-      "暴力窮舉法",
-      "二分搜尋法"
-    ],
-    "answer": 3,
-    "explanation": "二分搜尋法每次比較都將候選區間折半，在龐大已排序資料中能極快鎖定目標。",
-    "optionExplanations": [
-      "循序搜尋法（線性搜尋）是從頭到尾逐一檢查每個元素，不要求資料事先排序，每次只能淘汰一個元素，效率較低。",
-      "氣泡排序法是一種將無序陣列重新排列整齊的「排序」演算法，而不是在有序資料中尋找目標的搜尋演算法。",
-      "暴力窮舉法是逐一試遍所有可能候選解的通用策略，不會利用資料有序性來折半縮減搜尋範圍。",
-      "正確，二分搜尋法（Binary Search）利用資料已排序的特性，每次比較區間正中央元素，若不相等即可捨棄左半或右半一半範圍，大幅加速搜尋。"
-    ],
-    "source": "ACM／計算機科學演算法設計與分析基礎通則"
-  },
-  {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "普通",
     "question": "如果把一個圓的半徑放大為原來的 2 倍，那麼它的面積會變成原來的幾倍？",
     "options": [
@@ -11901,27 +11601,7 @@ window.QUIZ_QUESTIONS = [
     "source": "基礎歐幾里得幾何學圓面積與尺度縮放定律"
   },
   {
-    "category": "科學",
-    "difficulty": "困難",
-    "question": "在演算法時間複雜度分析中，標準的「二分搜尋法」在 n 筆已排序資料中尋找目標的最壞時間複雜度為何？",
-    "options": [
-      "O(1)",
-      "O(log n)",
-      "O(n log n)",
-      "O(n²)"
-    ],
-    "answer": 1,
-    "explanation": "由於每次比對皆將搜尋範圍縮減為一半，最多只需 log₂(n) 量級的步驟即可確定結果，時間複雜度為 O(log n)。",
-    "optionExplanations": [
-      "O(1) 代表常數時間（例如依索引直接讀取陣列元素或理想雜湊表查找），二分搜尋法在資料量增加時仍需要對數級比較次數。",
-      "正確，每比較一次候選元素數量就除以 2，經過 k 次後剩餘 n / 2ᵏ 筆資料，直到範圍縮至 1 筆為止，因此最壞時間複雜度為對數時間 O(log n)。",
-      "O(n log n) 是快速排序、合併排序或堆積排序等高效「比較排序演算法」的平均時間複雜度，遠慢於單次二分搜尋。",
-      "O(n²) 是氣泡排序、插入排序等雙層迴圈演算法的最壞時間複雜度，不適用於折半搜尋。"
-    ],
-    "source": "ACM／演算法分析（Cormen 等《Introduction to Algorithms》漸近複雜度通則）"
-  },
-  {
-    "category": "科學",
+    "category": "自然",
     "difficulty": "困難",
     "question": "1931 年發表「不完備定理」、證明任何包含初等算術的一致公理系統中都存在既無法證明為真也無法證偽之命題的數理邏輯學家是誰？",
     "options": [
@@ -11941,7 +11621,707 @@ window.QUIZ_QUESTIONS = [
     "source": "數理邏輯史與哥德爾 1931 年經典論文文獻"
   },
   {
-    "category": "科學",
+    "category": "自然",
+    "difficulty": "簡單",
+    "question": "水黽這種昆蟲能夠輕盈地站立並在水面上快速滑行而不會沉入水中，主要是依靠水分子內聚力所形成的哪一種效應？",
+    "options": [
+      "表面張力",
+      "毛細現象",
+      "浮力作用",
+      "大氣壓力"
+    ],
+    "answer": 0,
+    "explanation": "水分子之間存在強烈的氫鍵內聚力，使液面分子受到向內拉扯而呈現如同彈性薄膜般的表面張力。水黽體重極輕，加上足部覆蓋疏水性細毛，因此能依靠水的表面張力支撐身體在水面滑行而不沉沒。",
+    "optionExplanations": [
+      "表面張力是液體表層分子受內部內聚力拉扯而產生的收縮趨勢，能承受水黽等小型昆蟲的重量而不破裂。",
+      "毛細現象是指液體在細微管壁或孔隙中因附著力與內聚力作用而上升或下降的現象，常見於植物導管與紙巾吸水。",
+      "浮力作用是物體排開流體後所獲得的向上托力，例如船隻漂浮水面，但水黽並不靠排開等重的水來維持不沉。",
+      "大氣壓力是地球上方空氣重量對地表產生的壓力，雖然均勻作用於水面，但並非支撐水黽不墜入水中的表面力。"
+    ],
+    "source": "基礎物理學通則"
+  },
+  {
+    "category": "自然",
+    "difficulty": "簡單",
+    "question": "夏天運動流汗後吹風會覺得涼爽，或是將少量酒精塗抹在皮膚上時會感到冰涼，這主要是因為液體轉變為氣體的過程中發生了什麼現象？",
+    "options": [
+      "向周圍環境與皮膚釋放熱量",
+      "從周圍環境與皮膚吸收熱量",
+      "直接降低皮膚表面的比熱值",
+      "阻斷陽光輻射線照射到皮膚"
+    ],
+    "answer": 1,
+    "explanation": "液體蒸發變成氣體屬於吸熱的相變過程，水或酒精分子需要獲得足夠的汽化潛熱才能掙脫液體束縛進入空氣中，因此會從接觸的皮膚帶走熱量，使體表溫度下降而產生涼感。",
+    "optionExplanations": [
+      "物質由氣態凝結為液態或由液態凝固為固態時才會向外釋放潛熱，液體蒸發成氣體並不會向皮膚釋放熱量。",
+      "液體蒸發成氣體時會吸收周圍環境與皮膚的熱能作為汽化潛熱，導致皮膚表面溫度降低而令人感到涼爽。",
+      "比熱是物質本身的熱學性質，塗抹酒精或流汗並不會改變人體皮膚組織原本的比熱數值。",
+      "汗水與酒精薄膜是透明液體，無法阻隔太陽光中的熱輻射，涼感來源主要是蒸發時的吸熱效應。"
+    ],
+    "source": "基礎物理學通則"
+  },
+  {
+    "category": "自然",
+    "difficulty": "簡單",
+    "question": "在化學實驗中，若將藍色的石蕊試紙浸入稀鹽酸等酸性水溶液中，試紙會轉變為哪一種顏色？",
+    "options": [
+      "黃色",
+      "綠色",
+      "紅色",
+      "黑色"
+    ],
+    "answer": 2,
+    "explanation": "石蕊是一種常見的天然酸鹼指示劑，在酸性環境中色素分子會與氫離子結合而呈紅色，在鹼性環境中則呈現藍色。因此藍色石蕊試紙遇到酸性水溶液時會變成紅色。",
+    "optionExplanations": [
+      "石蕊試紙的變色範圍僅在紅色與藍色之間，不會呈現黃色；溴瑞香草酚藍遇酸或甲基橙遇鹼時才會呈現黃色。",
+      "石蕊試紙本身不具綠色顯色狀態；一般廣用試紙在檢測接近中性的水溶液時，才會呈現綠色。",
+      "藍色石蕊試紙中的指示劑成分在酸性條件下會發生結構轉換，因而由藍色明顯轉變為紅色。",
+      "稀鹽酸不會使石蕊試紙變成黑色；通常只有濃硫酸等具強脫水性的物質接觸有機紙纖維時才會使其碳化變黑。"
+    ],
+    "source": "基礎化學通則"
+  },
+  {
+    "category": "自然",
+    "difficulty": "簡單",
+    "question": "衣櫥中常見的傳統白色樟腦丸放在空氣中一段時間後，會不經過液態階段而直接由固體轉變為氣體散逸，這種物態變化稱為什麼？",
+    "options": [
+      "凝固",
+      "凝結",
+      "熔化",
+      "昇華"
+    ],
+    "answer": 3,
+    "explanation": "物質在特定溫度與壓力條件下，直接從固態吸收熱量轉變成氣態而不經過液態的過程稱為昇華。除了樟腦丸之外，固態碘與乾冰在常壓下也都會發生明顯的昇華現象。",
+    "optionExplanations": [
+      "凝固是指物質由液態放出熱量轉變為固態的過程，例如液態水在零度以下結成冰塊。",
+      "凝結是指物質由氣態放出熱量轉變為液態的過程，例如空氣中的水蒸氣遇冷在葉片上形成露珠。",
+      "熔化是指物質由固態吸收熱量轉變為液態的過程，例如固態冰塊受熱後融化成液態水。",
+      "昇華是指固態物質直接轉變為氣態、跳過液態階段的相變過程，常見實例包括樟腦丸與乾冰。"
+    ],
+    "source": "基礎化學通則"
+  },
+  {
+    "category": "自然",
+    "difficulty": "簡單",
+    "question": "把室內盆栽擺放在窗邊一段時間後，植物的莖部往往會逐漸朝著太陽照進來的方向彎曲生長，這種生理反應稱為什麼？",
+    "options": [
+      "向光性",
+      "向地性",
+      "向濕性",
+      "向觸性"
+    ],
+    "answer": 0,
+    "explanation": "植物的莖部受到單側光源刺激時，植物生長素會向背光側移動與累積，使背光側細胞伸長速度比向光側更快，進而導致莖部朝向光源方向彎曲生長，稱為正向光性。",
+    "optionExplanations": [
+      "向光性是植物器官因應單側光照刺激而產生的定向生長反應，能幫助莖葉爭取更多陽光進行光合作用。",
+      "向地性是植物受地球重力方向影響而產生的生長反應，例如主根朝地心向下生長、主莖則背離重力向上生長。",
+      "向濕性是植物根部偵測土壤水分分布梯度並朝向較濕潤區域延伸生長的現象，有助於在乾旱環境中吸水。",
+      "向觸性是植物器官接觸固體支撐物後引發的彎曲反應，常見於瓜類或豆科植物卷鬚纏繞棚架攀爬。"
+    ],
+    "source": "基礎生物學通則"
+  },
+  {
+    "category": "自然",
+    "difficulty": "簡單",
+    "question": "在森林生態系的物質循環中，蕈類與多數腐生細菌能將枯枝落葉及動物遺骸轉化為無機養分歸還土壤，它們在生態系中扮演什麼角色？",
+    "options": [
+      "生產者",
+      "分解者",
+      "消費者",
+      "清除者"
+    ],
+    "answer": 1,
+    "explanation": "分解者主要包含真菌與腐生性細菌，牠們能分泌消化酵素到體外，將動植物遺骸與排泄物中的複雜有機物質徹底分解成水、二氧化碳與無機鹽類，讓物質重新回到土壤與大氣中供植物利用。",
+    "optionExplanations": [
+      "生產者是指能利用光能或化學能將無機物合成有機養分的自營生物，例如森林中的樹木、草本植物與藻類。",
+      "分解者是指蕈類、黴菌與腐生細菌等微生物，負責將有機遺骸徹底礦化為簡單無機物，是生態物質循環的關鍵樞紐。",
+      "消費者是指無法自行合成養分、必須透過直接攝食植物或其他動物來獲取能量的異營動物。",
+      "清除者又稱食腐動物，例如禿鷲與馬陸，雖然會啃食動物屍體或落葉碎屑，但無法像分解者那樣將有機物徹底分解為無機養分。"
+    ],
+    "source": "基礎生態學通則"
+  },
+  {
+    "category": "自然",
+    "difficulty": "簡單",
+    "question": "晴朗的白天在海邊活動時，常會感受到涼爽的微風從海洋吹向陸地，形成這種「海風」的主要原因為何？",
+    "options": [
+      "海洋升溫快導致氣壓比陸地低",
+      "海水蒸發速度比陸地土壤快",
+      "陸地升溫快導致氣壓比海面低",
+      "海浪拍打海岸將空氣推向內陸"
+    ],
+    "answer": 2,
+    "explanation": "水的比熱比陸地岩石與土壤大得多，因此在相同太陽照射下，白天陸地升溫比海洋快。陸地上方暖空氣膨脹上升形成低氣壓，海面上較冷的空氣便從高氣壓處流向陸地填補，形成由海吹向陸的海風。",
+    "optionExplanations": [
+      "海水的比熱遠大於陸地砂石，白天受日照後海洋升溫其實比陸地慢，因此海面氣壓相對較高而非較低。",
+      "海風的根本驅動力是海陸比熱差異造成的氣壓梯度，並非單純因為海水蒸發速率與陸地不同。",
+      "陸地比熱較小，白天吸收太陽熱能後溫度迅速升高、空氣上升形成較低氣壓，促使海面高氣壓空氣吹向陸地。",
+      "海浪湧向岸邊僅能擾動極貼近水面的局部微弱氣流，無法形成持續吹拂整個海岸帶的晝夜海風系統。"
+    ],
+    "source": "中央氣象署"
+  },
+  {
+    "category": "自然",
+    "difficulty": "簡單",
+    "question": "洋底板塊發生大規模淺層地震造成地殼劇烈垂直錯動時，往往會推擠上方巨量水體並在沿岸地區引發極具破壞力的哪一種自然災害？",
+    "options": [
+      "暴潮",
+      "赤潮",
+      "山崩",
+      "海嘯"
+    ],
+    "answer": 3,
+    "explanation": "當海底發生淺層逆斷層或正斷層地震使海床大幅垂直抬升或下陷時，會瞬間擾動從海底到海面的整層海水，產生波長可達數百公里的海嘯波。這股巨波接近淺水海岸時波速減慢、波高急劇堆高，進而衝擊沿岸地區。",
+    "optionExplanations": [
+      "暴潮是由強烈颱風或溫帶氣旋伴隨的低氣壓與強風推擠海面所引起的沿岸水位異常升高，屬於氣象災害。",
+      "赤潮是指海洋中特定浮游藻類因水質優養化或水溫變化大量繁殖，使海水變色並可能消耗水中溶氧的生態現象。",
+      "山崩是指陸地山坡上的岩體或土石受重力影響沿坡面快速滑落崩塌的地質災害，發生於陸域邊坡而非海底震動引發的巨浪。",
+      "海嘯主要是由海底淺層地震造成海床垂直位移所觸發的長波海浪，能貫穿整個水層並對海岸造成嚴重破壞。"
+    ],
+    "source": "中央氣象署"
+  },
+  {
+    "category": "自然",
+    "difficulty": "簡單",
+    "question": "當太陽、地球與月球幾乎連成一線，且地球剛好位於中間並將影子投射到月球表面時，在地球夜側可以觀察到哪一種天文現象？",
+    "options": [
+      "月食",
+      "日食",
+      "凌日",
+      "掩星"
+    ],
+    "answer": 0,
+    "explanation": "當地球運行到太陽與月球之間，三者幾乎連成一線且發生於滿月時期時，月球會進入地球的本影區而失去太陽光直射，形成月食；若完全進入本影發生月全食，因地球大氣折射紅光，月球常呈現暗銅紅色。",
+    "optionExplanations": [
+      "月食發生於地球位於太陽與月球之間的時候，地球遮擋住照射向月球的陽光，使地球夜側的觀察者看見月亮變暗或呈紅銅色。",
+      "日食是月球運行到太陽與地球之間，由月球的影子投射到地球表面而短暫遮蔽太陽光輝的天文現象。",
+      "凌日是指水星或金星等內行星從太陽與地球之間經過時，在太陽表面形成小黑點緩慢移動的現象。",
+      "掩星是指月球或行星在天球移動過程中，從遙遠恆星或另一顆行星前方經過並暫時遮蔽其星光的現象。"
+    ],
+    "source": "NASA"
+  },
+  {
+    "category": "自然",
+    "difficulty": "普通",
+    "question": "晴朗無雲的白天仰望天空時會呈現一片蔚藍，這主要是太陽光進入大氣層後，波長較短的藍紫光較容易發生哪一種光學現象所造成的？",
+    "options": [
+      "薄膜干涉",
+      "瑞利散射",
+      "光的繞射",
+      "光的偏振"
+    ],
+    "answer": 1,
+    "explanation": "地球大氣中的氮氣與氧氣分子直徑遠小於可見光的波長，當陽光照射時會發生瑞利散射。瑞利散射的強度與波長的四次方成反比，因此波長較短的藍光散射效率遠高於紅光，布滿天空並進入人眼。",
+    "optionExplanations": [
+      "薄膜干涉是光波在肥皂泡或水面浮油等極薄透明膜上下兩表面反射後產生相長或相消疊加的現象，常呈現彩色條紋。",
+      "瑞利散射是光線遇到遠小於其波長的空氣分子時所發生的散射，短波長藍光散射強烈，是晴空呈現蔚藍色的主要原因。",
+      "光的繞射是指光波經過狹縫或障礙物邊緣時向幾何陰影區彎曲擴散的波動現象，與大氣分子選擇性散射短波色光不同。",
+      "光的偏振是指橫波電場振動方向具有特定規律的現象，雖然散射光也具有部分偏振性，但天空呈藍色的主因是波長選擇性散射。"
+    ],
+    "source": "基礎物理學通則"
+  },
+  {
+    "category": "自然",
+    "difficulty": "普通",
+    "question": "當一束白色太陽光穿過玻璃三稜鏡產生色散並分解成彩色光帶時，下列哪一種色光在玻璃中的折射偏折角度最大？",
+    "options": [
+      "紅光",
+      "黃光",
+      "紫光",
+      "綠光"
+    ],
+    "answer": 2,
+    "explanation": "一般透明玻璃對不同波長色光的折射率並不相同，波長越短的色光在玻璃中傳播速度越慢、折射率越大。在紅、黃、綠、紫四種可見光中，紫光波長最短且折射率最大，因此穿過三稜鏡後的偏折角度最大。",
+    "optionExplanations": [
+      "紅光在可見光譜中波長最長，在玻璃中的行進速度相對較快、折射率最小，因此通過三稜鏡後的偏折角度最小。",
+      "黃光的波長介於紅光與綠光之間，其折射率與偏折角度均大於紅光，但小於綠光與紫光。",
+      "紫光在可見光中波長最短，進入玻璃介質時速率減慢最多、折射率最大，因此偏向稜鏡底部的偏折角度最大。",
+      "綠光的波長比紅光與黃光短，偏折角度比兩者大，但波長仍長於藍光與紫光，並非偏折最大者。"
+    ],
+    "source": "基礎物理學通則"
+  },
+  {
+    "category": "自然",
+    "difficulty": "普通",
+    "question": "純水在標準一大氣壓下冷卻時會呈現特殊的體積變化，在攝氏幾度時水的密度達到最大值，使冬季湖泊表層結冰時底層仍能維持液態供魚類存活？",
+    "options": [
+      "攝氏 0 度",
+      "攝氏 10 度",
+      "攝氏 25 度",
+      "攝氏 4 度"
+    ],
+    "answer": 3,
+    "explanation": "純水在常壓下約於攝氏 4 度時分子排列最緊密，密度達到最大值約每立方公分 1 公克。當水溫繼續降至 0 度並結冰時，水分子間的氫鍵會形成較疏鬆的晶格結構使體積膨脹、密度變小，因此冰浮於水面而 4 度的水沉在湖底。",
+    "optionExplanations": [
+      "攝氏 0 度是純水在標準一大氣壓下的凝固點，此時液態水結成固態冰，密度會驟降至約每立方公分 0.917 公克而浮在水面。",
+      "攝氏 10 度時水分子的熱運動較 4 度時更劇烈，分子間平均距離較大，因此密度低於攝氏 4 度的水。",
+      "攝氏 25 度接近常溫，水的體積較冷卻至 4 度時明顯膨脹，密度約為每立方公分 0.997 公克，並非最大密度狀態。",
+      "攝氏 4 度是純水密度最高的溫度點，此特性使寒冬湖泊僅在表層結冰，底層水體仍保持在約 4 度而不致徹底凍結。"
+    ],
+    "source": "基礎化學通則"
+  },
+  {
+    "category": "自然",
+    "difficulty": "普通",
+    "question": "實驗室中常利用雙氧水加入黑色二氧化錳來快速製造氧氣，在這個化學反應中，二氧化錳主要扮演什麼角色？",
+    "options": [
+      "催化劑",
+      "氧化劑",
+      "中和劑",
+      "還原劑"
+    ],
+    "answer": 0,
+    "explanation": "雙氧水即過氧化氫水溶液，在常溫下自行分解產生水與氧氣的速率相當緩慢。加入二氧化錳後，二氧化錳能提供反應活化能較低的新路徑使氧氣迅速釋出，而二氧化錳本身在反應前後並無淨消耗，屬於催化劑。",
+    "optionExplanations": [
+      "催化劑能降低化學反應所需的活化能以加快反應速率，且反應結束後本身的質量與化學性質維持不變，二氧化錳在此即作為催化劑。",
+      "氧化劑會在反應中奪取其他反應物的電子並自身被還原而消耗；雙氧水分解是由過氧化氫自身進行氧化與還原反應。",
+      "中和劑是能與酸或鹼反應生成鹽類與水的化學物質，主要用來調整溶液酸鹼度，並非促使雙氧水分解產氧的角色。",
+      "還原劑會在化學反應中失去電子使自身被氧化；二氧化錳並未提供電子並消耗轉化為其他最終產物，不屬於還原劑。"
+    ],
+    "source": "基礎化學通則"
+  },
+  {
+    "category": "自然",
+    "difficulty": "普通",
+    "question": "元素週期表第一族的鹼金屬「鈉」化學性質極為活潑，實驗室通常必須將金屬鈉浸泡在煤油或礦物油中保存，主要是為了隔絕空氣中的氧氣與哪一種常見物質？",
+    "options": [
+      "氮氣",
+      "水氣",
+      "氬氣",
+      "氖氣"
+    ],
+    "answer": 1,
+    "explanation": "鈉原子最外層僅有一個價電子且極易失去，接觸空氣中的氧氣會迅速氧化變暗，若接觸水或潮濕水氣更會發生劇烈放熱反應，生成氫氧化鈉並釋出易燃的氫氣甚至引發燃燒爆炸，因此必須以礦物油隔絕。",
+    "optionExplanations": [
+      "氮氣分子具有極穩固的氮氮參鍵，在常溫下極為穩定，金屬鈉在室溫下不會與乾燥氮氣發生劇烈反應。",
+      "水氣中的水分子會與金屬鈉發生劇烈氧化還原反應，快速釋出大量熱能與易爆的氫氣，因此必須使用油層徹底隔絕水分。",
+      "氬氣屬於第十八族惰性氣體，電子層已達八隅體穩定組態，在常溫下不會與金屬鈉發生化學反應。",
+      "氖氣同樣屬於化學性質極度安定的惰性氣體，無法與金屬鈉作用，甚至常被用來作為隔絕反應的保護氣體。"
+    ],
+    "source": "基礎化學通則"
+  },
+  {
+    "category": "自然",
+    "difficulty": "普通",
+    "question": "生長在河口潮間帶泥濘缺氧與高鹽環境中的水筆仔等紅樹林植物，為了提高後代在惡劣環境中的存活率，演化出哪一種獨特的繁殖適應特徵？",
+    "options": [
+      "塊莖芽",
+      "孢子囊",
+      "胎生苗",
+      "球根莖"
+    ],
+    "answer": 2,
+    "explanation": "水筆仔等紅樹林植物的果實在母樹上就開始萌發，種子直接長成筆狀的綠色幼苗吸收母體養分與水分，稱為胎生苗。成熟脫落後能直立插入鬆軟泥灘迅速發根定著，或隨海水漂流擴散，大幅提高存活機會。",
+    "optionExplanations": [
+      "塊莖芽是馬鈴薯等陸生植物地下儲存養分的變態莖上所長出的芽眼，屬於營養繁殖構造，並非紅樹林適應潮間帶的繁殖機制。",
+      "孢子囊是蕨類、苔蘚或真菌產生並散播孢子的構造，而水筆仔屬於能開花結果的被子植物，並非靠孢子囊繁殖。",
+      "胎生苗是指種子尚未脫離母株便提前發育成具有根莖構造的幼苗，能讓水筆仔在潮汐沖刷與缺氧泥灘環境中快速扎根存活。",
+      "球根莖常見於洋蔥、百合等陸生單子葉植物，作為度過乾旱或寒冬的地下儲藏器官，並非潮間帶紅樹林的繁殖特徵。"
+    ],
+    "source": "農業部林業及自然保育署"
+  },
+  {
+    "category": "自然",
+    "difficulty": "普通",
+    "question": "汞或特定農藥等不易被生物代謝分解的有毒化學物質進入水域生態系後，會隨著食物鏈向上傳遞並在頂級掠食者體內累積到極高濃度，這種生態現象稱為什麼？",
+    "options": [
+      "生物防治作用",
+      "生物固碳作用",
+      "生物發光作用",
+      "生物放大作用"
+    ],
+    "answer": 3,
+    "explanation": "當難以分解與排出的脂溶性毒素或重金屬進入環境後，低階生物攝入並累積於體內；由於高階消費者必須捕食大量低階生物才能維持生存，毒素濃度便會沿著營養階層逐級大幅倍增，稱為生物放大作用。",
+    "optionExplanations": [
+      "生物防治作用是指利用天敵捕食、寄生或微生物感染來抑制農林害蟲族群數量的生態管理方法，而非毒素累積現象。",
+      "生物固碳作用是指植物、藻類或光合細菌吸收大氣二氧化碳並將碳元素轉化固定為有機生物量的過程，有助減緩溫室效應。",
+      "生物發光作用是指螢火蟲、深海魚類或部分甲藻體內藉由酵素催化冷光蛋白反應而發出可見光的生理現象。",
+      "生物放大作用是指難分解的持久性污染物沿著食物鏈營養階層逐級濃縮倍增，使頂級掠食者承受最高毒害風險的生態現象。"
+    ],
+    "source": "基礎生態學通則"
+  },
+  {
+    "category": "自然",
+    "difficulty": "普通",
+    "question": "地球大氣中的長距離風向與海洋中的大型洋流，在北半球運動時傾向朝前進方向的右側偏轉、南半球則向左側偏轉，這主要是受到因地球自轉而產生的哪一種力影響？",
+    "options": [
+      "科氏力",
+      "潮汐力",
+      "向心力",
+      "摩擦力"
+    ],
+    "answer": 0,
+    "explanation": "由於地球是由西向東自轉的球體，不同緯度的地表自轉線速度不同。在地球這個旋轉參考座標系中觀察長距離運動的空氣或海水時，會出現看似向右或向左偏轉的慣性效應，氣象與海洋學上稱之為科氏力。",
+    "optionExplanations": [
+      "科氏力是因地球自轉而在旋轉座標系中產生的假想慣性力，能使北半球的風向與洋流向右偏轉、南半球則向左偏轉。",
+      "潮汐力主要源自月球與太陽對地球不同位置產生的萬有引力差，是造成海水週期性漲退潮的主因，而非水平風向偏轉的機制。",
+      "向心力是指向圓周運動圓心的真實合力，例如地球對衛星的重力提供公轉向心力，並非造成氣流依南北半球向左右偏折的主因。",
+      "摩擦力是氣流與地表地形接觸時產生的阻力，主要作用是減緩風速並改變近地層風向與等壓線的夾角，並不決定南北半球的左右偏轉規律。"
+    ],
+    "source": "中央氣象署"
+  },
+  {
+    "category": "自然",
+    "difficulty": "普通",
+    "question": "當彗星接近太陽時，冰凍物質受熱氣化並拖出長長的彗尾，無論彗星正飛向太陽或遠離太陽，其彗尾始終指向哪一個方向？",
+    "options": [
+      "永遠朝向著太陽的方向",
+      "永遠背對著太陽的方向",
+      "固定在彗星飛行的後方",
+      "固定指向地球的北極星"
+    ],
+    "answer": 1,
+    "explanation": "彗星接近太陽時釋出的氣體與塵埃會同時受到太陽光壓以及高速太陽風帶電粒子的強大推力影響，因此不管是離子尾或塵埃尾都會被吹向遠離太陽的方向；當彗星離開太陽時，彗尾甚至會跑在彗核前方。",
+    "optionExplanations": [
+      "太陽輻射壓與太陽風帶電粒子皆從太陽向外吹拂，會將彗星物質往外推開，因此彗尾不可能朝向太陽方向延伸。",
+      "受太陽光壓與向外高速噴發的太陽風粒子推動，彗星的氣體離子尾與塵埃尾總是朝著背對太陽的方向延伸。",
+      "僅有在軌道上拖曳的流星體碎屑會留在飛行後方，而彗尾受到太陽風強烈吹拂，在彗星遠離太陽時反而會指向彗星前進的前方。",
+      "北極星是地球自轉軸北端延伸線所指的方向，與太陽風推動彗星氣體塵埃的太陽輻射方向毫無關聯。"
+    ],
+    "source": "NASA"
+  },
+  {
+    "category": "自然",
+    "difficulty": "困難",
+    "question": "地震學家透過觀測地震波傳播速度突然大幅增加的現象，發現地殼與下方地函之間存在一道明確的物理邊界，這個邊界稱為什麼？",
+    "options": [
+      "古騰堡不連續面",
+      "康拉德不連續面",
+      "莫霍洛維奇不連續面",
+      "雷曼不連續面"
+    ],
+    "answer": 2,
+    "explanation": "1909 年克羅埃西亞地震學家莫霍洛維奇分析地震波走時資料時，發現地下深處存在波速突然跳升的界面，證實地殼下方為密度與剛性更高的地函岩石，後世便將此地殼與地函的分界命名為莫霍洛維奇不連續面，簡稱莫氏面。",
+    "optionExplanations": [
+      "古騰堡不連續面位於地表下約 2900 公里深處，是固態下部地函與液態外地核之間的分界，特徵為橫波消失且縱波波速驟降。",
+      "康拉德不連續面是部分大陸地殼內部約 15 至 20 公里深處，上部花崗岩質地殼與下部玄武岩質地殼之間的次級速度變化界面。",
+      "莫霍洛維奇不連續面是分隔地球最外層地殼與下方地函的震波速度界面，海洋地殼下方約數公里、大陸地殼下方約數十公里處可見。",
+      "雷曼不連續面位於地表下約 5150 公里深處，是由丹麥地震學家英格·雷曼所發現的液態外地核與固態內地核之間的分界。"
+    ],
+    "source": "USGS"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "中央處理器規格常見標示「3.5 GHz」等時脈頻率數值，這個規格主要用來表示處理器的哪一項運作特性？",
+    "options": [
+      "主機內建固態硬碟的儲存容量",
+      "網路連線每秒可下載的資料量",
+      "內部時鐘訊號每秒震盪的週期數",
+      "顯示卡螢幕輸出的最高解析度"
+    ],
+    "answer": 2,
+    "explanation": "赫茲（Hz）為每秒週期次數，3.5 GHz 表示處理器內部石英振盪器時脈訊號每秒震盪約 35 億次，用以同步控制指令執行節奏。",
+    "optionExplanations": [
+      "固態硬碟的儲存空間是以位元組（GB 或 TB）作為計量單位，與處理器時脈頻率無關。",
+      "網路下載速率通常以每秒位元數（Mbps 或 Gbps）衡量，屬於網路頻寬指標而非 CPU 頻率。",
+      "正確，時脈頻率（Clock Rate）代表 CPU 每秒可進行的基本時鐘脈衝次數，GHz 為十億赫茲。",
+      "螢幕顯示解析度是以水平與垂直像素數量（例如 1920×1080）來表示，不以 GHz 計量。"
+    ],
+    "source": "ACM／計算機科學基礎架構與微處理器時脈通則"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "電腦資料儲存單位中，1 個位元組 Byte 等於幾個 bit？",
+    "options": [
+      "2 個",
+      "4 個",
+      "8 個",
+      "16 個"
+    ],
+    "answer": 2,
+    "explanation": "電腦系統標準規定 1 Byte = 8 bits，可以表示 256 種不同數值。",
+    "optionExplanations": [
+      "2 個 bit 只能組合出 4 種狀態（00、01、10、11），不足以表示完整的英文字母或常用字元。",
+      "4 個 bit 在計算機術語中稱為一個半位元組（Nibble），剛好對應一個十六進位數字。",
+      "正確，現代計算機架構統一以 8 個位元（bits）組成 1 個位元組（Byte），是記憶體定址的基本單位。",
+      "16 個 bit 等於 2 個位元組，早期常被定義為一個字組（Word）的長度。"
+    ],
+    "source": "ACM／計算機科學基礎架構與 ISO/IEC 80000 資訊單位標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "電腦網路通訊中，俗稱「網頁安全加密協定」讓網址變成 https:// 的主要加密層名稱是什麼？",
+    "options": [
+      "FTP",
+      "TLS",
+      "DNS",
+      "DHCP"
+    ],
+    "answer": 1,
+    "explanation": "HTTPS 是在 HTTP 上加上 TLS（前身為 SSL）加密傳輸協定，保護資料不被竊聽。",
+    "optionExplanations": [
+      "FTP（檔案傳輸協定）主要用於在網路主機之間上傳與下載檔案，本身預設為明文傳輸並不加密。",
+      "正確，TLS（Transport Layer Security，傳輸層安全協定）提供身分驗證、資料加密與完整性校驗，是 HTTPS 的安全核心。",
+      "DNS（網域名稱系統）負責將網域名稱解析為 IP 位址，並不負責網頁內容的加密保護。",
+      "DHCP（動態主機設定協定）用於自動指派區域網路裝置的 IP 位址與網路參數。"
+    ],
+    "source": "IETF RFC 網際網路傳輸層安全協定（TLS）標準與計算機網路架構"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "現代電子電腦底層所有的數位運算與資料儲存，都是建立在僅使用 0 與 1 兩個符號的哪一種記數系統上？",
+    "options": [
+      "十進位制",
+      "二進位制",
+      "八進位制",
+      "十二進位制"
+    ],
+    "answer": 1,
+    "explanation": "數位電子電路以低電位與高電位對應 0 和 1 兩種狀態，因此電腦底層完全採用二進位制（Binary）運算。",
+    "optionExplanations": [
+      "十進位制使用 0 到 9 十個數字，是人類日常習慣的計數系統，在電子電路中需區分十種穩定電壓等級，實作容易出錯。",
+      "正確，電晶體與邏輯閘透過開與關、高電位與低電位兩種極穩定狀態來代表二進位制（Base-2）的 1 與 0，構成所有數位資料與程式指令的基石。",
+      "八進位制使用 0 到 7 八個數字，早期常作為人類簡寫三組二進位位元的輔助表示法，並非硬體底層實體儲存系統。",
+      "十二進位制常用於計數一打（12 個）或時鐘小時劃分，不是現代電子計算機的底層進位制。"
+    ],
+    "source": "ACM／計算機科學基礎架構與數位邏輯設計通則"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "電腦中用來暫時存放正在執行的作業系統與程式資料、但一旦電腦關機斷電內容就會清空的記憶體通常簡稱為什麼？",
+    "options": [
+      "HDD（傳統硬碟）",
+      "SSD（固態硬碟）",
+      "RAM（隨機存取記憶體）",
+      "ROM（唯讀記憶體）"
+    ],
+    "answer": 2,
+    "explanation": "RAM 屬於揮發性主記憶體，讀寫速度極快但斷電後資料即消失；HDD 與 SSD 則屬於非揮發性長期儲存裝置。",
+    "optionExplanations": [
+      "HDD（傳統機械硬碟）透過磁性碟片長期保存作業系統與檔案，屬於非揮發性輔助儲存裝置，關機斷電後資料不會消失。",
+      "SSD（固態硬碟）利用 NAND 快閃記憶體晶片儲存資料，斷電後檔案依然完整保留，屬於非揮發性永久儲存裝置。",
+      "正確，RAM（Random Access Memory）作為電腦的主記憶體，提供 CPU 高速隨機讀寫運行中的程式與資料，屬於需供電維持的揮發性記憶體。",
+      "ROM（Read-Only Memory，唯讀記憶體）通常用來燒錄開機韌體等重要基礎程式，屬於非揮發性記憶體，斷電後資料不會清空。"
+    ],
+    "source": "ACM／計算機組織與記憶體階層基礎架構"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "網際網路運作時，負責將人類容易記憶的網域名稱翻譯成電腦連線所需 IP 位址的系統簡稱是什麼？",
+    "options": [
+      "USB",
+      "PDF",
+      "DNS",
+      "PNG"
+    ],
+    "answer": 2,
+    "explanation": "DNS（Domain Name System，網域名稱系統）宛如網際網路的電話簿，能將網址轉換成對應的數位 IP 位址。",
+    "optionExplanations": [
+      "USB（Universal Serial Bus，通用序列匯流排）是電腦與周邊硬體裝置連接傳輸與供電的實體介面標準。",
+      "PDF（Portable Document Format，可攜式文件格式）是由 Adobe 發展的跨平台電子文件檔案格式，與網址解析無關。",
+      "正確，DNS（網域名稱系統）採用分散式階層資料庫架構，能將如 example.com 的文字網址快速解析成路由器可導向的 IP 位址。",
+      "PNG（Portable Network Graphics）是一種支援透明背景的無失真壓縮點陣圖檔格式。"
+    ],
+    "source": "IETF RFC 網域名稱系統（DNS）網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "撰寫電腦程式時，如果因為終止條件設定錯誤而導致某段迴圈永遠執行不停、無法結束，這種常見程式錯誤通常稱為什麼？",
+    "options": [
+      "硬碟重組",
+      "無窮迴圈",
+      "檔案壓縮",
+      "位元反轉"
+    ],
+    "answer": 1,
+    "explanation": "當迴圈條件恆為真且缺少跳出機制時，程式會陷入無窮迴圈，造成資源耗盡或畫面卡死。",
+    "optionExplanations": [
+      "硬碟重組（磁碟重組）是將傳統機械硬碟上分散的檔案磁區重新排列連續以提升讀取效能的系統維護作業，並非程式錯誤。",
+      "正確，當 while 或 for 迴圈的結束條件永遠無法達成（或缺乏 break 跳出），程式就會陷入無窮迴圈（Infinite Loop）持續耗用 CPU 資源。",
+      "檔案壓縮是透過演算法（如 Huffman 編碼或 ZIP）縮減資料檔案體積的技術，與迴圈邏輯失誤無關。",
+      "位元反轉是指將二進位數列中的 0 變 1、1 變 0（或顛倒位元順序）的位元邏輯運算操作。"
+    ],
+    "source": "ACM／計算機科學程式設計與控制流程基礎通則"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在世界各地的程式設計入門教材與教學範例中，習慣作為第一個範例程式螢幕輸出的經典文字是什麼？",
+    "options": [
+      "404 Not Found",
+      "Access Denied",
+      "Hello, World!",
+      "System Ready"
+    ],
+    "answer": 2,
+    "explanation": "「Hello, World!」自 1970 年代 C 語言經典教材沿用至今，成為學習幾乎所有新程式語言的第一個測試範例。",
+    "optionExplanations": [
+      "404 Not Found 是網站伺服器在找不到用戶端請求資源時回傳的 HTTP 錯誤狀態碼訊息，並非入門教學範例文字。",
+      "Access Denied 是作業系統或伺服器在權限驗證失敗時顯示的「拒絕存取」錯誤提示訊息。",
+      "正確，布萊恩·克尼漢在 1970 年代 B 語言教材與《C 程式設計語言》名著中使用「Hello, World!」作為首支驗證編譯與輸出正常運作的範例，流傳至今成為業界傳統。",
+      "System Ready 常見於早期電腦開機或嵌入式裝置初始化完成時的硬體狀態提示，而非程式設計入門傳統範例。"
+    ],
+    "source": "《The C Programming Language》（K&R, 1978）與計算機科學教育傳統"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "瀏覽網頁時如果網址輸入錯誤或網頁已被刪除，伺服器常會回傳 HTTP 狀態碼「404」，這代表什麼意義？",
+    "options": [
+      "找不到請求的網頁或資源",
+      "伺服器已完成網頁資料載入",
+      "使用者的網路連線已經中斷",
+      "電腦主機硬體記憶體已損壞"
+    ],
+    "answer": 0,
+    "explanation": "HTTP 404 Not Found 表示伺服器正常運作且收到請求，但找不到該指定路徑對應的頁面或檔案。",
+    "optionExplanations": [
+      "正確，HTTP 狀態碼 4xx 代表用戶端請求錯誤，其中 404（Not Found）明確表示伺服器雖成功連線，但無法在指定 URI 路徑找到對應資源。",
+      "伺服器成功處理並順利回傳網頁內容時，所對應的 HTTP 狀態碼為「200 OK」。",
+      "若使用者本身的網際網路連線中斷，請求根本無法抵達遠端伺服器，因此瀏覽器會直接顯示斷線錯誤而非收到遠端回傳的 HTTP 404。",
+      "HTTP 狀態碼反映的是網路應用層通訊與伺服器資源狀態，與本機主機記憶體硬體是否損壞無關。"
+    ],
+    "source": "IETF RFC 9110 HTTP 語義與狀態碼標準規範"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "1936 年提出抽象「圖靈機」計算模型並於二戰期間協助破解德軍密碼、被後世譽為「電腦科學與人工智慧之父」的英國數學家是誰？",
+    "options": [
+      "約翰·馮·諾伊曼",
+      "艾倫·圖靈",
+      "丹尼斯·里奇",
+      "唐納·高德納"
+    ],
+    "answer": 1,
+    "explanation": "艾倫·圖靈奠定了可計算性理論基礎，著名的「圖靈測試」與電腦界最高榮譽「圖靈獎」皆以他命名。",
+    "optionExplanations": [
+      "約翰·馮·諾伊曼是匈牙利裔美國數學家，提出現代電腦沿用的「儲存程式馮·諾伊曼架構」（將程式與資料同存於記憶體中），但圖靈機與破解 Enigma 密碼的貢獻屬於圖靈。",
+      "正確，英國數學家艾倫·圖靈在 1936 年定義了現代計算理論核心「圖靈機」，二戰時在布萊切利園主導破解德軍恩尼格瑪密碼機，戰後亦提出判斷機器智慧的「圖靈測試」。",
+      "丹尼斯·里奇是美國電腦科學家，以創造「C 程式語言」並與肯·湯普遜共同開發 Unix 作業系統聞名。",
+      "唐納·高德納（Donald Knuth）是美國電腦科學家，以著有《計算機程式設計藝術》及開發 TeX 排版系統聞名於演算法分析領域。"
+    ],
+    "source": "ACM 圖靈獎官方生平檔案與計算理論史"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "資訊科學資料結構中的「堆疊」，就像疊放盤子一樣最後放上去的資料會最先被取出，這種存取原則簡稱為什麼？",
+    "options": [
+      "先進先出（FIFO）",
+      "隨機存取（Random Access）",
+      "後進先出（LIFO）",
+      "平行處理（Parallel）"
+    ],
+    "answer": 2,
+    "explanation": "堆疊遵循後進先出（Last In, First Out，LIFO）原則；先進先出（FIFO）則是佇列（Queue）的特性。",
+    "optionExplanations": [
+      "先進先出（First In, First Out，FIFO）像是排隊買票，是最早加入的資料最先被取出，屬於「佇列（Queue）」資料結構的原則。",
+      "隨機存取（Random Access）是指可透過索引或記憶體位址在常數時間內直接讀取任意位置元素的能力，例如陣列（Array）或 RAM。",
+      "正確，堆疊（Stack）僅允許在同一端（頂端）進行推入（Push）與彈出（Pop）操作，因此最後放入的資料會最先取出，即後進先出（LIFO）。",
+      "平行處理是指利用多個處理器核心同時執行多項運算任務的計算架構，並非線性資料結構的存取順序原則。"
+    ],
+    "source": "ACM／計算機科學資料結構與演算法基礎通則"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "現代電腦與手機螢幕上的數百萬種色彩，大多是透過調整紅、綠與哪一種顏色的「光的三原色」亮度比例混合而成？",
+    "options": [
+      "黃（Y）",
+      "青（C）",
+      "黑（K）",
+      "藍（B）"
+    ],
+    "answer": 3,
+    "explanation": "光線的加法混色三原色為紅（Red）、綠（Green）、藍（Blue），合稱 RGB；顏料的減法三原色則是青、洋紅、黃（CMY）。",
+    "optionExplanations": [
+      "黃色（Yellow）在光學加法混色中是由紅光與綠光疊加而成，屬於印刷顏料減法三原色（CMYK）之一，而非螢幕發光三原色。",
+      "青色（Cyan）在光學中是由綠光與藍光混合而成，屬於彩色印表機墨水的減法混色三原色之一。",
+      "黑色（Key/Black）代表完全沒有光線發射（RGB 皆為 0），在螢幕發光中並非用來疊加的色光原色，而是四色印刷 CMYK 中的黑色油墨。",
+      "正確，人類視網膜分別含有對紅、綠、藍波段敏感的三種視錐細胞，因此電子螢幕每個像素皆由紅（R）、綠（G）、藍（B）三原色子像素發光混色。"
+    ],
+    "source": "國際照明委員會（CIE）色彩空間標準與計算機圖學基礎"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在網際網路通訊協定中，常見形如「192.168.1.1」的傳統「IPv4」位址，是由多少個位元組成的？",
+    "options": [
+      "16 位元",
+      "32 位元",
+      "64 位元",
+      "128 位元"
+    ],
+    "answer": 1,
+    "explanation": "IPv4 位址為 32 位元（分為四組各 8 位元數字），理論上約有 43 億個位址；新世代的 IPv6 則擴增為 128 位元。",
+    "optionExplanations": [
+      "16 位元僅能表示 65,536 個數字，在 TCP/UDP 通訊協定中常用來表示「連接埠號（Port Number）」，而非 IPv4 位址總長度。",
+      "正確，IPv4 位址由 32 個二進位位元（4 個位元組）構成，通常以點分十進位記法寫成四個 0 至 255 之間的數字，理論總位址數為 2³²（約 42.9 億個）。",
+      "乙太網路卡的實體硬體位址（MAC Address）為 48 位元，IP 位址並未採用 64 位元格式（僅 IPv6 位址常將前 64 位元作為網路前綴）。",
+      "128 位元是為了解決 IPv4 枯竭問題而設計的新一代「IPv6」協定所使用的位址長度。"
+    ],
+    "source": "IETF RFC 791 網際網路協定第四版（IPv4）技術標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "將個人檔案或企業資料透過網際網路備份與存取於遠端多台伺服器構成的虛擬化資源池中，這種技術服務通常稱為什麼？",
+    "options": [
+      "光線追蹤",
+      "硬體超頻",
+      "雲端儲存",
+      "韌體燒錄"
+    ],
+    "answer": 2,
+    "explanation": "雲端儲存讓使用者能跨裝置透過網路隨時存取遠端資料中心維護的檔案，並具備高可用性與備份優勢。",
+    "optionExplanations": [
+      "光線追蹤（Ray Tracing）是一種三維電腦圖學的逼真光影渲染演算法，用來模擬光線反射與折射，與資料儲存無關。",
+      "硬體超頻是指讓處理器或記憶體以高於原廠額定時脈的頻率運行以榨取效能，屬於本機硬體調整技術。",
+      "正確，雲端儲存（Cloud Storage）將分散於資料中心伺服器的儲存空間抽象化為網路服務，讓使用者隨時隨地透過網路安全存取與同步檔案。",
+      "韌體燒錄是指將控制硬體晶片底層運作的永久性軟體寫入快閃記憶體或 EEPROM 的工程步驟。"
+    ],
+    "source": "美國國家標準暨技術研究院（NIST）雲端運算定義與計算機架構常識"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在已經「由小到大排好順序」的陣列中尋找特定數值時，每次比對中間元素並直接淘汰一半搜尋範圍的高效率演算法稱為什麼？",
+    "options": [
+      "循序搜尋法",
+      "氣泡排序法",
+      "暴力窮舉法",
+      "二分搜尋法"
+    ],
+    "answer": 3,
+    "explanation": "二分搜尋法每次比較都將候選區間折半，在龐大已排序資料中能極快鎖定目標。",
+    "optionExplanations": [
+      "循序搜尋法（線性搜尋）是從頭到尾逐一檢查每個元素，不要求資料事先排序，每次只能淘汰一個元素，效率較低。",
+      "氣泡排序法是一種將無序陣列重新排列整齊的「排序」演算法，而不是在有序資料中尋找目標的搜尋演算法。",
+      "暴力窮舉法是逐一試遍所有可能候選解的通用策略，不會利用資料有序性來折半縮減搜尋範圍。",
+      "正確，二分搜尋法（Binary Search）利用資料已排序的特性，每次比較區間正中央元素，若不相等即可捨棄左半或右半一半範圍，大幅加速搜尋。"
+    ],
+    "source": "ACM／計算機科學演算法設計與分析基礎通則"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在演算法時間複雜度分析中，標準的「二分搜尋法」在 n 筆已排序資料中尋找目標的最壞時間複雜度為何？",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n log n)",
+      "O(n²)"
+    ],
+    "answer": 1,
+    "explanation": "由於每次比對皆將搜尋範圍縮減為一半，最多只需 log₂(n) 量級的步驟即可確定結果，時間複雜度為 O(log n)。",
+    "optionExplanations": [
+      "O(1) 代表常數時間（例如依索引直接讀取陣列元素或理想雜湊表查找），二分搜尋法在資料量增加時仍需要對數級比較次數。",
+      "正確，每比較一次候選元素數量就除以 2，經過 k 次後剩餘 n / 2ᵏ 筆資料，直到範圍縮至 1 筆為止，因此最壞時間複雜度為對數時間 O(log n)。",
+      "O(n log n) 是快速排序、合併排序或堆積排序等高效「比較排序演算法」的平均時間複雜度，遠慢於單次二分搜尋。",
+      "O(n²) 是氣泡排序、插入排序等雙層迴圈演算法的最壞時間複雜度，不適用於折半搜尋。"
+    ],
+    "source": "ACM／演算法分析（Cormen 等《Introduction to Algorithms》漸近複雜度通則）"
+  },
+  {
+    "category": "電腦程式",
     "difficulty": "困難",
     "question": "在數位邏輯電路中，哪一種基本雙輸入邏輯閘只有在兩個輸入端同時為 1 時輸出才是 1，其餘三種組合皆輸出 0？",
     "options": [
@@ -11961,7 +12341,7 @@ window.QUIZ_QUESTIONS = [
     "source": "IEEE 數位邏輯元件標準與布林代數基礎"
   },
   {
-    "category": "科學",
+    "category": "電腦程式",
     "difficulty": "困難",
     "question": "現代網路通訊常用的非對稱加密演算法「RSA」，其安全性主要建立在傳統電腦極難在合理時間內完成哪一種數學運算的困難度上？",
     "options": [
@@ -11981,7 +12361,7 @@ window.QUIZ_QUESTIONS = [
     "source": "ACM／現代密碼學與 RSA 公開金鑰演算法原始論文（Rivest-Shamir-Adleman, 1978）"
   },
   {
-    "category": "科學",
+    "category": "電腦程式",
     "difficulty": "困難",
     "question": "1948 年發表里程碑論文《通訊的數學理論》、確立資訊熵與位元理論基礎並被譽為「資訊理論之父」的學者是誰？",
     "options": [
@@ -11999,6 +12379,3626 @@ window.QUIZ_QUESTIONS = [
       "戈登·摩爾是英特爾（Intel）共同創辦人，以提出預測積體電路電晶體密度每約兩年翻倍的「摩爾定律」聞名。"
     ],
     "source": "IEEE 資訊理論學會歷史檔案與香農《通訊的數學理論》（1948）"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 HTML 網頁文件中，哪一個標籤用來定義瀏覽器分頁上顯示的文件標題，且必須放在 head 區塊內？",
+    "options": [
+      "title",
+      "header",
+      "caption",
+      "h1"
+    ],
+    "answer": 0,
+    "explanation": "title 標籤專門定義整個網頁文件在瀏覽器分頁或書籤中顯示的標題，屬於文件詮釋資料，位於 head 區塊中。",
+    "optionExplanations": [
+      "HTML 文件中專門放在 head 區塊內、用來設定瀏覽器分頁與書籤標題的標籤",
+      "位於 body 內的語意標籤，用來表示網頁或區塊的頁首導覽內容",
+      "專用於 table 表格內部、用來定義表格標題文字的標籤",
+      "網頁主體內容中階層最高的主標題標籤，用來顯示頁面內的視覺大標題"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "撰寫 HTML 超連結標籤 a 時，哪一個屬性用來指定點擊後要前往的目標網址？",
+    "options": [
+      "src",
+      "href",
+      "link",
+      "url"
+    ],
+    "answer": 1,
+    "explanation": "a 標籤使用 href 屬性指定超連結指向的目標 URL，例如前往其他網頁或頁面內錨點。",
+    "optionExplanations": [
+      "用於 img、script 或 video 等標籤，指定要嵌入頁面的外部資源路徑",
+      "Hypertext Reference 的縮寫，專門用於 a 或 link 標籤指定連結目標網址",
+      "HTML 中用於在 head 區塊引入外部樣式表或圖示的標籤名稱，並非 a 的網址屬性",
+      "一般常見的網址概念簡稱，並不是 HTML a 標籤用來設定目標位址的標準屬性"
+    ],
+    "source": "W3C HTML／CSS 標準規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 CSS 盒模型結構中，位於元素內容與邊框之間、用來產生內部留白的屬性是什麼？",
+    "options": [
+      "margin",
+      "border",
+      "padding",
+      "spacing"
+    ],
+    "answer": 2,
+    "explanation": "CSS 盒模型由內而外依序為 content、padding、border、margin，其中 padding 代表內容與邊框之間的內距。",
+    "optionExplanations": [
+      "位於邊框外側的屬性，用來控制目前元素與相鄰其他元素之間的外距",
+      "包圍在內距與內容外層的邊框線條屬性，可設定寬度、樣式與顏色",
+      "位於元素內容區與邊框之間的內距屬性，用來增加元素內部的留白空間",
+      "並非標準 CSS 盒模型用來控制單一元素內距的屬性名稱"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 CSS 語法中，若要選取網頁中所有帶有 highlight 類別名稱的 HTML 元素，選擇器開頭應加上哪一個符號？",
+    "options": [
+      "井字號 #",
+      "星號 *",
+      "冒號 :",
+      "英文句點 ."
+    ],
+    "answer": 3,
+    "explanation": "CSS 類別選擇器以英文句點 . 開頭，緊接類別名稱；而井字號 # 則用於選取唯一的 id 屬性。",
+    "optionExplanations": [
+      "CSS 的 ID 選擇器前綴符號，用來選取具有特定唯一 id 屬性的元素",
+      "CSS 的萬用選擇器符號，用來選取文件中的所有元素",
+      "CSS 中用來表示偽類如 hover 或 focus 的語法符號",
+      "CSS 的類別選擇器前綴符號，用來選取所有具備指定 class 名稱的元素"
+    ],
+    "source": "W3C HTML／CSS 標準規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在現代 JavaScript 開發中，哪一個關鍵字用來宣告不可重新賦值、具區塊作用域的常數變數？",
+    "options": [
+      "const",
+      "var",
+      "static",
+      "final"
+    ],
+    "answer": 0,
+    "explanation": "ES6 引入的 const 用來宣告區塊作用域的唯讀參考，宣告時必須初始化且之後不可重新指定新值。",
+    "optionExplanations": [
+      "JavaScript 自 ES6 起用來宣告區塊作用域且不可重新賦值常數的關鍵字",
+      "JavaScript 早期用來宣告函式作用域變數的關鍵字，具有提升特性且可重複宣告",
+      "用於類別中定義靜態方法或靜態屬性的關鍵字，並非一般區域常數宣告方式",
+      "Java 等語言用來宣告常數或不可繼承類別的關鍵字，並非 JavaScript 語法"
+    ],
+    "source": "ECMAScript 官方語言規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "網頁資料交換格式 JSON 規定字串內容的鍵名與字串值必須使用哪一種引號包圍，才符合官方標準語法？",
+    "options": [
+      "單引號",
+      "雙引號",
+      "反引號",
+      "不需引號"
+    ],
+    "answer": 1,
+    "explanation": "依據 RFC 8259 與 ECMA-404 標準，JSON 格式的物件鍵名與字串值都必須使用半形雙引號包圍，不支援單引號。",
+    "optionExplanations": [
+      "在 JavaScript 字串中合法，但在嚴格的 JSON 標準格式中屬於語法錯誤",
+      "JSON 官方標準規定所有物件屬性名稱與字串值都必須使用的半形雙引號",
+      "JavaScript 中用來建立樣板字面值的符號，並不屬於 JSON 語法規範",
+      "JavaScript 物件字面值允許鍵名省略引號，但 JSON 規定鍵名必須加雙引號"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 HTML5 規範中，為了替代舊式的 div 區塊並清楚表達「網頁獨立主要核心內容」，應使用哪一個語意化標籤？",
+    "options": [
+      "aside",
+      "footer",
+      "main",
+      "span"
+    ],
+    "answer": 2,
+    "explanation": "main 標籤專門用來包裹頁面中最核心、不重複的主要內容，有助於無障礙螢幕閱讀器快速跳轉至正文。",
+    "optionExplanations": [
+      "代表與頁面主內容間接相關的側邊欄或補充資訊區塊標籤",
+      "用來標示網頁或區塊底部版權、聯絡資訊與頁尾連結的語意標籤",
+      "HTML5 專門用來定義文件獨一無二核心主要內容區域的語意化標籤",
+      "無語意的行內通用容器標籤，常用於套用文字局部樣式"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "下列哪一種 CSS 顏色表示法，會以井字號開頭搭配六位十六進位數字來指定紅綠藍三原色強度？",
+    "options": [
+      "HSL 色碼",
+      "CMYK 色碼",
+      "RGBA 色碼",
+      "HEX 色碼"
+    ],
+    "answer": 3,
+    "explanation": "HEX 色碼以 # 開頭加上六位十六進位字元，例如 #FF0000 代表純紅色，每兩位依序對應紅、綠、藍通道。",
+    "optionExplanations": [
+      "以英文色相角度、飽和度百分比與亮度百分比來定義色彩的表示法",
+      "以青、洋紅、黃、黑四種油墨比例調色的印刷色彩模型，非網頁常用標準",
+      "以十進位數值表示紅綠藍強度並額外加上 Alpha 不透明度的色彩函式",
+      "Hexadecimal 的簡稱，以井字號開頭搭配六位十六進位數值來表示網頁色彩"
+    ],
+    "source": "W3C HTML／CSS 標準規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 HTML 表單元素中，為圖片標籤 img 加上哪一個屬性可以在圖片載入失敗時顯示替代文字，同時協助視障輔助工具朗讀？",
+    "options": [
+      "alt",
+      "placeholder",
+      "value",
+      "label"
+    ],
+    "answer": 0,
+    "explanation": "img 標籤的 alt 屬性用來提供圖片的文字描述，當圖片無法顯示或螢幕閱讀器瀏覽時會讀取此內容。",
+    "optionExplanations": [
+      "Alternative Text 的簡稱，設定圖片無法載入時的替代說明文字與無障礙朗讀內容",
+      "用於 input 或 textarea 輸入框內，在尚未輸入內容時顯示的提示文字",
+      "用來設定表單輸入元件、按鈕或選項所攜帶的實際資料數值",
+      "HTML 用於為表單控制項提供關聯文字標籤的獨立元素或部分元件屬性"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "為了讓同一個網站在手機、平板與桌上型電腦螢幕都能自動調整版面與字體以維持良好閱讀體驗，這種網頁設計概念簡稱為什麼？",
+    "options": [
+      "SPA",
+      "RWD",
+      "SEO",
+      "SSR"
+    ],
+    "answer": 1,
+    "explanation": "RWD 即響應式網頁設計，透過彈性網格與 CSS 媒體查詢讓版面隨裝置螢幕寬度自動適應。",
+    "optionExplanations": [
+      "Single Page Application，單頁式應用程式架構，透過前端動態抽換內容而不重整整頁",
+      "Responsive Web Design，響應式網頁設計，使網頁依不同裝置螢幕尺寸自動調整排版",
+      "Search Engine Optimization，搜尋引擎最佳化，提升網站在搜尋結果排名的技術",
+      "Server-Side Rendering，伺服器端渲染，由伺服器先生成完整 HTML 再傳給瀏覽器"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "使用 CSS Flexbox 進行彈性版面排版時，哪一個屬性專門用來設定Flex項目在「主軸」方向上的對齊方式？",
+    "options": [
+      "align-items",
+      "flex-wrap",
+      "justify-content",
+      "flex-direction"
+    ],
+    "answer": 2,
+    "explanation": "在 Flexbox 中，justify-content 控制主軸方向的對齊與間距分配，而 align-items 則負責交錯軸方向的對齊。",
+    "optionExplanations": [
+      "控制彈性容器內所有項目在交錯軸方向上的對齊方式",
+      "設定彈性項目總寬度超過容器時是否允許換行顯示",
+      "專門用來調整彈性項目沿著主軸方向排列對齊與空間分配的屬性",
+      "用來決定彈性容器內部主軸是水平方向或垂直方向的屬性"
+    ],
+    "source": "W3C HTML／CSS 標準規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在瀏覽器 JavaScript 中，想要把一個 JSON 格式的字串轉換成可讀取屬性的物件，應該呼叫哪一個內建方法？",
+    "options": [
+      "JSON.stringify",
+      "JSON.decode",
+      "JSON.toObject",
+      "JSON.parse"
+    ],
+    "answer": 3,
+    "explanation": "JSON.parse 方法會將合法的 JSON 字串解析還原為對應的 JavaScript 物件或值；相反轉換則使用 JSON.stringify。",
+    "optionExplanations": [
+      "將 JavaScript 物件或陣列序列化轉換成 JSON 格式字串的方法",
+      "部分其他程式語言的函式名稱，並非瀏覽器 JavaScript 標準 JSON 物件方法",
+      "並不存在於 ECMAScript 標準 JSON 物件中的方法名稱",
+      "將符合格式的 JSON 字串解析並轉換成 JavaScript 物件或陣列的標準方法"
+    ],
+    "source": "ECMAScript 官方語言規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "網頁瀏覽器將下載的 HTML 文件解析成一個階層式的樹狀物件模型，讓 JavaScript 能存取並修改頁面內容，這個標準介面簡稱為什麼？",
+    "options": [
+      "DOM",
+      "BOM",
+      "SVG",
+      "CDN"
+    ],
+    "answer": 0,
+    "explanation": "文件物件模型 DOM 將 HTML 文件結構化為節點樹，使 JavaScript 能透過 API 動態新增、刪除或修改網頁元素。",
+    "optionExplanations": [
+      "Document Object Model，文件物件模型，將網頁 HTML 解析為可由程式操作的節點樹",
+      "Browser Object Model，瀏覽器物件模型，用來存取視窗、歷史紀錄與位址列等瀏覽器功能",
+      "Scalable Vector Graphics，可縮放向量圖形，一種以 XML 描述的向量影像格式",
+      "Content Delivery Network，內容傳遞網路，透過分散式節點伺服器加速靜態資源載入"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在瀏覽器提供的 Web Storage 儲存機制中，若希望資料在關閉分頁或重開瀏覽器後依然保留於本機端且無預設到期時間，應使用哪一個物件？",
+    "options": [
+      "sessionStorage",
+      "localStorage",
+      "IndexedCache",
+      "window.history"
+    ],
+    "answer": 1,
+    "explanation": "localStorage 提供同源網域下的永久性本機鍵值儲存空間，除非使用者手動清除或程式刪除，否則關閉瀏覽器後仍會保留。",
+    "optionExplanations": [
+      "僅在目前瀏覽器分頁工作階段期間有效的儲存空間，關閉分頁後資料就會清除",
+      "瀏覽器提供的持久性本機鍵值儲存物件，關閉視窗或重新開機後資料依然存在",
+      "瀏覽器中並不存在此名稱的標準儲存介面，非同步大量儲存標準為 IndexedDB",
+      "瀏覽器提供操作目前分頁瀏覽歷史紀錄堆疊的物件，並非持久化鍵值儲存機制"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在 JavaScript 中，想要為網頁按鈕綁定點擊監聽事件且允許多個處理函式並存，最推薦使用的標準 DOM 方法是什麼？",
+    "options": [
+      "attachEventHandle",
+      "registerDomAction",
+      "addEventListener",
+      "listenEventSignal"
+    ],
+    "answer": 2,
+    "explanation": "addEventListener 是 W3C 標準 DOM 事件註冊方法，能為同一元素的相同事件綁定多個監聽函式而不互相覆蓋。",
+    "optionExplanations": [
+      "並非瀏覽器標準 DOM 規範用來註冊事件監聽的 API 方法",
+      "非標準事件綁定語法，在原生物件元素上並無此方法",
+      "標準 DOM 元素方法，可為指定事件類型註冊一個或多個事件監聽處理函式",
+      "自訂或虛構的方法名稱，不是原生 DOM 元素的標準事件監聽方法"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在響應式網頁設計中，CSS 使用哪一種語法規則來偵測裝置螢幕寬度或方向等條件，進而套用不同的樣式設定？",
+    "options": [
+      "@keyframes",
+      "@import",
+      "@font-face",
+      "@media"
+    ],
+    "answer": 3,
+    "explanation": "@media 稱為媒體查詢，可依據視窗寬度、解析度或裝置類型套用對應的 CSS 區塊，是響應式排版的核心技術。",
+    "optionExplanations": [
+      "用來定義 CSS 動畫在各個時間點影格樣式變化的規則",
+      "用來在一個 CSS 檔案中引入並載入另一份外部樣式表的規則",
+      "用來向網頁註冊並載入自訂網路字型檔案的 CSS 規則",
+      "CSS 媒體查詢規則，可根據螢幕寬度或裝置特性條件式套用不同樣式"
+    ],
+    "source": "W3C HTML／CSS 標準規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在 JavaScript 比較運算中，使用三個等號 === 與兩個等號 == 的最主要差別為何？",
+    "options": [
+      "嚴格相等會同時檢查型別",
+      "嚴格相等會自動轉型比較",
+      "兩個等號只能比較數字",
+      "三個等號只能用來賦值"
+    ],
+    "answer": 0,
+    "explanation": "嚴格相等運算子 === 不會進行隱式型別轉換，要求兩側值與資料型別都必須完全相同才會回傳 true。",
+    "optionExplanations": [
+      "嚴格相等運算子 === 不做自動型別轉換，必須數值與型別皆相同才成立",
+      "這實際上是兩個等號 == 寬鬆相等的行為，會在比較前嘗試轉換運算元型別",
+      "兩個等號 == 同樣可用於比較字串、布林值與物件，並非僅限於數字",
+      "賦值使用單一等號 =，三個等號 === 是純粹的比較運算子而非賦值運算子"
+    ],
+    "source": "ECMAScript 官方語言規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "當網頁透過 script 標籤載入外部 JavaScript 檔案時，加上哪一個布林屬性可以讓瀏覽器背景下載腳本，並等待 HTML 解析完成後再按順序執行？",
+    "options": [
+      "preload",
+      "defer",
+      "lazy",
+      "module"
+    ],
+    "answer": 1,
+    "explanation": "defer 屬性讓 script 與 HTML 解析並行下載，且保證在文件解析完成後、DOMContentLoaded 事件觸發前依序執行。",
+    "optionExplanations": [
+      "主要用於 link 或影音標籤預先提示資源載入優先權，並非 script 的延遲執行屬性",
+      "指示瀏覽器背景平行下載腳本，並在 HTML 文件完整解析後依出現順序執行",
+      "主要用於 img 或 iframe 的 loading 屬性值，控制可視範圍延遲載入",
+      "通常搭配 type 屬性設定為 module 以啟用 ES 模組語法，本身非獨立延遲執行屬性"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在 CSS 盒模型設定中，將 box-sizing 屬性設為哪一個值時，元素的 width 與 height 設定就會直接包含內容、內距與邊框？",
+    "options": [
+      "content-box",
+      "padding-box",
+      "border-box",
+      "margin-box"
+    ],
+    "answer": 2,
+    "explanation": "將 box-sizing 設為 border-box 後，設定的寬度與高度即為元素包含 border 與 padding 在內的總尺寸，大幅簡化排版計算。",
+    "optionExplanations": [
+      "CSS 預設的盒模型計算方式，width 與 height 僅計算內容區域本身",
+      "曾出現在早期規範草案中的屬性值，現今標準瀏覽器主要僅支援 content-box 與 border-box",
+      "設定寬高包含內容區、內距與邊框的盒模型計算模式，避免邊框撐大元素總寬度",
+      "並非現代 CSS box-sizing 屬性的標準有效關鍵字"
+    ],
+    "source": "W3C HTML／CSS 標準規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在瀏覽器 DOM 事件傳遞機制中，當子元素被點擊後，事件依序由最內層目標節點逐層向外傳遞到父元素與 document 的階段稱為什麼？",
+    "options": [
+      "事件捕獲",
+      "事件委派",
+      "事件節流",
+      "事件冒泡"
+    ],
+    "answer": 3,
+    "explanation": "DOM 事件流包含捕獲階段、目標階段與冒泡階段；事件從目標元素逐層往上傳遞至祖先元素的過程稱為事件冒泡。",
+    "optionExplanations": [
+      "事件從最外層的 window 或 document 逐層向下傳遞到目標元素的階段",
+      "利用冒泡特性將子元素的事件監聽統一掛載在共同父元素上的程式設計技巧",
+      "限制高頻率事件函式在固定時間間隔內最多只執行一次的效能最佳化技巧",
+      "事件從觸發的目標子元素開始，逐層向上傳遞至父節點與根節點的傳遞過程"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在 JavaScript 非同步執行模型中，Promise 的 .then 回呼函式會被放入哪一個排程佇列，使其在目前同步程式結束後優先於 setTimeout 執行？",
+    "options": [
+      "微任務佇列",
+      "宏任務佇列",
+      "呼叫堆疊區",
+      "渲染幀佇列"
+    ],
+    "answer": 0,
+    "explanation": "Promise 回呼屬於微任務，每次呼叫堆疊清空後，事件迴圈會先將微任務佇列全部執行完畢，才會取出下一個宏任務如 setTimeout。",
+    "optionExplanations": [
+      "Microtask Queue，專門排程 Promise 回呼與 queueMicrotask 的高優先權佇列",
+      "Macrotask Queue，存放 setTimeout、setInterval 與一般 I/O 回呼的任務佇列",
+      "Call Stack，用來追蹤目前正在執行中的同步函式呼叫順序的記憶體結構",
+      "瀏覽器負責安排畫面重繪與 requestAnimationFrame 的階段，非 Promise 所屬佇列"
+    ],
+    "source": "ECMAScript 官方語言規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在 JavaScript 中，當一個內部函式能夠記住並持續存取它誕生時所在外部函式的區域變數，即使外部函式已經執行結束，這種語言機制稱為什麼？",
+    "options": [
+      "原型鏈結",
+      "閉包機制",
+      "函式提升",
+      "柯里化法"
+    ],
+    "answer": 1,
+    "explanation": "閉包是指函式與其詞法作用域環境的組合，使內部函式在外部函式返回後仍可存取當時的區域變數。",
+    "optionExplanations": [
+      "JavaScript 物件透過內部原型參考向上尋找繼承屬性與方法的機制",
+      "Closure，函式結合其宣告時的詞法環境，可保留並存取外部函式區域變數的機制",
+      "Hoisting，JavaScript 在執行前先將變數或函式宣告移至所屬作用域頂端的行為",
+      "Currying，將接收多個參數的函式轉換成一連串只接收單一參數函式的技巧"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在 CSS 選取器權重優先順序比較中，若不考慮 !important 強制覆蓋，下列四種選取器的權重由高到低排在第一位的是哪一種？",
+    "options": [
+      "類別選取器",
+      "偽類選取器",
+      "識別碼選取器",
+      "元素標籤選取器"
+    ],
+    "answer": 2,
+    "explanation": "CSS 特異度層級中，ID 識別碼選取器的權重高於類別、屬性與偽類選取器，而元素標籤與偽元素選取器的權重最低。",
+    "optionExplanations": [
+      "以英文句點開頭選取 class 的方式，權重與屬性、偽類屬於同一中間層級",
+      "如 :hover 等狀態選取器，其特異度計分與類別選取器位於同一層級",
+      "以井字號 # 選取 id 的方式，權重高於所有純類別與純元素標籤選取器",
+      "直接以 div 或 p 等標籤名稱選取元素，在一般選取器中權重層級最低"
+    ],
+    "source": "W3C HTML／CSS 標準規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "撰寫 Python 程式碼時，使用哪一個運算符號來標示單行註解文字，使該符號之後到行尾的內容不會被直譯器執行？",
+    "options": [
+      "雙斜線 //",
+      "分號 ;",
+      "雙減號 --",
+      "井字號 #"
+    ],
+    "answer": 3,
+    "explanation": "Python 規定以井字號 # 作為單行註解起始符號，直譯器會忽略該符號後同一行的所有文字。",
+    "optionExplanations": [
+      "C、C++、Java 與 JavaScript 等語言所使用的單行註解符號，在 Python 中為整數除法運算子",
+      "常見於組合語言或 SQL 結尾分隔用途，在 Python 中用來將多條陳述寫在同一行而非註解",
+      "SQL 與 Lua 等語言所使用的單行註解符號，並非 Python 的註解語法",
+      "Python 語言規範指定的單行註解符號，從 # 到該行結束的內容皆不參與執行"
+    ],
+    "source": "Python 官方語言參考文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "Python 語言不像 C 或 Java 使用大括號來區分程式碼區塊，而是強制依賴哪一種排版方式來決定迴圈與條件判斷的範圍？",
+    "options": [
+      "縮排空格",
+      "雙引號包圍",
+      "全大寫命名",
+      "行尾加逗號"
+    ],
+    "answer": 0,
+    "explanation": "Python 使用一致的縮排空白來界定程式區塊與所屬階層，縮排錯誤會直接引發 IndentationError。",
+    "optionExplanations": [
+      "Python 語法用來界定函式、迴圈與條件分支所屬區塊範圍的核心格式規則",
+      "在 Python 中用來建立字串字面值或文件字串，並非程式區塊邊界符號",
+      "程式設計慣例中通常用來表示常數命名，對區塊語法沒有任何影響",
+      "在 Python 中常於串列或元組元素間分隔，行尾單獨加逗號是用於建立單元素元組"
+    ],
+    "source": "Python 官方語言參考文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 Python 內建資料型別中，哪一種型別用來表示「真」或「假」兩種邏輯狀態？",
+    "options": [
+      "int",
+      "bool",
+      "float",
+      "str"
+    ],
+    "answer": 1,
+    "explanation": "Python 的布林型別為 bool，僅包含 True 與 False 兩個常數值，常作為條件判斷與邏輯運算的結果。",
+    "optionExplanations": [
+      "Integer 的縮寫，用來表示不帶小數點的整數資料型別",
+      "Boolean 的縮寫，專門用來代表 True 真與 False 假兩種邏輯值的資料型別",
+      "Floating-point 的簡稱，用來表示帶有小數點的浮點數值",
+      "String 的縮寫，用來表示由字元組成的不可變文字序列"
+    ],
+    "source": "Python 官方語言參考文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 C 語言與 Java 等常見程式語言的陣列索引規範中，一個包含十個元素的陣列，其第一個元素的索引編號是多少？",
+    "options": [
+      "-1",
+      "1",
+      "0",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "大多數主流程式語言採用從零開始的索引制度，索引代表相對於起始記憶體位址的偏移量，因此第一個元素索引為 0。",
+    "optionExplanations": [
+      "在 Python 等語言中負索引代表從尾端倒數，而在 C 語言中負索引通常是越界存取",
+      "部分數學矩陣或少數語言如 Lua、Fortran 預設起始索引為 1，但非 C 與 Java 規範",
+      "C 與 Java 採用從零起始的索引制度，代表距離陣列開頭偏移零個元素位置",
+      "陣列共有十個元素時，合法索引範圍為 0 到 9，10 已經超出陣列邊界"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 Python 中，若要將串列、字串或元組的元素總個數計算出來，應呼叫哪一個內建函式？",
+    "options": [
+      "size",
+      "count",
+      "length",
+      "len"
+    ],
+    "answer": 3,
+    "explanation": "Python 使用內建函式 len 取得容器物件的元素數量或字串長度，例如 len 回傳字元個數。",
+    "optionExplanations": [
+      "常見於 C++ 標準容器或部分函式庫的方法名稱，並非 Python 內建全域長度函式",
+      "串列與字串的物件方法，用來統計某個指定元素或子字串出現的次數",
+      "常見於 Java 陣列或 JavaScript 字串的屬性名稱，並非 Python 內建函式",
+      "Python 內建函式，用來傳回字串、串列、字典或集合等容器的元素總數量"
+    ],
+    "source": "Python 官方語言參考文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "當程式設計者在開發階段為了提前中斷目前的迴圈並直接跳出整個迴圈結構，通常會使用哪一個關鍵字？",
+    "options": [
+      "break",
+      "continue",
+      "return",
+      "skip"
+    ],
+    "answer": 0,
+    "explanation": "break 陳述式會立即終止當前最內層的 for 或 while 迴圈，讓程式控制權移至迴圈之後的下一行。",
+    "optionExplanations": [
+      "立即中斷並完全離開目前所在迴圈結構的控制流程關鍵字",
+      "僅跳過這一次迴圈剩餘的程式碼，直接進入下一輪迴圈條件檢查",
+      "結束整個函式的執行並將結果回傳給呼叫端，不僅止於跳出迴圈",
+      "並非 C、Python、Java 或 JavaScript 等主流語言的標準迴圈控制關鍵字"
+    ],
+    "source": "Python 官方語言參考文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在程式執行過程中，若一個函式在內部直接或間接地再次呼叫自己本身來將大問題拆解為同類小問題，這種撰寫技巧稱為什麼？",
+    "options": [
+      "封裝",
+      "遞迴",
+      "多載",
+      "迭代"
+    ],
+    "answer": 1,
+    "explanation": "遞迴是函式自我呼叫的演算法與程式技巧，必須包含明確的終止基準條件，否則會耗盡呼叫堆疊。",
+    "optionExplanations": [
+      "物件導向設計原則之一，將資料與操作資料的方法包裝並隱藏內部實作細節",
+      "Recursion，函式在執行過程中直接或間接呼叫自身的問題拆解技巧",
+      "Overloading，在同一個類別中定義多個名稱相同但參數型別或數量不同的函式",
+      "Iteration，透過 for 或 while 等迴圈結構重複執行程式碼的寫法"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "相較於編譯語言需要先將整個原始碼轉換為機器碼，Python 與早期 JavaScript 主要是透過哪一種程式逐行或即時轉譯執行？",
+    "options": [
+      "組譯器",
+      "連結器",
+      "直譯器",
+      "除錯器"
+    ],
+    "answer": 2,
+    "explanation": "直譯器會在執行時期直接讀取並執行原始碼或位元組碼，無須事先獨立產出平台專用的原生機器碼執行檔。",
+    "optionExplanations": [
+      "Assembler，將低階組合語言指令一對一轉換成處理器機器碼的工具",
+      "Linker，將多個編譯後產生的目的檔與函式庫組合成單一可執行檔的工具",
+      "Interpreter，在執行期間負責讀取、分析並執行原始碼或中間碼的程式",
+      "Debugger，協助開發者設定中斷點、單步執行並檢查變數狀態以排查錯誤的工具"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "微軟開發的程式語言 TypeScript，本質上是在哪一種語言的基礎上加入了靜態型別檢查系統，並且最終會編譯回該語言執行？",
+    "options": [
+      "Python",
+      "Java",
+      "Objective-C",
+      "JavaScript"
+    ],
+    "answer": 3,
+    "explanation": "TypeScript 是 JavaScript 的超集，在開發階段提供靜態型別檢查與介面定義，編譯後產出標準 JavaScript 供瀏覽器或 Node.js 執行。",
+    "optionExplanations": [
+      "由吉多·范羅蘇姆設計的高階直譯語言，與 TypeScript 並非超集與編譯目標關係",
+      "運行於 JVM 的靜態強型別語言，名稱相似但與 TypeScript 語法及生態無直接超集關係",
+      "蘋果公司早期用於開發 macOS 與 iOS 應用的編譯式語言，並非 TypeScript 編譯目標",
+      "TypeScript 所擴充的基礎語言，所有合法的 JavaScript 程式原則上也是合法的 TypeScript"
+    ],
+    "source": "TypeScript 官方技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在物件導向程式設計中，用來定義物件的藍圖或模板、描述該類物件共有的屬性與方法之結構稱為什麼？",
+    "options": [
+      "類別 Class",
+      "套件 Package",
+      "模組 Module",
+      "介面 Port"
+    ],
+    "answer": 0,
+    "explanation": "類別是建立物件實例的設計藍圖，內部宣告了屬性欄位與行為方法；透過類別可以建立出多個獨立的物件實例。",
+    "optionExplanations": [
+      "Class，物件導向程式設計中用來封裝資料屬性與操作方法的物件建立藍圖",
+      "用來組織並分類多個相關程式檔案或類別庫的命名空間與目錄單位",
+      "通常指獨立的可重複使用程式碼檔案單元，用來匯出與匯入函式或資料",
+      "Port 在此指網路通訊埠或硬體連接埠，並非物件導向用來定義物件藍圖的 Class"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在 Python 資料結構中，下列哪一種容器型別與串列 list 最相似，但一旦建立後內容就不可被修改、新增或刪除元素？",
+    "options": [
+      "dict",
+      "tuple",
+      "set",
+      "array"
+    ],
+    "answer": 1,
+    "explanation": "元組 tuple 是有序且不可變的序列型別，建立後無法變更元素內容，因此常用於保護不應被修改的固定資料組合。",
+    "optionExplanations": [
+      "Dictionary，以鍵與值成對儲存的可變映射容器，不依整數索引順序操作",
+      "元組型別，具有固定順序但建立後不可原地修改或增刪元素的不可變序列",
+      "Set，儲存不重複且無固定順序元素的可變集合容器",
+      "Python 標準庫 array 模組提供的單一數值型別可變陣列，可動態增刪元素"
+    ],
+    "source": "Python 官方語言參考文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在 Java 程式開發中，編譯器 javac 將 .java 原始碼編譯成哪一種中間格式，再由不同作業系統上的 JVM 負責跨平台執行？",
+    "options": [
+      "原生機器碼",
+      "組合語言碼",
+      "位元組碼",
+      "高階腳本碼"
+    ],
+    "answer": 2,
+    "explanation": "Java 原始碼先被編譯為與硬體無關的位元組碼並儲存於 .class 檔中，再由各平台的 Java 虛擬機器直譯或即時編譯執行。",
+    "optionExplanations": [
+      "針對特定 CPU 架構產生的二進位機械指令，不具備直接跨不同硬體架構執行的能力",
+      "與特定處理器指令集對應的低階助憶符號語言，並非 .class 檔案的儲存格式",
+      "Bytecode，Java 編譯器產出的平台無關中間指令集，是實現跨平台執行的核心",
+      "未經編譯的純文字腳本語言程式碼，需直接由直譯器解析語法樹執行"
+    ],
+    "source": "Oracle Java 官方語言規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在物件導向程式設計三大核心特性中，允許子類別覆寫父類別同名方法並依據實際物件型別表現不同行為的機制稱為什麼？",
+    "options": [
+      "抽象化",
+      "序列性",
+      "不可變",
+      "多型性"
+    ],
+    "answer": 3,
+    "explanation": "多型性讓父類別型別的參考變數可指向不同子類別實例，並在呼叫相同介面方法時執行各自對應的實作內容。",
+    "optionExplanations": [
+      "將複雜實作細節隱藏並僅暴露必要高階介面給外部呼叫者的設計原則",
+      "指資料依序排列或將物件轉換為位元流儲存的性質，並非物件導向三大特性",
+      "指物件建立後內部狀態無法再被更改的設計模式，常見於函數式程式設計",
+      "Polymorphism，同一操作介面套用於不同子類別物件時能展現各自不同的實作行為"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在標準 C 語言中，用來存放另一個變數的「記憶體位址」的特殊變數類型稱為什麼？",
+    "options": [
+      "指標",
+      "列舉",
+      "巨集",
+      "結構"
+    ],
+    "answer": 0,
+    "explanation": "指標變數本身儲存的值不是一般數值，而是另一個資料在記憶體中的位址，可透過解參考運算存取該位址的內容。",
+    "optionExplanations": [
+      "Pointer，C 語言中專門用來儲存記憶體位址並間接存取目標資料的變數類型",
+      "Enum，用來為一組整數常數賦予具可讀性名稱的型別定義方式",
+      "Macro，由前置處理器在編譯前進行純文字替換的定義指令",
+      "Struct，將多個不同型別的欄位組合封裝成單一複合資料型別的語法"
+    ],
+    "source": "ISO/IEC 國際資訊標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在多數程式語言中，下列哪一種運算子專門用來求取兩個整數相除後的「餘數」？",
+    "options": [
+      "指數運算子 **",
+      "模數運算子 %",
+      "整數除法 //",
+      "位元互斥 ^"
+    ],
+    "answer": 1,
+    "explanation": "百分比符號 % 在 C、Python、Java 與 JavaScript 中都是模數或取餘運算子，例如 10 % 3 的結果為 1。",
+    "optionExplanations": [
+      "在 Python 與 JavaScript 中用來計算次方冪運算的符號",
+      "Modulo，計算兩個整數相除後所剩下餘數的算術運算符號",
+      "在 Python 中用來計算向下取整除法商數的運算符號",
+      "在多數類 C 語言與 Python 中用來進行二進位按位元互斥或運算的符號"
+    ],
+    "source": "Python 官方語言參考文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "當程式發生未預期的執行期例外錯誤時，Python 使用 except 關鍵字來捕獲異常，而 Java 與 JavaScript 則使用哪一個關鍵字區塊來接住並處理拋出的例外？",
+    "options": [
+      "rescue",
+      "handle",
+      "catch",
+      "recover"
+    ],
+    "answer": 2,
+    "explanation": "Java、JavaScript、C++ 與 C# 皆採用 try 區塊包圍可能出錯的程式，並由 catch 區塊捕獲拋出的例外物件。",
+    "optionExplanations": [
+      "Ruby 語言用來攔截與處理例外狀況的關鍵字語法，並非 Java 或 JavaScript 語法",
+      "並非上述主流語言用於攔截執行期異常狀況的標準例外處理保留字",
+      "Java 與 JavaScript 等類 C 語言用來接住並處理例外物件的標準保留字",
+      "Go 語言用來在 panic 發生後恢復控制流程的內建函式名稱，非 Java 或 JavaScript 語法"
+    ],
+    "source": "ECMAScript 官方語言規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在 Python 程式設計中，若要在某個函式執行中途就先交回一筆結果並暫停狀態，等待下次取值再從中斷處繼續，應使用哪一個關鍵字建立產生器？",
+    "options": [
+      "return",
+      "async",
+      "await",
+      "yield"
+    ],
+    "answer": 3,
+    "explanation": "函式內只要包含 yield 關鍵字就會成為產生器函式，每次取值時執行到 yield 便暫停並產出該值，保留區域變數狀態。",
+    "optionExplanations": [
+      "立即終止整個函式執行並將值傳回呼叫處，不會保留函式執行狀態",
+      "用來定義非同步協程函式的關鍵字，與產生器惰性逐筆產出值的語法不同",
+      "在非同步函式內等待可等待物件完成結果的關鍵字",
+      "Python 產生器函式專用關鍵字，每次產出一個值並暫停保留執行現場以待下次繼續"
+    ],
+    "source": "Python 官方語言參考文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在電腦科學與軟體工程中，當程式中寫入一個不會在編譯期間檢查型別、允許同一個變數在不同時間指向整數與字串的語言設計稱為什麼？",
+    "options": [
+      "動態型別",
+      "靜態型別",
+      "強型別制",
+      "泛型設計"
+    ],
+    "answer": 0,
+    "explanation": "動態型別語言如 Python 與 JavaScript 將型別資訊綁定在「值」而非「變數名稱」上，因此在執行期間變數可自由重新綁定不同型別的值。",
+    "optionExplanations": [
+      "Dynamic Typing，型別檢查主要發生在執行時期，變數可隨時指向不同型別資料的機制",
+      "Static Typing，變數型別在編譯階段即已確定且檢查，執行前就能發現型別錯誤",
+      "Strong Typing，強調運算時不會隨意進行不安全的隱式型別轉換，與靜態動態屬不同維度",
+      "Generics，允許函式或類別在定義時先以型別參數佔位，以提升型別安全與程式碼重用性"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在多數程式語言中，邏輯運算子「短路求值」的特性會讓運算式 A && B 在什麼情況下直接停止計算 B 並回傳假？",
+    "options": [
+      "當 B 為真時",
+      "當 A 為假時",
+      "當 A 為真時",
+      "當 A 與 B 皆真"
+    ],
+    "answer": 1,
+    "explanation": "對於邏輯且運算 A && B，只要左側運算元 A 評估為假，整體結果必定為假，因此程式會跳過右側運算元 B 的求值。",
+    "optionExplanations": [
+      "運算由左至右進行，在尚未評估 A 之前無法只看 B 就決定短路",
+      "邏輯且運算只要左側 A 為假即確定整體必為假，會直接略過右側 B 不再執行",
+      "當 A 為真時，整個運算式的結果取決於 B 的真假，因此必須繼續評估 B",
+      "只有在 A 與 B 都已被評估完畢且為真時才會成立，並非提前短路的條件"
+    ],
+    "source": "ECMAScript 官方語言規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在程式語言的記憶體管理機制中，由執行環境自動追蹤並釋放不再被任何存活參考指向的堆積物件，藉此防止記憶體洩漏的技術稱為什麼？",
+    "options": [
+      "預先配置",
+      "堆疊展開",
+      "垃圾回收",
+      "指標算術"
+    ],
+    "answer": 2,
+    "explanation": "垃圾回收機制常見於 Java、Python 與 JavaScript 等高階語言，負責自動偵測不可達物件並回收其佔用的堆積記憶體。",
+    "optionExplanations": [
+      "程式啟動或初始化階段先行向作業系統申請大批固定記憶體空間的策略",
+      "Stack Unwinding，當例外拋出時逐層退出函式呼叫堆疊並清理區域物件的過程",
+      "Garbage Collection，執行時期自動識別不再被程式使用的物件並回收記憶體的機制",
+      "在 C 或 C++ 中直接對記憶體位址進行加減偏移計算的低階操作方式"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在 C 語言記憶體配置模型中，使用 malloc 函式在執行期動態申請的記憶體區塊，會被配置在處理程序的哪一個記憶體區段？",
+    "options": [
+      "呼叫堆疊區",
+      "全域資料區",
+      "唯讀程式碼區",
+      "動態堆積區"
+    ],
+    "answer": 3,
+    "explanation": "區域變數與函式呼叫框位於堆疊 Stack，而透過 malloc 或 new 動態申請且生命週期跨函式的記憶體則位於堆積 Heap。",
+    "optionExplanations": [
+      "Stack，用來儲存區域變數、函式參數與返回位址，隨函式進入與返回自動配置釋放",
+      "Data Segment 與 BSS，用來存放程式中的全域變數與靜態變數",
+      "Text Segment，存放編譯後唯讀機器指令的區段，避免程式碼在執行時遭意外覆寫",
+      "Heap，專門用來提供 malloc 等函式在執行時期動態配置大小可變記憶體的空間"
+    ],
+    "source": "ISO/IEC 國際資訊標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "當一個遞迴函式把遞迴呼叫放在函式執行的最後一步，而且呼叫回傳值不需再進行任何額外運算即可直接返回，這種特殊形式稱為什麼？",
+    "options": [
+      "尾端遞迴",
+      "雙向遞迴",
+      "記憶化遞迴",
+      "分支限界"
+    ],
+    "answer": 0,
+    "explanation": "尾端遞迴中最後一個動作就是單純的遞迴呼叫，支援尾呼叫最佳化的編譯器可直接重用目前堆疊框，避免堆疊溢位。",
+    "optionExplanations": [
+      "Tail Recursion，遞迴呼叫為函式最後一個動作且無待執行後續運算，可被最佳化為常數空間",
+      "通常指兩個函式互相呼叫彼此的間接遞迴結構，未必能重用單一堆疊框",
+      "Memoization，將計算過的遞迴子問題結果快取起來以免重複計算的技巧",
+      "Branch and Bound，一種用於解決組合最佳化問題的狀態空間搜尋演算法"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在系統程式設計與併發模型中，當一段程式碼必須以「不可被中斷、對其他執行緒而言要嘛完全未發生要嘛已完全完成」的整體方式執行時，該性質稱為什麼？",
+    "options": [
+      "冪等性",
+      "原子性",
+      "決定性",
+      "多態性"
+    ],
+    "answer": 1,
+    "explanation": "原子性確保操作在併發環境中不可分割，不會出現其他執行緒讀取到操作進行到一半的中間不一致狀態。",
+    "optionExplanations": [
+      "Idempotency，指同一操作重複執行一次或多次所產生的系統最終狀態完全相同",
+      "Atomicity，指操作作為不可分割的最小單元執行，不會被其他執行緒介入破壞中間狀態",
+      "Determinism，指給定相同的輸入與初始狀態時，程式每次執行必會產生完全相同的結果",
+      "指同一介面或符號在不同型別脈絡下展現不同實作或型態的能力"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "資料結構中的「佇列」就像排隊買票一樣，最先進入的資料會最先被取出處理，這種存取原則簡稱為什麼？",
+    "options": [
+      "後進先出 LIFO",
+      "先進先出 FIFO",
+      "隨機存取 RAM",
+      "優先排程 SJF"
+    ],
+    "answer": 1,
+    "explanation": "佇列是一種從尾端加入元素、從前端移除元素的線性結構，符合先進先出原則。",
+    "optionExplanations": [
+      "Last In, First Out，是堆疊資料結構所採用的後進先出存取原則",
+      "First In, First Out，佇列資料結構最基本的先進先出操作順序原則",
+      "Random Access Memory，指可依位址於常數時間隨機讀寫任意位置的記憶體類型",
+      "Shortest Job First，作業系統 CPU 排程的一種優先執行預估時間最短任務演算法"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "從頭到尾依序檢查陣列中的每一個元素來尋找目標值、不需事先排序就能運作的基礎搜尋方法稱為什麼？",
+    "options": [
+      "雜湊搜尋法",
+      "插值搜尋法",
+      "線性搜尋法",
+      "跳躍搜尋法"
+    ],
+    "answer": 2,
+    "explanation": "線性搜尋法或稱循序搜尋法，會逐一比對每個元素直到找到目標或掃描完整個資料集，適用於未排序資料。",
+    "optionExplanations": [
+      "透過雜湊函式直接將鍵值映射至儲存槽位的查詢方法，不屬於逐一掃描陣列的做法",
+      "依據數值分布比例估算目標可能位置進行搜尋的方法，前提為資料已排序且均勻分布",
+      "Linear Search，從起始位置逐個比對元素直到尋獲目標或抵達尾端的基本搜尋演算法",
+      "Jump Search，在已排序陣列中每次跨越固定步長區塊再回頭線性比對的搜尋演算法"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "哪一種基礎排序演算法會反覆比較相鄰的兩個元素，若順序相反就交換位置，使較大數值像水底氣泡般逐步浮到數列尾端？",
+    "options": [
+      "選擇排序法",
+      "插入排序法",
+      "計數排序法",
+      "氣泡排序法"
+    ],
+    "answer": 3,
+    "explanation": "氣泡排序法每輪掃描皆兩兩比對相鄰元素並交換逆序對，每一輪都會把當前最大值推向未排序區間的尾端。",
+    "optionExplanations": [
+      "每一輪從未排序區間中挑出最小值，直接與該區間首位元素交換位置",
+      "將每個新元素插入到前方已排序子序列中的適當位置",
+      "統計每個整數出現次數並依計數重建有序陣列的非比較型排序法",
+      "Bubble Sort，透過相鄰元素兩兩比較交換，讓極值逐步移動至序列尾端的經典排序法"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在資料結構「鏈結串列」中，每一個節點除了儲存本身的資料值之外，還必須額外儲存什麼資訊才能將整個串列串接起來？",
+    "options": [
+      "下一個節點指標",
+      "整個陣列的長度",
+      "樹狀根節點高度",
+      "資料的雜湊總和"
+    ],
+    "answer": 0,
+    "explanation": "單向鏈結串列的每個節點在記憶體中未必連續存放，因此需要一個指標或參考指向下一個節點的位址。",
+    "optionExplanations": [
+      "指向下一個節點所在記憶體位置的參考或指標欄位，用來維持節點間的線性順序",
+      "單一節點並不需要儲存整體串列總長度即可依序走訪串列",
+      "屬於樹狀結構用來評估分支平衡性的指標，不存在於一般線性鏈結串列節點中",
+      "多用於資料完整性校驗或雜湊表索引，並非鏈結串列節點串接所需欄位"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在樹狀資料結構術語中，位於整棵樹最頂端、沒有任何父節點的唯一起始節點稱為什麼？",
+    "options": [
+      "葉節點",
+      "根節點",
+      "兄弟節點",
+      "內節點"
+    ],
+    "answer": 1,
+    "explanation": "樹狀結構只有一個沒有上層父節點的起點，稱為根節點；而沒有任何子節點的末端節點則稱為葉節點。",
+    "optionExplanations": [
+      "Leaf Node，位於樹最底層、沒有任何子節點的終端節點",
+      "Root Node，樹狀資料結構最頂端的唯一源頭節點，不具有父節點",
+      "Sibling Nodes，共享同一個直接父節點的多個同階層節點",
+      "Internal Node，至少擁有一個子節點的非終端節點"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "計算機科學中常用的「圖」資料結構主要由哪兩種基本元素集合構成，用來表示物件與物件之間的關聯網路？",
+    "options": [
+      "列與欄",
+      "鍵與值",
+      "頂點與邊",
+      "父與子"
+    ],
+    "answer": 2,
+    "explanation": "圖結構由頂點 Vertex 與連接頂點的邊 Edge 組成，適合用來建模地圖路網、社群好友關係或網路拓樸。",
+    "optionExplanations": [
+      "常用於描述關聯式資料庫資料表或二維矩陣的網格結構維度",
+      "常用於描述雜湊表或字典映射結構中成對儲存的資料單位",
+      "Vertices and Edges，構成圖論結構的兩大基本要素，分別代表實體節點與連線關係",
+      "常用於描述具有嚴格單向階層隸屬關係的樹狀結構節點關係"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在一棵標準的「二元樹」資料結構中，任何一個節點最多可以擁有幾個直接子節點？",
+    "options": [
+      "1 個",
+      "3 個",
+      "4 個",
+      "2 個"
+    ],
+    "answer": 3,
+    "explanation": "二元樹定義每個節點最多只能有兩個子節點，通常區分為左子節點與右子節點。",
+    "optionExplanations": [
+      "每個節點最多只有一個後繼節點時，退化為一般的線性單向串列",
+      "允許最多三個子節點的樹稱為三元樹，超過二元樹的分支限制",
+      "允許最多四個子節點的樹常見於空間分割的四元樹，並非二元樹",
+      "Binary Tree 的核心定義，每個節點最多只可連接左、右共兩個子節點"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "演算法時間複雜度常以大寫 O 符號表示，若對包含 n 個元素的陣列執行兩層完整巢狀迴圈逐一兩兩配對比較，這種時間複雜度應寫作下列何者？",
+    "options": [
+      "O(n²)",
+      "O(n)",
+      "O(1)",
+      "O(2ⁿ)"
+    ],
+    "answer": 0,
+    "explanation": "外層迴圈執行 n 次、內層迴圈對每次外層也執行約 n 次，總操作次數與 n² 成正比，故時間複雜度為 O(n²)。",
+    "optionExplanations": [
+      "平方時間複雜度，常見於兩層完整巢狀迴圈以及氣泡或選擇排序等基礎排序演算法",
+      "線性時間複雜度，執行時間與資料筆數 n 成正比，例如單層迴圈走訪陣列",
+      "常數時間複雜度，表示操作所需步驟上限固定，與輸入資料總量 n 無關",
+      "指數時間複雜度，輸入每增加一單位時間便倍增，常見於未最佳化的暴力窮舉"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在「雜湊表」資料結構中，平均情況下進行鍵值搜尋、插入與刪除操作所需的時間複雜度為何？",
+    "options": [
+      "O(n)",
+      "O(1)",
+      "O(n log n)",
+      "O(n²)"
+    ],
+    "answer": 1,
+    "explanation": "雜湊表透過雜湊函式直接算出鍵值對應的陣列槽位索引，在雜湊碰撞不多且負載因子受控時，平均時間複雜度為 O(1)。",
+    "optionExplanations": [
+      "雜湊表只有在所有鍵都發生嚴重碰撞退化成單一鏈表時，最壞才會降至 O(n)",
+      "雜湊表透過函式直接定位儲存位置，平均情況下查詢與更新可達常數時間",
+      "多為快速排序或合併排序等比較排序演算法的平均時間複雜度",
+      "多為簡單雙層迴圈比較排序演算法的時間複雜度"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "當兩個不同的輸入鍵值經過雜湊函式計算後，恰好得到相同的儲存索引位置時，這種現象在資料結構中稱為什麼？",
+    "options": [
+      "雜湊溢位",
+      "雜湊反轉",
+      "雜湊碰撞",
+      "雜湊穿透"
+    ],
+    "answer": 2,
+    "explanation": "由於鍵空間通常遠大於雜湊表陣列長度，依鴿籠原理必然可能發生不同鍵映射到同一槽位的情況，稱為雜湊碰撞。",
+    "optionExplanations": [
+      "並非不同鍵值映射到同一雜湊槽位的標準術語，常混用於整數溢位概念",
+      "通常指試圖從雜湊摘要逆推回原始輸入訊息的密碼學攻擊企圖",
+      "Hash Collision，不同鍵值產生相同雜湊索引的現象，需透過鏈結法或開放定址處理",
+      "快取架構中常見快取穿透一詞，指查詢不存在的資料直接擊中資料庫"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在一棵標準的「二元搜尋樹」中，對於任意一個節點而言，其左子樹與右子樹的節點數值必須滿足什麼大小關係？",
+    "options": [
+      "左子樹必大於右子樹",
+      "僅葉節點需依大小排列",
+      "父節點必小於所有子節點",
+      "左小於根且右大於根"
+    ],
+    "answer": 3,
+    "explanation": "二元搜尋樹定義左子樹所有節點的值皆小於當前節點，而右子樹所有節點的值皆大於當前節點。",
+    "optionExplanations": [
+      "與標準二元搜尋樹的左小右大排序規則正好相反",
+      "二元搜尋樹的結構性質必須對樹中每一個內部節點與子樹遞迴成立",
+      "父節點小於所有子節點屬於最小堆積的堆積性質，而非二元搜尋樹",
+      "二元搜尋樹核心不變量：左子樹鍵值皆小於節點本身，右子樹鍵值皆大於節點本身"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "針對一張圖形結構進行搜尋時，從起點出發優先把鄰近同距離的所有節點全部訪問完畢，再往下一層推進的方法稱為什麼？",
+    "options": [
+      "廣度優先搜尋",
+      "深度優先搜尋",
+      "貪婪最佳搜尋",
+      "隨機漫步搜尋"
+    ],
+    "answer": 0,
+    "explanation": "廣度優先搜尋利用佇列依層級向外擴散走訪，特別適合用來尋找無權重圖中從起點到終點的最短路徑。",
+    "optionExplanations": [
+      "Breadth-First Search，使用佇列按距離層級逐層向外擴展節點的圖走訪演算法",
+      "Depth-First Search，沿著單一分支盡可能深入到底再回溯嘗試其他路徑的演算法",
+      "每次僅依據局部啟發式評分挑選最有希望的單一節點推進，未必逐層掃描",
+      "在相鄰節點間以機率隨機挑選下一步移動，不保證系統性逐層遍歷"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "下列哪一種經典排序演算法採用分治法將陣列不斷對半切分至單一元素後，再兩兩依序合併成有序序列，且最壞時間複雜度穩定維持線性對數等級？",
+    "options": [
+      "氣泡排序法",
+      "合併排序法",
+      "選擇排序法",
+      "快速排序法"
+    ],
+    "answer": 1,
+    "explanation": "合併排序法每次將序列等分為二並將已排序的兩半合併，不論輸入資料原始分布為何，最壞時間複雜度始終是 O(n log n)。",
+    "optionExplanations": [
+      "最壞時間複雜度為 O(n²) 的相鄰交換排序法，未採用對半切分分治策略",
+      "Merge Sort，將陣列遞迴對半拆解再有序合併，最壞時間穩定維持 O(n log n)",
+      "最壞與平均時間複雜度皆為 O(n²) 的就地挑選極值排序法",
+      "雖平均為 O(n log n)，但若基準值挑選極端不均時，最壞時間複雜度會退化為 O(n²)"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "針對一張「已存在負權重邊」且不含負權環的加權圖，若要計算單一起點到所有其他頂點的最短路徑，下列哪一種演算法無法保證得到正確結果？",
+    "options": [
+      "貝爾曼福特法",
+      "佛洛伊德法",
+      "戴克斯特拉法",
+      "SPFA 演算法"
+    ],
+    "answer": 2,
+    "explanation": "戴克斯特拉演算法基於貪婪策略假設已確定最短距離的頂點不會因後續邊而變小，若存在負權邊會打破此前提導致錯誤。",
+    "optionExplanations": [
+      "Bellman-Ford 演算法透過對所有邊進行 V-1 輪鬆弛操作，可正確處理負權重邊",
+      "Floyd-Warshall 演算法以動態規劃計算所有頂點對最短路徑，支援負權重邊",
+      "Dijkstra 演算法因貪婪特性假設邊權重非負，圖中含負權邊時可能算出錯誤距離",
+      "Bellman-Ford 演算法的佇列最佳化變體，同樣能正確計算含負權邊的最短路徑"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "若將一棵「二元搜尋樹」進行哪一種樹走訪順序，所輸出的節點數值序列將會剛好呈現「由小到大」嚴格遞增排列？",
+    "options": [
+      "前序走訪",
+      "後序走訪",
+      "層序走訪",
+      "中序走訪"
+    ],
+    "answer": 3,
+    "explanation": "中序走訪順序為「左子樹、目前節點、右子樹」，正好契合二元搜尋樹左小右大的性質，因此會依序印出遞增序列。",
+    "optionExplanations": [
+      "順序為根、左、右，主要用於複製樹狀結構或產生前置運算式",
+      "順序為左、右、根，常用於安全釋放整棵樹記憶體或計算後置運算式",
+      "依樹的深度一層層由左往右走訪，輸出的數值並不會按大小遞增排列",
+      "Inorder Traversal，按照左子樹、根節點、右子樹順序訪問，輸出二元搜尋樹排序結果"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在一個包含 n 個節點的標準單向鏈結串列中，由於節點在記憶體中未必連續存放，若要依索引取得第 k 個位置的元素值，最壞情況下的時間複雜度為何？",
+    "options": [
+      "O(n)",
+      "O(1)",
+      "O(log n)",
+      "O(n log n)"
+    ],
+    "answer": 0,
+    "explanation": "鏈結串列不支援像陣列般的記憶體位址偏移隨機存取，必須從頭節點開始依序順著指標走訪，因此最壞時間複雜度為 O(n)。",
+    "optionExplanations": [
+      "必須從串列開頭逐節點移動指標尋找目標位置，最壞需走訪與長度 n 成正比的步驟",
+      "一般連續記憶體陣列才具備的常數時間隨機存取效率，單向鏈結串列無法直接定位第 k 項",
+      "常見於平衡二元搜尋樹的查詢複雜度，標準單向鏈結串列沒有跳躍索引加速",
+      "通常出現於完整比較排序操作，並非走訪單向鏈結串列讀取單一元素的時間複雜度"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "實作深度優先搜尋走訪圖或樹狀結構時，除了直接撰寫遞迴函式外，改為疊代寫法時應搭配哪一種輔助資料結構？",
+    "options": [
+      "佇列",
+      "堆疊",
+      "雜湊表",
+      "並查集"
+    ],
+    "answer": 1,
+    "explanation": "深度優先搜尋需後進先出地深入最新發現的分支並回溯，疊代實作時正好使用堆疊來模擬遞迴呼叫堆疊的行為。",
+    "optionExplanations": [
+      "Queue 採先進先出原則，是用來實作廣度優先搜尋的輔助結構",
+      "Stack 採後進先出原則，能追蹤待探索路徑與回溯順序，適合實作疊代深度優先搜尋",
+      "Hash Table 用於鍵值快速查找或記錄已造訪集合，並非決定走訪順序的容器",
+      "Disjoint Set 用於高效追蹤與合併不相交連通分量，例如 Kruskal 最小生成樹演算法"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在系統中實作「優先權佇列」以隨時在對數時間內取出當前最大值或最小值時，最常使用哪一種完全二元樹結構作為底層？",
+    "options": [
+      "紅黑樹",
+      "字首樹",
+      "二元堆積",
+      "B+ 樹"
+    ],
+    "answer": 2,
+    "explanation": "二元堆積是一棵可用陣列緊密儲存的完全二元樹，支援 O(1) 讀取極值以及 O(log n) 的插入與刪除極值操作。",
+    "optionExplanations": [
+      "雖可提供有序查詢，但指標開銷與旋轉實作較複雜，不如陣列實作的堆積精簡高效",
+      "Trie，專門用來高效儲存與檢索字串共同前綴的樹狀結構",
+      "Binary Heap，結構緊湊且易於陣列實作，是實作優先權佇列最標準的底層資料結構",
+      "主要用於磁碟資料庫索引以減少 I/O 讀取次數的多路平衡搜尋樹"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "若要使用「動態規劃」演算法來有效率地解決一個最佳化問題，該問題除了必須具備最佳子結構之外，還必須具備哪一項關鍵特性？",
+    "options": [
+      "無環拓樸性",
+      "圖形連通性",
+      "單調遞增性",
+      "重疊子問題"
+    ],
+    "answer": 3,
+    "explanation": "動態規劃透過記憶化或表格儲存子問題的解來避免重複運算，因此問題必須同時具備最佳子結構與重疊子問題兩大性質。",
+    "optionExplanations": [
+      "是圖進行拓樸排序的前提條件，雖狀態轉移圖常無環但非動態規劃兩大標準定義詞彙",
+      "用來描述圖中任意兩頂點之間皆存在路徑的性質，與動態規劃定義無關",
+      "僅部分最佳化技巧如單調佇列最佳化會用到，非所有動態規劃問題的必備核心特性",
+      "Overlapping Subproblems，遞迴拆解過程中會反覆遇到相同的子問題，適合快取重用"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "當一個演算法每次選擇當前看起來最有利的局部最佳選項且「不回頭反悔」，最終就能剛好構成全域最佳解時，這類演算法設計典範稱為什麼？",
+    "options": [
+      "貪婪演算法",
+      "分治演算法",
+      "回溯演算法",
+      "蒙地卡羅法"
+    ],
+    "answer": 0,
+    "explanation": "貪婪演算法在每一步都做出當下局部最優決策且不回溯，如霍夫曼編碼或 Kruskal 演算法皆可藉此求得全域最優解。",
+    "optionExplanations": [
+      "Greedy Algorithm，每步驟選擇局部最佳解而不回溯修正，若具貪婪選擇性質可得全域最佳解",
+      "Divide and Conquer，將原問題拆解為互不重疊的獨立子問題各自求解後合併結果",
+      "Backtracking，深度嘗試可能路徑並在發現違背條件時撤銷選擇退回上一步",
+      "利用大量隨機抽樣模擬來近似估計數值解或機率的演算法"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在比較排序演算法理論中，任何僅靠兩兩元素大小比較來決定排序順序的演算法，其最壞時間複雜度的理論下界是多少？",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(log n)"
+    ],
+    "answer": 1,
+    "explanation": "因為 n 個元素有 n! 種可能排列，每次比較至多將解空間二分，決策樹高度至少為 log₂(n!)，依史特林公式即為 Ω(n log n)。",
+    "optionExplanations": [
+      "僅在計數排序、基數排序等非比較型排序演算法中才能突破下界達到線性時間",
+      "比較排序決策樹葉節點至少有 n! 個，樹高下界推導結果即為 n log n 等級",
+      "這是氣泡或插入等簡單排序的複雜度，並非所有比較排序的理論最佳下界",
+      "僅對單一元素進行搜尋的複雜度等級，無法完成全部 n 個元素的排序"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "對於包含有向邊、用來表示工作任務先後依賴關係的「有向無環圖」，將所有頂點排成一條使所有依賴前置任務皆在前方的線性序列，這個演算法稱為什麼？",
+    "options": [
+      "最小生成樹",
+      "二分圖匹配",
+      "拓樸排序",
+      "強連通分量"
+    ],
+    "answer": 2,
+    "explanation": "拓樸排序專門針對有向無環圖產生線性相依順序，常見於編譯器建置依賴排程與課程先修規劃。",
+    "optionExplanations": [
+      "在無向加權連通圖中挑選總權重最小且涵蓋所有頂點的無環子圖",
+      "在可分為兩互斥頂點集合的圖中尋找最多互不共用端點的邊集合",
+      "Topological Sort，將有向無環圖的相依頂點線性排列，使每條有向邊起點皆在終點之前",
+      "在有向圖中找出彼此之間皆能互相到達的最大頂點子集合"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "用於搜尋引擎自動補齊與字典查詢的高效樹狀結構「字首樹」，其查詢一個長度為 L 的單字是否存在於字典中的時間複雜度為何？",
+    "options": [
+      "O(n log n)",
+      "O(n)",
+      "O(log n)",
+      "O(L)"
+    ],
+    "answer": 3,
+    "explanation": "字首樹沿著單字的每個字元逐層向下走訪，查詢時間僅取決於目標單字長度 L，與字典內收錄的總單字數 n 無關。",
+    "optionExplanations": [
+      "這是對字典進行比較排序的複雜度，而非在字首樹中查詢單字的複雜度",
+      "若是線性掃描字典內所有 n 個單字才會達到與總字數成正比的時間",
+      "若是將單字放入平衡二元搜尋樹中，查詢需與單字總數的對數成正比",
+      "Trie 依待查詢字串的 L 個字元逐層移動指標，查詢時間只與字串長度 L 成正比"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 Git 分散式版本控制系統中，要使用哪一個子命令將遠端程式庫的程式碼完整複製並下載到本機建立全新工作目錄？",
+    "options": [
+      "clone",
+      "init",
+      "status",
+      "tag"
+    ],
+    "answer": 0,
+    "explanation": "git clone 會將遠端儲存庫的所有提交歷史、分支與檔案複製至本機並自動設定 origin 遠端追蹤。",
+    "optionExplanations": [
+      "從遠端 URL 下載整個儲存庫與完整版本歷史至本機的新目錄中",
+      "在目前本機資料夾中初始化一個全新的空白 Git 儲存庫",
+      "檢視目前工作目錄與暫存區中檔案的修改、新增或待提交狀態",
+      "為特定歷史提交建立具代表性的版本標籤，例如 v1.0.0 發行版號"
+    ],
+    "source": "Git 官方使用手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 Git 版本控制流程中，修改完程式碼後想要將檔案變更加入「暫存區」，準備進行下一步提交，應該執行哪一個子命令？",
+    "options": [
+      "push",
+      "add",
+      "log",
+      "fetch"
+    ],
+    "answer": 1,
+    "explanation": "Git 提交分為工作目錄、暫存區與本機儲存庫三階段；git add 負責將工作目錄的異動標記並放入暫存區。",
+    "optionExplanations": [
+      "將本機已提交的歷史紀錄上傳同步到遠端伺服器程式庫",
+      "將工作目錄中新增或修改的檔案變更加入暫存區，等待下一次 commit 提交",
+      "列出儲存庫中過往所有的提交歷史紀錄、作者與提交訊息",
+      "從遠端程式庫下載最新分支與物件變更，但不會自動合併到目前工作分支"
+    ],
+    "source": "Git 官方使用手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "為了讓 Git 版本控制系統自動忽略密碼設定檔、暫存檔或肥大的相依套件資料夾而不追蹤上傳，應該在專案根目錄建立哪一個設定檔？",
+    "options": [
+      ".gitconfig",
+      ".gitattributes",
+      ".gitignore",
+      ".gitmodules"
+    ],
+    "answer": 2,
+    "explanation": ".gitignore 檔案中可列出檔名或萬用字元規則，使 Git 不追蹤符合條件的未追蹤檔案與編譯產物。",
+    "optionExplanations": [
+      "儲存 Git 使用者名稱、信箱與指令別名等全域或本機環境組態的設定檔",
+      "用來針對特定副檔名設定換行符號處理方式或差異比對規則的設定檔",
+      "專門條列不應被 Git 納入版本追蹤的檔案名稱與路徑樣式的忽略清單設定檔",
+      "當專案中引入其他 Git 子模組儲存庫時，用來記錄子模組路徑與網址的設定檔"
+    ],
+    "source": "Git 官方使用手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在純文字文件與軟體技術筆記常用的 Markdown 語法中，想要在一般文字段落中標示一段「行內程式碼」，應該使用哪一個符號將該片段前後包夾起來？",
+    "options": [
+      "星號 *",
+      "大於符號 >",
+      "井字號 #",
+      "反引號 `"
+    ],
+    "answer": 3,
+    "explanation": "Markdown 使用成對的反引號 ` 包圍行內程式碼片段；若連續三個反引號則可建立獨立的多行程式碼區塊。",
+    "optionExplanations": [
+      "成對包圍文字時用來表示斜體或粗體，放在行首加上空白則是無序清單",
+      "放在行首用來建立區塊引言樣式的語法符號",
+      "放在行首並加上空白用來定義不同層級的標題文字",
+      "Backtick，成對包圍文字用來標示行內程式碼片段的標準 Markdown 語法符號"
+    ],
+    "source": "GitHub 官方文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在整合開發環境 IDE 例如 VS Code 的軟體開發實務中，設定「中斷點」並啟動除錯模式的主要目的是什麼？",
+    "options": [
+      "暫停並檢視程式狀態",
+      "自動壓縮原始碼體積",
+      "將程式部署到雲端",
+      "加密敏感的資料庫密碼"
+    ],
+    "answer": 0,
+    "explanation": "中斷點會讓程式執行到指定程式碼行時暫停，讓開發者能逐行追蹤呼叫堆疊與各變數當下的數值來找出錯誤。",
+    "optionExplanations": [
+      "讓程式在特定行數暫停執行，方便開發者即時檢查變數數值與執行流程",
+      "屬於程式碼混淆或打包工具 Minifier 的工作，與除錯中斷點無關",
+      "屬於 CI/CD 自動化部署或發佈流程的工作，非除錯器中斷點的功能",
+      "屬於密鑰管理或環境變數保護機制，並非設定程式中斷點的用途"
+    ],
+    "source": "Visual Studio Code 官方文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在開發網頁或 Node.js 專案時，用來管理第三方相依套件安裝、版本紀錄與執行指令稿的標準檔案名稱為何？",
+    "options": [
+      "settings.xml",
+      "package.json",
+      "pom.txt",
+      "manifest.ini"
+    ],
+    "answer": 1,
+    "explanation": "package.json 是 Node.js 與 npm 生態系的專案描述核心，記錄了專案名稱、執行腳本 scripts 以及 dependencies 相依套件清單。",
+    "optionExplanations": [
+      "常見於 Java Maven 工具設定全域倉庫與認證組態的 XML 檔案名稱",
+      "Node.js 與 npm 專案核心設定檔，記載專案資訊、腳本命令與第三方相依套件清單",
+      "Java Maven 專案使用的設定檔實際上是 pom.xml，並非純文字 pom.txt",
+      "Windows 或傳統軟體組態常見的 INI 格式設定檔，非 Node.js 套件管理標準檔"
+    ],
+    "source": "Node.js 官方技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 Git 版本控制中，想要把已經加入暫存區的檔案變更正式寫入本機版本歷史紀錄，並附上一段修改說明訊息，應使用哪一個子命令？",
+    "options": [
+      "save",
+      "record",
+      "commit",
+      "upload"
+    ],
+    "answer": 2,
+    "explanation": "git commit 會將目前暫存區的快照永久寫入本機儲存庫歷史，產生一組唯一的雜湊編號與提交紀錄。",
+    "optionExplanations": [
+      "並非 Git 官方指令集中用於建立版本歷史快照的標準命令",
+      "並非 Git 的標準指令，早期部分其他版本控制工具才曾使用類似動詞",
+      "將暫存區的快照正式保存為一筆新的版本歷史節點，通常搭配 -m 參數填寫說明",
+      "並非 Git 標準內建指令，上傳到遠端伺服器的指令為 git push"
+    ],
+    "source": "Git 官方使用手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "當你想快速架設個人技術部落格或純靜態 HTML 網頁作品集，並且直接利用主流程式碼代管平台免費提供的靜態網站託管服務時，這項服務稱為什麼？",
+    "options": [
+      "GitHub Actions",
+      "GitHub Gist",
+      "GitHub Copilot",
+      "GitHub Pages"
+    ],
+    "answer": 3,
+    "explanation": "GitHub Pages 可直接從儲存庫中的 HTML、CSS 與 JavaScript 靜態檔案發佈成公開網站，並提供免費 HTTPS 網域。",
+    "optionExplanations": [
+      "GitHub 提供的自動化持續整合與持續部署工作流程執行引擎",
+      "GitHub 用來分享單段程式碼片段或簡短文字筆記的服務",
+      "GitHub 與 OpenAI 合作開發的 AI 輔助程式撰寫工具",
+      "GitHub 專為個人、組織與專案提供的免費靜態網站託管與發佈服務"
+    ],
+    "source": "GitHub 官方文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在專案開發過程中，為了在不影響主線穩定程式碼的前提下開發全新功能，開發者應該在 Git 中建立哪一種平行開發線？",
+    "options": [
+      "分支 branch",
+      "標籤 tag",
+      "遠端 remote",
+      "鉤子 hook"
+    ],
+    "answer": 0,
+    "explanation": "Git 分支是一個指向特定提交的輕量可移動指標，讓團隊能同時在獨立的功能分支上安全開發並測試。",
+    "optionExplanations": [
+      "指向特定提交節點的可移動指標，用來隔離新功能或除錯工作的獨立開發線",
+      "固定指向某個特定歷史提交的靜態標記，通常用於標示已釋出的正式版本",
+      "指向網路上其他遠端儲存庫位址的連線設定別名，例如 origin",
+      "當特定 Git 事件發生前後自動觸發執行的自訂驗證或檢查腳本"
+    ],
+    "source": "Git 官方使用手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "撰寫任何程式專案時，放在專案最外層用來說明專案用途、安裝步驟與使用範例的標準說明文件通常命名為什麼？",
+    "options": [
+      "INDEX.doc",
+      "README.md",
+      "MANUAL.exe",
+      "NOTES.bin"
+    ],
+    "answer": 1,
+    "explanation": "README.md 使用 Markdown 語法撰寫，主流程式碼代管平台如 GitHub 與 GitLab 會自動將其渲染顯示於儲存庫首頁。",
+    "optionExplanations": [
+      "傳統文書軟體專有格式且非程式碼儲存庫慣例首頁檔案名稱",
+      "開源與軟體專案慣例的 Markdown 說明文件，程式碼代管平台會自動顯示於專案首頁",
+      "副檔名為 Windows 可執行程式格式，並非純文字說明文件",
+      "代表二進位資料檔，無法作為人類可直接閱讀的標準專案說明文件"
+    ],
+    "source": "GitHub 官方文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在團隊協作的 GitHub 工作流程中，當你在功能分支完成開發並推送到遠端後，向主維護者提出請求審核並將變更合併回主分支的機制稱為什麼？",
+    "options": [
+      "Code Fork",
+      "Cherry Pick",
+      "Pull Request",
+      "Hotfix Rollback"
+    ],
+    "answer": 2,
+    "explanation": "Pull Request 讓開發者能展示分支差異、進行程式碼審查與自動化測試檢查，確認無誤後再由團隊合併至目標分支。",
+    "optionExplanations": [
+      "在自己的帳號下完整複製一份他人的遠端儲存庫副本，作為獨立開發起點",
+      "從另一個分支中挑選單一或少數幾筆特定提交紀錄複製套用到目前分支",
+      "請求專案協作者審查分支上的變更內容，並將其合併回目標主幹分支的協作機制",
+      "緊急修復線上故障後將程式碼退回較早穩定版本的應變處置流程"
+    ],
+    "source": "GitHub 官方文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "當在終端機執行 Git 合併兩個分支時，若兩個分支剛好修改了同一份檔案的同一行內容，系統會暫停合併並要求開發者手動解決什麼狀況？",
+    "options": [
+      "分支遺失",
+      "快轉失敗",
+      "儲存庫損毀",
+      "合併衝突"
+    ],
+    "answer": 3,
+    "explanation": "當 Git 無法自動判斷兩邊同時修改同一區域的程式碼應保留哪一方時，便會產生合併衝突並標記衝突區段供人工處理。",
+    "optionExplanations": [
+      "分支未合併或刪除後可能成為懸空參考，並非同檔同行修改時的錯誤提示",
+      "當目標分支與來源分支已有分歧提交而無法單純移動指標時會改用三方合併，不會直接報錯",
+      "通常因磁碟壞軌或物件遺失引發檔案系統損壞，與正常協作同行編輯不同",
+      "Merge Conflict，Git 無法自動協調兩分支對同一檔案相同位置的互斥修改而需人工介入"
+    ],
+    "source": "Git 官方使用手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在 Git 操作中，若你正修改某功能到一半尚未完成，突然必須切換去修復緊急臭蟲，想暫時把目前未提交的工作變更收進草稿區清空工作目錄，應使用哪一個子命令？",
+    "options": [
+      "stash",
+      "reset",
+      "revert",
+      "clean"
+    ],
+    "answer": 0,
+    "explanation": "git stash 會將目前尚未提交的修改暫存到一個堆疊草稿區，還原工作目錄為乾淨狀態，之後隨時可用 pop 取出恢復。",
+    "optionExplanations": [
+      "暫時將目前工作目錄與暫存區中尚未提交的異動儲存起來並恢復乾淨目錄的指令",
+      "將當前分支指標移動到指定舊提交，依參數可能直接覆寫或捨棄未提交的修改",
+      "建立一筆新的反向提交來安全撤銷過去某次已提交的變更紀錄",
+      "永久刪除工作目錄中尚未被 Git 追蹤的檔案，操作後難以復原"
+    ],
+    "source": "Git 官方使用手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在開源軟體版本號的「語意化版本控制」規範例如 2.4.1 中，三個數字依序分別代表哪三種變更層級？",
+    "options": [
+      "年份、月份、修訂號",
+      "主版號、次版號、修訂號",
+      "里程碑、分支數、測試數",
+      "大改版、測試版、預覽版"
+    ],
+    "answer": 1,
+    "explanation": "語意化版本 SemVer 定義為 MAJOR.MINOR.PATCH：主版號對應不相容 API 變更，次版號對應向下相容新功能，修訂號對應向下相容錯誤修正。",
+    "optionExplanations": [
+      "屬於如 Ubuntu 採用的行事曆版本號格式，並非語意化版本規範",
+      "分別對應不相容變更的主版號、向下相容新增功能的次版號，以及修復錯誤的修訂號",
+      "並非軟體工程標準版本號格式規範所定義的欄位意義",
+      "測試版與預覽版通常會以先行版本後綴如 -alpha 或 -beta 標示在修訂號後方"
+    ],
+    "source": "Semantic Versioning 官方規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "下列哪一種終端機命令列環境廣泛預載於 Linux 與多數 Unix 系統中，讓使用者能輸入指令、串接管線並撰寫自動化腳本？",
+    "options": [
+      "PowerShell Core",
+      "Registry Editor",
+      "Bash Shell",
+      "Task Scheduler"
+    ],
+    "answer": 2,
+    "explanation": "Bash 即 Bourne Again Shell，是 GNU 與多數 Linux 發行版長期採用的預設命令列直譯器與腳本環境。",
+    "optionExplanations": [
+      "微軟開發的跨平台物件導向命令列工具，主要源於 Windows 系統生態",
+      "Windows 作業系統用來檢視與修改系統登錄檔的圖形化管理介面工具",
+      "Bourne Again Shell，Linux 與許多類 Unix 系統最普及的標準命令列殼層直譯器",
+      "Windows 用來設定定時自動化背景執行任務的圖形排程管理元件"
+    ],
+    "source": "Linux man-pages 系統手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "為了確保 Python 專案之間各自安裝不同版本的套件而不互相衝突，開發者通常會先建立什麼隔離機制？",
+    "options": [
+      "全域環境變數",
+      "系統還原點",
+      "核心傾印檔",
+      "虛擬環境"
+    ],
+    "answer": 3,
+    "explanation": "Python 內建的 venv 模組能為每個專案建立獨立的直譯器連結與 site-packages 目錄，避免全域套件版本相依衝突。",
+    "optionExplanations": [
+      "由作業系統所有行程共享的設定值，無法為單一專案隔離不同版本的 Python 套件",
+      "作業系統用來備份系統檔案與系統設定的機制，非程式相依套件管理方式",
+      "Core Dump，程式崩潰時將記憶體狀態寫入磁碟供事後除錯分析的檔案",
+      "Virtual Environment，為單一專案建立獨立套件安裝目錄與隔離執行環境的機制"
+    ],
+    "source": "Python 官方語言參考文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "將一個本地分支上的數筆新提交，重新套用到另一個基礎分支的最新提交頂端，藉此維持單一線性整潔歷史紀錄的 Git 子命令是哪一個？",
+    "options": [
+      "rebase",
+      "blame",
+      "bisect",
+      "diff"
+    ],
+    "answer": 0,
+    "explanation": "git rebase 會重新播放目前分支的提交並接在目標分支最新節點之後，能避免多餘的合併分叉節點。",
+    "optionExplanations": [
+      "變更分支的基底起點，將一連串提交重新套用到目標分支末端以保持線性歷史",
+      "逐行顯示指定檔案每一行程式碼最後是由哪一位作者與提交所修改的工具",
+      "利用二分搜尋法在提交歷史紀錄中快速定位引入特定錯誤的提交節點",
+      "比對工作目錄、暫存區或不同提交版本之間的檔案文字行差異"
+    ],
+    "source": "Git 官方使用手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在 Git 操作中，若希望在遠端共用的公開主分支上安全地「撤銷」某一次過去的錯誤提交，而不改寫現有歷史紀錄以免影響其他協作者，應使用哪一個子命令？",
+    "options": [
+      "reset --hard",
+      "revert",
+      "push --force",
+      "branch -D"
+    ],
+    "answer": 1,
+    "explanation": "git revert 會自動產生一筆新的反向提交來抵銷指定提交的變更，保留完整歷史且不會造成團隊成員歷史分歧。",
+    "optionExplanations": [
+      "直接把分支指標回退並強制清除之後的歷史與檔案變更，在共用分支上容易造成歷史衝突",
+      "建立一個新的反向抵銷提交來還原目標提交的改動，同時完整保留原本歷史紀錄",
+      "強制以本機歷史覆寫遠端儲存庫歷史，在團隊共用的主分支上具有高度破壞性",
+      "強制刪除指定的本機分支，並非用來撤銷特定單一歷史提交的改動"
+    ],
+    "source": "Git 官方使用手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在 Git 底層物件資料庫架構中，每一個檔案內容快照、目錄結構與提交物件都是透過計算內容的雜湊值來產生唯一識別 ID，Git 長期預設使用的雜湊演算法為何？",
+    "options": [
+      "MD5",
+      "CRC32",
+      "SHA-1",
+      "Argon2"
+    ],
+    "answer": 2,
+    "explanation": "Git 自誕生以來預設採用 40 位十六進位的 SHA-1 雜湊值來唯一識別 blob、tree、commit 與 tag 物件。",
+    "optionExplanations": [
+      "產生 128 位元雜湊值的早期演算法，並非 Git 底層物件資料庫所採用的預設雜湊標準",
+      "循環冗餘校驗碼，主要用於通訊傳輸或壓縮檔偵測隨機錯誤，非內容定址加密雜湊",
+      "Git 預設用以計算所有內部物件唯一 40 字元識別碼的 160 位元雜湊演算法",
+      "專門設計用於密碼儲存以抵抗 GPU 暴力破解的記憶體密集型金鑰衍生函式"
+    ],
+    "source": "Git 官方使用手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在軟體開發協作中，當你在版本歷史紀錄裡發現某個功能退化臭蟲，只知道舊版本正常且最新版壞掉，想透過自動化二分搜尋快速找出究竟是哪一筆提交引入該臭蟲，應使用哪個 Git 子命令？",
+    "options": [
+      "reflog",
+      "cherry-pick",
+      "rebase -i",
+      "bisect"
+    ],
+    "answer": 3,
+    "explanation": "git bisect 會自動在已知正常提交與已知錯誤提交之間切換中間版本，根據你的回報以二分搜尋迅速鎖定元兇提交。",
+    "optionExplanations": [
+      "記錄本機 HEAD 與分支指標所有移動歷史的日誌，常用來救回誤刪的本機提交",
+      "將其他分支中的單一特定提交複製並套用到當前分支的指令",
+      "互動式變基功能，允許在推送前重新排序、合併壓縮或修改多筆本機提交",
+      "以二分搜尋策略在提交區間中半數切換測試，高效找出第一個引發錯誤的提交節點"
+    ],
+    "source": "Git 官方使用手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "當在 Git 儲存庫中檢出某個特定的提交雜湊值而非任何分支名稱時，HEAD 指標不再指向分支而是直接指向該提交，這種工作狀態稱為什麼？",
+    "options": [
+      "分離頭指標",
+      "懸空分支",
+      "快轉狀態",
+      "裸儲存庫"
+    ],
+    "answer": 0,
+    "explanation": "Detached HEAD 意指 HEAD 直接指向具體的 commit ID 而非 refs/heads 下的分支參考，此時新增的提交不會自動屬於任何具名分支。",
+    "optionExplanations": [
+      "Detached HEAD，表示 HEAD 指標直接指向某個歷史提交而非具名分支",
+      "通常指沒有任何參考指向的遺留物件，待資源回收清理，非標準工作狀態名詞",
+      "Fast-forward，指目標分支沒有新分歧提交時合併只需單純往前移動指標",
+      "Bare Repository，僅含 Git 版本庫物件而不含工作目錄檔案的遠端伺服器端儲存庫"
+    ],
+    "source": "Git 官方使用手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在持續整合開發工具如 ESLint 與 Prettier 的分工中，為什麼現代前端團隊常同時使用這兩種工具而不是只用其中之一？",
+    "options": [
+      "分別編譯與部署",
+      "規範檢查與自動排版",
+      "資料庫備份與監控",
+      "壓縮圖片與編碼"
+    ],
+    "answer": 1,
+    "explanation": "Linter 專注於靜態分析程式碼潛在邏輯錯誤與寫法規範，而 Formatter 則專注於一致的縮排、引號與換行排版格式化。",
+    "optionExplanations": [
+      "編譯打包通常由 Vite 或 Webpack 負責，自動化部署由 CI/CD 工具處理",
+      "ESLint 負責靜態檢查語法潛在問題與規則，Prettier 負責統一程式碼縮排與空白排版格式",
+      "屬於後端維運與資料庫管理範疇，與靜態程式碼品質檢查無關",
+      "屬於靜態媒體資源最佳化與檔案轉碼流程，非程式碼風格與品質工具職責"
+    ],
+    "source": "ESLint／Prettier 官方文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在關聯式資料庫 SQL 查詢語法中，若要從資料表篩選出符合特定條件的資料列，應使用哪一個關鍵字子句？",
+    "options": [
+      "ORDER BY",
+      "GROUP BY",
+      "WHERE",
+      "LIMIT"
+    ],
+    "answer": 2,
+    "explanation": "SQL 的 WHERE 子句專門用來設定篩選條件，過濾出符合條件的紀錄；ORDER BY 則是用來排序結果。",
+    "optionExplanations": [
+      "用於指定查詢結果依照哪一個或多個欄位進行升冪或降冪排序",
+      "用於將相同欄位值的資料列分組，通常搭配彙總函式如 COUNT 或 SUM 使用",
+      "專門用來設定條件表達式，從資料表中篩選並保留符合條件的資料列",
+      "用來限制查詢結果最多回傳的資料筆數上限"
+    ],
+    "source": "PostgreSQL 官方文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在關聯式資料庫的資料表設計中，用來唯一識別每一筆資料列、且不允許出現重複值或空值 NULL 的欄位稱為什麼？",
+    "options": [
+      "外來鍵",
+      "複合鍵",
+      "候選鍵",
+      "主鍵"
+    ],
+    "answer": 3,
+    "explanation": "主鍵 Primary Key 強制確保資料表中每一列都具有唯一且不可為空的識別碼，是最核心的實體完整性約束。",
+    "optionExplanations": [
+      "Foreign Key，指向另一張資料表主鍵以建立跨表關聯的欄位，允許重複與空值",
+      "由兩個以上欄位共同組成的鍵值，可用於作為主鍵或索引，非所有單一主鍵統稱",
+      "具備唯一識別能力、有資格被選為主鍵的欄位集合，但最終只會挑選其中之一作為主鍵",
+      "Primary Key，資料表中用來唯一且非空地辨識每一筆紀錄的核心識別欄位"
+    ],
+    "source": "PostgreSQL 官方文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "當瀏覽器成功向網站伺服器請求網頁並正常取得回傳內容時，伺服器最標準的 HTTP 成功狀態碼是多少？",
+    "options": [
+      "200",
+      "301",
+      "403",
+      "500"
+    ],
+    "answer": 0,
+    "explanation": "HTTP 狀態碼 200 OK 表示請求已成功處理，伺服器已依請求方法將資源正確回傳給用戶端。",
+    "optionExplanations": [
+      "HTTP 200 OK，表示伺服器已成功處理用戶端請求並回傳預期資源",
+      "HTTP 301 Moved Permanently，表示目標資源已經永久搬移到新的網址",
+      "HTTP 403 Forbidden，表示伺服器理解請求但拒絕授權存取該資源",
+      "HTTP 500 Internal Server Error，表示伺服器內部發生未預期的程式異常錯誤"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "依據網際網路標準埠號分配，採用加密連線的 HTTPS 網頁伺服器預設監聽哪一個 TCP 通訊埠？",
+    "options": [
+      "22",
+      "443",
+      "80",
+      "3306"
+    ],
+    "answer": 1,
+    "explanation": "未加密的 HTTP 預設使用 80 埠，而加密的 HTTPS 預設使用 443 埠進行安全傳輸。",
+    "optionExplanations": [
+      "SSH 安全殼層遠端連線登入協定預設使用的標準 TCP 通訊埠",
+      "HTTPS 加密網頁通訊協定在網際網路上預設使用的標準 TCP 通訊埠",
+      "未加密的純文字 HTTP 網頁傳輸協定預設使用的通訊埠",
+      "MySQL 資料庫伺服器預設用來接收用戶端連線的通訊埠"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "當你在網頁上填寫登入表單或送出一筆全新的訂單資料給伺服器建立資源時，最常使用哪一種 HTTP 請求方法？",
+    "options": [
+      "GET",
+      "HEAD",
+      "POST",
+      "DELETE"
+    ],
+    "answer": 2,
+    "explanation": "POST 方法將資料放在請求主體 Body 中傳送給伺服器處理或新增資源，相較將參數暴露在網址列的 GET 更適合傳送表單資料。",
+    "optionExplanations": [
+      "主要用來向伺服器請求讀取或查詢指定資源，不應用於會改變伺服器狀態的表單提交",
+      "與 GET 類似但要求伺服器只回傳標頭而不回傳內容主體，常用於檢查資源是否存在",
+      "專門用來向伺服器提交請求主體資料以建立新資源或執行處理動作的 HTTP 方法",
+      "語意上專門用來通知伺服器刪除指定 URL 所代表資源的 HTTP 方法"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "工程師要透過加密安全的命令列遠端連線管理雲端 Linux 主機，最標準使用的網路協定簡稱是什麼？",
+    "options": [
+      "FTP",
+      "HTTP",
+      "SMTP",
+      "SSH"
+    ],
+    "answer": 3,
+    "explanation": "SSH 即安全殼層協定，透過加密通道提供遠端系統登入、指令執行與安全檔案傳輸，取代了早期明文傳輸的 Telnet。",
+    "optionExplanations": [
+      "File Transfer Protocol，早期明文傳輸檔案的協定，本身不具備通道加密保護",
+      "Hypertext Transfer Protocol，全球資訊網用來傳輸網頁與 API 資料的應用層協定",
+      "Simple Mail Transfer Protocol，專門用於在郵件伺服器之間傳送電子郵件的協定",
+      "Secure Shell，透過加密傳輸提供安全遠端命令列登入與管理伺服器的網路協定"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "相較於傳統關聯式資料庫嚴格要求固定欄位與資料表結構，像 MongoDB 這類常以類 JSON 文件形式儲存彈性的資料系統統稱為什麼？",
+    "options": [
+      "NoSQL",
+      "RDBMS",
+      "HDBMS",
+      "TSDB"
+    ],
+    "answer": 0,
+    "explanation": "NoSQL 泛指非關聯式資料庫系統，支援文件型、鍵值型、寬欄型或圖形等彈性資料模型，適合非結構化或高擴展需求。",
+    "optionExplanations": [
+      "Not Only SQL，泛指不採用傳統固定二維關聯表模型的彈性分散式資料庫架構",
+      "Relational Database Management System，傳統採用固定表格與 SQL 查詢的關聯式資料庫管理系統",
+      "Hierarchical Database Management System，早期將資料組織成嚴格父子樹狀階層的資料庫架構",
+      "Time-Series Database，專門針對帶時間戳記的監控指標與感測器數據最佳化儲存"
+    ],
+    "source": "MongoDB 官方技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "為了讓全球連線裝置擁有幾乎用不完的網址數量，取代 32 位元舊版網際網路協定的新一代 IPv6 位址總共由多少個位元組成？",
+    "options": [
+      "64 位元",
+      "128 位元",
+      "256 位元",
+      "512 位元"
+    ],
+    "answer": 1,
+    "explanation": "IPv6 將網路位址長度擴增至 128 位元，以八組四位十六進位數字冒號分隔表示，提供高達 2 的 128 次方個位址。",
+    "optionExplanations": [
+      "通常是 IPv6 標準單播位址中網路前綴或介面識別碼的其中一半長度，而非總位元數",
+      "IPv6 標準定義的完整網路位址長度，遠大於舊版的 32 位元空間",
+      "常見於 SHA-256 雜湊摘要或 AES-256 加密金鑰長度，非 IPv6 位址位元數",
+      "常見於 SHA-512 雜湊輸出長度，並非 IPv6 網際網路位址長度"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 SQL 語言中，若想要把兩張不同的資料表依照共通的關聯欄位例如使用者編號合併在一起查詢，應使用哪一個關鍵字？",
+    "options": [
+      "MERGE",
+      "UNION",
+      "JOIN",
+      "LINK"
+    ],
+    "answer": 2,
+    "explanation": "SQL 使用 JOIN 子句根據關聯條件將兩張或多張資料表的欄位橫向結合查詢；UNION 則是將兩次查詢結果縱向疊加。",
+    "optionExplanations": [
+      "在部分資料庫方言中用於根據條件同時執行更新或插入的寫入語句",
+      "將兩個欄位結構相同的 SELECT 查詢結果上下縱向合併成單一結果集",
+      "SQL 標準關鍵字，依照指定關聯鍵將多個資料表的欄位橫向連接查詢",
+      "並非標準 SQL 用於橫向串接兩張關聯式資料表查詢的語法關鍵字"
+    ],
+    "source": "PostgreSQL 官方文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "傳輸層協定中，與強調可靠按序送達的 TCP 相對，哪一種協定不建立事先連線與重傳確認，適合用於即時語音通話或線上遊戲低延遲封包傳輸？",
+    "options": [
+      "ICMP",
+      "ARP",
+      "QUIC",
+      "UDP"
+    ],
+    "answer": 3,
+    "explanation": "UDP 屬於無連線、不保證封包順序與重傳的輕量傳輸層協定，省去交握與確認開銷，延遲極低，廣泛用於串流影音與 DNS。",
+    "optionExplanations": [
+      "網際網路控制訊息協定，主要用於傳遞錯誤回報與 ping 測試等網路層診斷訊息",
+      "位址解析協定，負責在區域網路中將 IP 位址轉換為實體網路卡 MAC 位址",
+      "建立於 UDP 之上並內建加密與多工可靠傳輸的新一代協定，是 HTTP/3 的傳輸基礎",
+      "User Datagram Protocol，無連線導向傳輸協定，標頭精簡且不重傳遺失封包以換取低延遲"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在瀏覽器開發與網站架構中，HTTP 狀態碼 403 與 401 最常見的語意差別，以及當伺服器本身程式發生未預期崩潰錯誤時會回傳的 5xx 狀態碼為何？",
+    "options": [
+      "500",
+      "302",
+      "400",
+      "204"
+    ],
+    "answer": 0,
+    "explanation": "HTTP 500 Internal Server Error 代表伺服器端執行請求時發生未預期內部錯誤而無法完成回應；403 表無權限存取，401 表未驗證身分。",
+    "optionExplanations": [
+      "Internal Server Error，表示伺服器內部程式發生異常而無法完成該請求",
+      "Found 暫時重新導向狀態碼，通知瀏覽器暫時轉往另一個網址",
+      "Bad Request，表示用戶端傳送的請求語法或參數格式有誤導致伺服器無法理解",
+      "No Content，表示伺服器成功處理請求但回應本文沒有任何需要回傳的內容"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在關聯式資料庫效能調校中，為經常進行條件搜尋或排序的欄位建立哪一種資料結構，能夠顯著加快查詢速度而不用掃描整張資料表？",
+    "options": [
+      "觸發器",
+      "索引",
+      "視圖",
+      "預存程序"
+    ],
+    "answer": 1,
+    "explanation": "資料庫索引通常以 B-Tree 或雜湊結構維護欄位排序指標，讓查詢能快速定位目標資料頁，避免高成本的全表掃描。",
+    "optionExplanations": [
+      "Trigger，在資料表發生新增、更新或刪除事件前後自動觸發執行的資料庫規則程式",
+      "Index，透過額外維護 B-Tree 等有序指標結構，讓查詢快速定位紀錄而不必全表掃描",
+      "View，將一段常用 SELECT 查詢封裝成虛擬資料表的介面，本身不自動加速底層掃描",
+      "Stored Procedure，預先編譯儲存在資料庫伺服器中可重複呼叫執行的 SQL 函式集合"
+    ],
+    "source": "PostgreSQL 官方文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "建立一條標準 TCP 網路連線之前，用戶端與伺服器必須依序交換 SYN、SYN-ACK 與 ACK 三個封包來確認雙方收發能力，這個過程稱為什麼？",
+    "options": [
+      "四次揮手",
+      "流量控制",
+      "三次交握",
+      "封包碎片"
+    ],
+    "answer": 2,
+    "explanation": "TCP 連線建立前的三次交握由用戶端送出 SYN，伺服器回覆 SYN-ACK，最後用戶端再送出 ACK 完成連線同步。",
+    "optionExplanations": [
+      "TCP 連線結束關閉時，雙方依序透過 FIN 與 ACK 確認各自已無待傳資料的斷線流程",
+      "透過滑動視窗機制調整傳送速率，避免傳送端送太快導致接收端緩衝區溢位",
+      "Three-way Handshake，透過 SYN、SYN-ACK、ACK 三步驟建立雙向可靠 TCP 連線的流程",
+      "當封包大小超過路徑最大傳輸單元 MTU 時，在網路層將封包切割成多段傳送的機制"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在無狀態的 RESTful API 與單頁式網頁驗證架構中，哪一種開放標準將使用者聲明編碼為由 Header、Payload 與 Signature 三段以點號分隔的數位簽章憑證？",
+    "options": [
+      "Cookie",
+      "Session ID",
+      "OAuth XML",
+      "JWT"
+    ],
+    "answer": 3,
+    "explanation": "JWT 即 JSON Web Token，由標頭、載荷與簽章三段 Base64URL 編碼字串組成，伺服器不需儲存狀態即可驗證其完整性。",
+    "optionExplanations": [
+      "瀏覽器在用戶端儲存小型文字鍵值並隨請求自動附帶的機制，本身並非三段式簽章結構",
+      "通常儲存在伺服器記憶體或 Redis 中的隨機識別字串，屬於有狀態的身分追蹤方式",
+      "OAuth 是授權框架協定且現代主要採用 JSON 與 JWT，並無名為 OAuth XML 的三段憑證",
+      "JSON Web Token，由標頭、載荷與簽章三部分以句點相連組成的無狀態驗證權杖標準"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在網站重新導向設定中，當一個舊網址已經永久廢棄並搬遷至新網址，為了通知瀏覽器與搜尋引擎更新索引書籤，伺服器應該回傳哪一個 HTTP 狀態碼？",
+    "options": [
+      "301",
+      "304",
+      "401",
+      "502"
+    ],
+    "answer": 0,
+    "explanation": "HTTP 301 Moved Permanently 表示資源已永久移動到 Location 標頭指定的新位址，搜尋引擎會將權重轉移至新網址。",
+    "optionExplanations": [
+      "Moved Permanently，明確宣告該網址資源已永久遷移至新位置，瀏覽器與搜尋引擎會更新紀錄",
+      "Not Modified，告知用戶端資源自上次請求後未曾變更，可直接沿用本機快取版本",
+      "Unauthorized，表示請求缺乏有效的身分認證憑證而無法存取目標資源",
+      "Bad Gateway，表示作為閘道或反向代理的伺服器從上游伺服器收到無效回應"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在網頁跨來源請求安全機制 CORS 中，當瀏覽器準備發送帶有自訂標頭或非簡單方法的跨域請求前，會先自動送出哪一種 HTTP 預檢請求探詢伺服器權限？",
+    "options": [
+      "PATCH",
+      "OPTIONS",
+      "TRACE",
+      "CONNECT"
+    ],
+    "answer": 1,
+    "explanation": "CORS 預檢請求使用 OPTIONS 方法向目標伺服器詢問允許的來源 Origin、方法與標頭，確認安全後才送出正式請求。",
+    "optionExplanations": [
+      "用來對伺服器既有資源進行部分欄位更新修改的 HTTP 方法",
+      "瀏覽器在發送特定跨來源請求前，自動用以詢問伺服器是否允許該跨域操作的方法",
+      "沿著請求路徑回送偵錯診斷資訊的 HTTP 方法，出於安全考量多數伺服器會停用",
+      "主要用於透過 HTTP 代理伺服器建立雙向加密隧道連線的方法"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在 RESTful API 設計慣例中，若要完整「替換」伺服器上已存在的一筆資源內容，或是建立至指定確定路徑且重複執行結果一致，通常對應哪一個 HTTP 方法？",
+    "options": [
+      "GET",
+      "POST",
+      "PUT",
+      "FETCH"
+    ],
+    "answer": 2,
+    "explanation": "PUT 用於完整更新目標 URI 所代表的資源且具備冪等性，反覆送出相同 PUT 請求最終結果不變；而 POST 則用於新增且不具冪等性。",
+    "optionExplanations": [
+      "唯讀讀取資源的查詢方法，不應用於修改或替換伺服器上的資源內容",
+      "常用於向集合路徑新增資源並由伺服器決定新識別碼，重複呼叫通常會建立多筆資源",
+      "用於以請求主體完整更新或替換指定 URI 資源的冪等 HTTP 方法",
+      "瀏覽器中用來發送網路請求的 JavaScript API 函式名稱，並非標準 HTTP 請求方法"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "一般家用無線路由器能夠讓家中多台手機與電腦共用同一個對外公網 IP 位址上網，這主要是仰賴路由器執行哪一種網路位址轉換技術？",
+    "options": [
+      "DHCP",
+      "VPN",
+      "VLAN",
+      "NAT"
+    ],
+    "answer": 3,
+    "explanation": "NAT 技術讓路由器將區域網路內的私有 IP 如 192.168.x.x 與對外公有 IP 及埠號對應轉換，解決 IPv4 位址不足問題。",
+    "optionExplanations": [
+      "動態主機組態協定，負責自動分配區網內裝置所需的 IP、子網路遮罩與閘道設定",
+      "虛擬私人網路，透過加密隧道在公網中建立安全的遠端私人網路連線",
+      "虛擬區域網路，在交換器上將單一實體網路邏輯切分為多個隔離廣播網域的技術",
+      "Network Address Translation，在路由器上將內部私有 IP 與外部公有 IP 進行映射轉換"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "關聯式資料庫保證交易可靠性的 ACID 四大原則中，確保「一筆交易一旦確認提交成功，即使下一秒發生斷電或系統當機，資料變更也必須永久保存不遺失」的是哪一項？",
+    "options": [
+      "持久性",
+      "一致性",
+      "隔離性",
+      "原子性"
+    ],
+    "answer": 0,
+    "explanation": "ACID 中的 D 即 Durability 持久性，通常透過預寫式日誌 WAL 將已提交交易寫入非揮發性儲存媒體，確保故障重啟後資料依然存在。",
+    "optionExplanations": [
+      "Durability，確保一旦交易已確認提交，即使遭遇斷電或系統崩潰其變更仍永久保存",
+      "Consistency，確保交易前後資料庫皆滿足所有預設的欄位約束、唯一鍵與完整性規則",
+      "Isolation，確保多個並發執行的交易彼此之間不會互相干擾產生髒讀或遺失更新",
+      "Atomicity，交易中的所有操作視為不可分割單元，要嘛全部生效，要嘛全部撤銷"
+    ],
+    "source": "PostgreSQL 官方文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在分散式資料庫系統設計的 CAP 定理中，系統在發生「網路分區容錯 P」故障的同時，只能在以下哪兩項屬性之間二選一做出取捨？",
+    "options": [
+      "原子性與隔離性",
+      "一致性與可用性",
+      "持久性與擴展性",
+      "安全性與低延遲"
+    ],
+    "answer": 1,
+    "explanation": "CAP 定理指出分散式系統無法同時保證一致性 C、可用性 A 與分區容錯 P；由於網路分區不可避免，系統只能在 CP 與 AP 之間取捨。",
+    "optionExplanations": [
+      "屬於單機或傳統資料庫交易性質 ACID 的其中兩項，並非 CAP 定理的三要素",
+      "Consistency 與 Availability，發生網路分區時節點只能選擇等待同步保持一致，或各自回應維持可用",
+      "並非布魯爾提出之 CAP 定理所定義的三項正式系統屬性",
+      "屬於系統工程效能與資安的非功能性指標，並非 CAP 理論權衡的三要素"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在多數關聯式資料庫與檔案系統底層，用來實作資料表索引與資料儲存、且每個節點可擁有多個子節點以大幅降低磁碟 I/O 層數的平衡樹結構是什麼？",
+    "options": [
+      "AVL 樹",
+      "哈夫曼樹",
+      "B+ 樹",
+      "四元樹"
+    ],
+    "answer": 2,
+    "explanation": "B+ 樹具有極高的分支度、樹高通常僅三至四層，且所有實際資料或指標皆集中於葉節點並以雙向鏈結串接，非常適合磁碟分頁與範圍查詢。",
+    "optionExplanations": [
+      "嚴格高度平衡的二元搜尋樹，分支度只有 2，樹高過深不適合磁碟區塊存取",
+      "根據字元出現頻率建構的最優前綴編碼樹，主要用於無損資料壓縮",
+      "多路平衡搜尋樹，所有資料位於互相串聯的葉節點中，特別適合資料庫範圍查詢與磁碟讀寫",
+      "每個節點固定切分為四個象限的空間樹狀結構，常用於二維地理座標或影像分割"
+    ],
+    "source": "PostgreSQL 官方文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "從資料表欄位設計消除資料冗餘與更新異常的關聯式資料庫「第三正規化 3NF」，在滿足前兩階正規化後還要求非主鍵欄位不能對主鍵存在哪一種相依關係？",
+    "options": [
+      "完全函數相依",
+      "雙向循環相依",
+      "直接唯一相依",
+      "遞移函數相依"
+    ],
+    "answer": 3,
+    "explanation": "第三正規化要求除了候選鍵以外的非主鍵屬性，必須直接相依於主鍵，而不可透過另一個非主鍵屬性產生遞移相依。",
+    "optionExplanations": [
+      "這是第二正規化 2NF 要求非主鍵屬性對複合主鍵必須滿足的正確依賴型態",
+      "並非關聯式資料庫正規化理論用來定義第三正規化限制的正式術語",
+      "非主鍵欄位直接相依於主鍵正是正規化希望保留的正常結構",
+      "Transitive Dependency，例如非主鍵 A 決定非主鍵 B，必須將其拆出獨立資料表以消除異常"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在網頁應用快取架構中，若大量惡意或異常請求刻意查詢資料庫「根本不存在」的冷門識別碼，導致所有請求穿透快取層直接打爆後端資料庫，這種問題稱為什麼？",
+    "options": [
+      "快取穿透",
+      "快取雪崩",
+      "快取熱點",
+      "快取預熱"
+    ],
+    "answer": 0,
+    "explanation": "當查詢的鍵在快取與資料庫中都不存在時，快取無法留存結果，每次請求都直接穿過快取擊中資料庫，通常可用布隆過濾器或快取空值防範。",
+    "optionExplanations": [
+      "Cache Penetration，查詢不存在的資料鍵使快取失效保護，請求直達資料庫造成過載",
+      "Cache Avalanche，大量快取資料在同一時間點集體過期失效，或快取伺服器當機引發的瞬間高壓",
+      "指少數極熱門的鍵承受極高併發讀取，造成單一快取分片負載過重",
+      "系統上線前預先將高頻存取資料載入快取記憶體的主動最佳化手段"
+    ],
+    "source": "Redis 官方技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "相較於內部依靠磁性旋轉碟片與機械讀寫臂運作的傳統硬碟 HDD，固態硬碟 SSD 之所以開機與讀取檔案速度極快，是因為它採用哪一種儲存媒介？",
+    "options": [
+      "光學雷射碟片",
+      "快閃記憶體晶片",
+      "高轉速磁帶捲",
+      "揮發性動態電容"
+    ],
+    "answer": 1,
+    "explanation": "固態硬碟使用非揮發性的 NAND 快閃記憶體晶片儲存資料，沒有機械馬達尋道延遲，隨機讀寫速度遠勝傳統機械硬碟。",
+    "optionExplanations": [
+      "CD、DVD 與藍光光碟採用的儲存介質，讀寫速度慢且主要用於一次性或冷備份儲存",
+      "NAND Flash 快閃記憶體，無機械移動部件且在斷電後仍能長期保存資料",
+      "磁帶機採用的線性備份儲存介質，僅適合循序歸檔大量歷史備份",
+      "DRAM 記憶體採用的原理，斷電後電容電荷流失即無法保存資料"
+    ],
+    "source": "ISO/IEC 國際資訊標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "為了表示幾乎涵蓋全世界所有語言文字、表情符號與標點符號，並成為現代網頁 HTML5 與 Python 3 預設採用的可變長度字元編碼標準是什麼？",
+    "options": [
+      "ASCII",
+      "Big5",
+      "UTF-8",
+      "EBCDIC"
+    ],
+    "answer": 2,
+    "explanation": "UTF-8 以 1 到 4 個位元組可變長度編碼所有 Unicode 字元，既完全相容英文 ASCII，又能完整支援繁體中文與全球文字。",
+    "optionExplanations": [
+      "早期僅使用 7 位元共 128 個編碼的美國標準資訊交換碼，無法直接表示繁體中文字元",
+      "過去台灣與港澳地區廣泛使用的雙位元組繁體中文編碼，無法涵蓋多國語言與新版表情符號",
+      "Unicode 最普遍的變長編碼標準，向下相容 ASCII 並成為現代網際網路主流編碼",
+      "IBM 早期大型主機系統專用的 8 位元字元編碼格式，現已極少用於現代網際網路"
+    ],
+    "source": "Unicode 聯盟官方技術標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 Linux 或 macOS 終端機視窗操作檔案系統時，想要列出目前所在目錄底下的所有檔案與子資料夾清單，應輸入哪一個指令？",
+    "options": [
+      "cd",
+      "pwd",
+      "mv",
+      "ls"
+    ],
+    "answer": 3,
+    "explanation": "ls 是 list 的縮寫，用來顯示目前工作目錄或指定路徑下的檔案與資料夾名稱，加上 -la 參數可查看隱藏檔與詳細權限。",
+    "optionExplanations": [
+      "Change Directory 的縮寫，用來切換目前的工作資料夾路徑",
+      "Print Working Directory 的縮寫，用來顯示目前所在資料夾的完整絕對路徑",
+      "Move 的縮寫，用來搬移檔案位置或為檔案與資料夾重新命名",
+      "List 的縮寫，用來條列並檢視指定目錄內含的檔案與子目錄列表"
+    ],
+    "source": "Linux man-pages 系統手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "電腦科學中常將每四個二進位位元合併簡寫為一位「十六進位」數字，該記數系統除了數字 0 到 9 之外，還會使用哪一組英文字母來表示 10 到 15？",
+    "options": [
+      "A 到 F",
+      "G 到 L",
+      "X 到 Z",
+      "H 到 M"
+    ],
+    "answer": 0,
+    "explanation": "十六進位以 16 為基數，前十個數值使用 0 到 9，數值 10 至 15 依序使用英文字母 A、B、C、D、E、F 表示。",
+    "optionExplanations": [
+      "十六進位系統標準字元，A 代表 10、B 代表 11，依序直到 F 代表 15",
+      "並非任何標準進位記數系統用來表示數值 10 到 15 的字母區間",
+      "常用作數學座標或未定代數變數符號，並不代表十六進位數值",
+      "不屬於十六進位標準字元集定義的數字表示符號"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在早期英文電腦系統廣泛使用的標準字元編碼 ASCII 中，最原始的標準定義是使用多少個位元來編碼 128 個英文字母、數字與控制字元？",
+    "options": [
+      "4 位元",
+      "7 位元",
+      "16 位元",
+      "32 位元"
+    ],
+    "answer": 1,
+    "explanation": "標準 ASCII 採用 7 個位元編碼，共可表示 2 的 7 次方等於 128 個字元，常存放在一個 8 位元組的空間中並將最高位留作同位檢查或擴充。",
+    "optionExplanations": [
+      "4 位元僅能表示 16 種狀態，無法容納所有英文字母大小寫與數字",
+      "標準 ASCII 規範的編碼位元數，正好提供 128 個字元與控制碼空間",
+      "常見於早期 UTF-16 雙位元組編碼基準，遠大於標準 ASCII 所需的位元數",
+      "UTF-32 固定長度編碼一個字元所需的空間，而非標準 ASCII"
+    ],
+    "source": "ISO/IEC 國際資訊標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在數位邏輯電路基本元件中，哪一種單輸入邏輯閘的功能是將輸入的數位訊號反轉，也就是輸入 1 時輸出 0、輸入 0 時輸出 1？",
+    "options": [
+      "OR 閘",
+      "XOR 閘",
+      "NOT 閘",
+      "NAND 閘"
+    ],
+    "answer": 2,
+    "explanation": "NOT 閘又稱為反相器 Inverter，只有一個輸入端與一個輸出端，輸出訊號永遠與輸入訊號邏輯相反。",
+    "optionExplanations": [
+      "或閘，具有兩個以上輸入端，只要有任一輸入為 1 輸出即為 1",
+      "互斥或閘，當兩個輸入訊號不相同時輸出 1、相同時輸出 0",
+      "反閘或稱反相器，將單一輸入的邏輯狀態 0 與 1 互相顛倒輸出",
+      "反及閘，相當於及閘之後再接一個反閘，只有輸入全為 1 時輸出 0"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在作業系統架構中，負責直接與電腦硬體裝置溝通、管理 CPU 排程、記憶體分配與系統呼叫的最底層核心軟體稱為什麼？",
+    "options": [
+      "殼層 Shell",
+      "BIOS 韌體",
+      "驅動介面 GUI",
+      "核心 Kernel"
+    ],
+    "answer": 3,
+    "explanation": "作業系統核心 Kernel 運行於最高權限模式，掌管行程排程、記憶體管理、裝置驅動與檔案系統資源分配。",
+    "optionExplanations": [
+      "包覆在核心外層提供使用者輸入指令與存取核心服務的命令列或圖形外殼介面",
+      "開機時主機板率先執行的基本輸入輸出韌體，負責硬體初始化與引導載入作業系統",
+      "Graphical User Interface 為圖形使用者介面，屬於使用者互動層而非系統資源核心",
+      "作業系統最內層的心臟程式，負責排程、記憶體與硬體資源控管"
+    ],
+    "source": "Linux man-pages 系統手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "主機板上電氣儲存於非揮發性唯讀記憶體晶片中、負責開機初期硬體自我檢測與引導載入作業系統的傳統韌體簡稱是什麼？",
+    "options": [
+      "BIOS",
+      "SRAM",
+      "ALU",
+      "PCIe"
+    ],
+    "answer": 0,
+    "explanation": "BIOS 為基本輸入輸出系統，在電源開啟後負責執行開機自我檢測 POST 並尋找開機磁區啟動作業系統，現代電腦已逐步演進為 UEFI。",
+    "optionExplanations": [
+      "Basic Input/Output System，儲存於主機板韌體晶片中負責開機初始化與引導載入系統",
+      "靜態隨機存取記憶體，常用於製作 CPU 內部高速快取但斷電後資料仍會消失",
+      "算術邏輯單元，是中央處理器內部實際執行加減法與邏輯運算的電路區塊",
+      "主機板上用來連接顯示卡與高速固態硬碟的序列擴充匯流排介面標準"
+    ],
+    "source": "UEFI／ACPI 官方技術規格"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "中央處理器內部設置了 L1、L2、L3 等級的高速「快取記憶體」，其最主要的功能是什麼？",
+    "options": [
+      "永久保存開機系統檔",
+      "大幅縮短處理器等待時間",
+      "加速顯示卡即時輸出",
+      "管理網路封包路由表"
+    ],
+    "answer": 1,
+    "explanation": "由於主記憶體 RAM 的速度遠慢於 CPU 運算時脈，高速 SRAM 快取用來暫存近期最常存取的指令與資料，減少處理器等待時間。",
+    "optionExplanations": [
+      "L1 到 L3 快取屬於揮發性靜態記憶體，關機後內容就會清空，不作永久儲存用",
+      "利用區域性原理預先保存高頻存取資料，大幅縮減 CPU 等待主記憶體讀取的瓶頸",
+      "螢幕顯示輸出主要由顯示卡 GPU 與視訊記憶體 VRAM 負責處理",
+      "網路封包路由與轉發由網卡與作業系統網路堆疊或路由器負責"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在作業系統多工概念中，「行程 Process」與「執行緒 Thread」最關鍵的記憶體資源差異為何？",
+    "options": [
+      "執行緒不可同時運行",
+      "行程必定只有單一核心",
+      "同行程執行緒共享記憶體",
+      "執行緒各自擁有獨立磁碟"
+    ],
+    "answer": 2,
+    "explanation": "作業系統會為每個行程分配獨立的虛擬記憶體空間，而同一個行程內部建立的多個執行緒則共享該行程的記憶體位址空間與全域資料。",
+    "optionExplanations": [
+      "在多核心處理器上，同一行程的多個執行緒可以真正同時於不同核心平行執行",
+      "一個行程只要包含多個執行緒，就能同時被排程到多個 CPU 核心上運行",
+      "Process 擁有獨立記憶體隔離空間，而同屬一個 Process 的 Thread 共享程式碼與堆積記憶體",
+      "磁碟與檔案系統屬於作業系統整體資源，並非每個執行緒各自獨立擁有一顆磁碟"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在雙輸入數位邏輯電路中，哪一種基本邏輯閘只有當兩個輸入端的訊號「完全不相同」時，輸出端才會是 1？",
+    "options": [
+      "OR 閘",
+      "NOR 閘",
+      "XNOR 閘",
+      "XOR 閘"
+    ],
+    "answer": 3,
+    "explanation": "XOR 閘即互斥或閘，當兩輸入為 0 與 1 或 1 與 0 時輸出為 1；若兩輸入同為 0 或同為 1 則輸出為 0，是二進位加法器與雜湊運算的核心元件。",
+    "optionExplanations": [
+      "當兩個輸入同時為 1 時輸出同樣為 1，無法區分兩個輸入是否相同",
+      "反或閘，只有當兩個輸入同時為 0 時輸出才為 1，其餘組合皆輸出 0",
+      "反互斥或閘，與題意相反，只有當兩個輸入訊號完全相同時才輸出 1",
+      "Exclusive OR 互斥或閘，專門偵測兩輸入邏輯狀態是否相異，不同才輸出 1"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在 Linux 作業系統使用 chmod 755 指令設定檔案權限時，八進位數字中的 7 代表該權限擁有者具備哪三項完整操作權限？",
+    "options": [
+      "讀取、寫入與執行",
+      "複製、貼上與刪除",
+      "建立、壓縮與分享",
+      "編譯、連結與除錯"
+    ],
+    "answer": 0,
+    "explanation": "Unix 檔案權限以三個位元代表 r 讀取=4、w 寫入=2、x 執行=1；三者相加 4+2+1=7 即代表具備完整讀寫執行權限。",
+    "optionExplanations": [
+      "對應權限位元 r=4、w=2、x=1 之總和 7，代表允許讀取、修改寫入與執行該檔案",
+      "這是圖形化檔案總管的日常操作名詞，並非 Unix POSIX 權限位元模型定義",
+      "屬於高階檔案工具操作行為，並非 chmod 三位元權限欄位的定義",
+      "屬於軟體建置工具鏈執行步驟，與作業系統檔案存取權限位元無關"
+    ],
+    "source": "Linux man-pages 系統手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "作業系統透過「虛擬記憶體」機制，讓應用程式能使用比實體 RAM 更大的連續位址空間，這個過程中主要將暫時不用的記憶體分頁交換存放至何處？",
+    "options": [
+      "CPU 暫存器",
+      "磁碟交換區",
+      "L1 快取空間",
+      "主機板韌體"
+    ],
+    "answer": 1,
+    "explanation": "當實體記憶體吃緊時，作業系統會把較少使用的記憶體分頁換出到硬碟或 SSD 上的 Swap 交換區或分頁檔中。",
+    "optionExplanations": [
+      "CPU 內部容量極小且最昂貴的運算暫存空間，不可能用來存放溢出的實體記憶體分頁",
+      "Hard Disk 或 SSD 上的 Swap 分割區或分頁檔，用來承接暫時換出的冷門記憶體分頁",
+      "L1 快取容量僅數十 KB 且速度極快，是用來緩衝 RAM 資料而非替換溢出空間",
+      "唯讀韌體容量極小且僅負責開機引導，不參與執行期間的記憶體分頁交換"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在現代多核心中央處理器與高階語言處理負整數運算時，電腦硬體底層普遍採用哪一種編碼表示法，使得加法與減法能共用同一套加法器電路且沒有正負零之分？",
+    "options": [
+      "原碼表示法",
+      "一補數法",
+      "二補數法",
+      "格雷碼法"
+    ],
+    "answer": 2,
+    "explanation": "二補數法將負數表示為正數所有位元反轉後加 1，優點是 0 只有唯一編碼，且正負數相加不需區分符號位即可直接用同一電路完成。",
+    "optionExplanations": [
+      "以最高位元當符號位其餘照原數值排列，會產生正零與負零兩種編碼且減法電路複雜",
+      "將正數逐位反轉來表示負數，依然存在正零與負零兩個不同二進位碼的問題",
+      "Two's Complement，現代電腦標準有號整數表示法，消除負零並統一加減法硬體電路",
+      "Gray Code 特性是相鄰數值僅有一位元改變，主要用於機械編碼器與卡諾圖而非加減運算"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "為了表示如 0.0000314 或極大天文數字等非整數實數，現代幾乎所有電腦處理器遵循哪一個國際標準浮點數格式來儲存符號位、指數與尾數？",
+    "options": [
+      "ASCII-8",
+      "UTF-32",
+      "POSIX-1",
+      "IEEE 754"
+    ],
+    "answer": 3,
+    "explanation": "IEEE 754 定義了單精度 32 位元 float 與雙精度 64 位元 double 浮點數的二進位記憶體佈局、四捨五入規則以及無限大與 NaN 特殊值。",
+    "optionExplanations": [
+      "字元編碼擴充概念，與小數實數的二進位浮點儲存格式無關",
+      "固定 32 位元寬度的 Unicode 字元編碼格式，並非數值運算標準",
+      "定義類 Unix 作業系統應用程式介面相容性的標準家族，並非浮點數格式",
+      "電機電子工程師學會制定的二進位浮點數算術標準，規範符號、指數與尾數編碼"
+    ],
+    "source": "ISO/IEC 國際資訊標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在 Linux 命令列中，想要將前一個指令的標準輸出結果直接當成下一個指令的標準輸入繼續過濾處理，例如搜尋特定行程，應該在兩個指令之間使用哪一個管線符號？",
+    "options": [
+      "直線符號 |",
+      "大於符號 >",
+      "及符號 &",
+      "分號 ;"
+    ],
+    "answer": 0,
+    "explanation": "管線符號 | 會把左側程式的標準輸出導向右側程式的標準輸入，實現多個小工具的串接組合。",
+    "optionExplanations": [
+      "Pipe 管線運算子，將前一個命令的標準輸出串流即時傳遞為後一個命令的標準輸入",
+      "輸出重導向符號，用來將指令執行結果寫入或覆寫到指定的檔案中",
+      "放在指令結尾表示將程式丟到背景非同步執行，或 && 代表前成功才執行後者",
+      "用來分隔寫在同一行的多個獨立指令，前後指令的輸入輸出彼此不會串接"
+    ],
+    "source": "Linux man-pages 系統手冊"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "當程式執行後從頭到尾處理 1000 筆資料需要經過 100 兆次極為單純的算術加法，卻完全不需要讀取網路或硬碟時，這種受到處理器運算能力限制的工作負載稱為什麼？",
+    "options": [
+      "記憶體洩漏型",
+      "CPU 密集型",
+      "I/O 密集型",
+      "網路延遲型"
+    ],
+    "answer": 1,
+    "explanation": "CPU 密集型任務的執行瓶頸主要在於中央處理器的算術與邏輯運算速度，增加執行緒數量超過核心數反而會因切換開銷變慢。",
+    "optionExplanations": [
+      "程式未正確釋放不再使用的動態記憶體導致資源耗盡的程式缺陷，非正常負載分類",
+      "CPU-bound，大量時間耗費在中央處理器運算而非等待磁碟或網路讀寫的負載類型",
+      "I/O-bound，程式大多數時間都在等待硬碟讀寫、資料庫回應或網路封包傳輸",
+      "效能主要受限於遠端封包往返傳輸延遲的網路溝通問題，屬於 I/O 等待範疇"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "早期電腦以 1024 位元組代表 1 KB 而硬碟廠商常以 1000 計算造成標示混淆，國際電工委員會 IEC 後來特別制定了哪一個單位符號來精確表示 1024 位元組？",
+    "options": [
+      "1 Kb",
+      "1 MB",
+      "1 KiB",
+      "1 KBps"
+    ],
+    "answer": 2,
+    "explanation": "IEC 規定以 KiB、MiB、GiB 等含字母 i 的二進位前綴精確代表 1024 的冪次方，而 KB、MB 則對應十進位 1000 的冪次方。",
+    "optionExplanations": [
+      "小寫 b 代表位元 bit，1 Kb 通常代表 1000 個位元而非 1024 個位元組",
+      "十進制前綴 Mega，通常用來表示百萬等級的位元組單位",
+      "Kibibyte 的官方標準縮寫，明確定義等於 2 的 10 次方即 1024 個位元組",
+      "用來衡量網路或資料傳輸速率的單位，代表每秒千位元組"
+    ],
+    "source": "ISO/IEC 國際資訊標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在多執行緒併發程式設計中，兩個執行緒各自鎖住對方下一步需要的資源並互不相讓，導致雙方永久卡死無法推進的現象稱為死結，下列哪一項「不屬於」死結成立的四個柯夫曼必要條件？",
+    "options": [
+      "互斥條件",
+      "循環等待",
+      "不可搶佔",
+      "先進先出"
+    ],
+    "answer": 3,
+    "explanation": "死結成立的四個柯夫曼必要條件為：互斥、持有並等待、不可搶佔以及循環等待；只要打破其中任何一項即可預防死結。",
+    "optionExplanations": [
+      "Mutual Exclusion，資源同一時間只能由單一執行緒獨佔使用，屬於死結四必要條件之一",
+      "Circular Wait，多個執行緒形成首尾相接的資源等待環路，屬於死結四必要條件之一",
+      "No Preemption，已取得的資源不能被外部強制剝奪，只能等待持有者主動釋放，屬必要條件",
+      "FIFO 是一種佇列或排程的處理順序策略，並非柯夫曼定義的死結成立四個必要條件"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "作業系統為了同時運行多個應用程式而把 CPU 時間切成微小片段輪流分配給不同行程，當切換執行下一個行程前必須保存舊行程暫存器狀態並載入新行程狀態，這個動作稱為什麼？",
+    "options": [
+      "上下文切換",
+      "中斷向量表",
+      "記憶體映射",
+      "分頁錯誤"
+    ],
+    "answer": 0,
+    "explanation": "上下文切換 Context Switch 會儲存當前行程的程式計數器與暫存器至行程控制區塊 PCB，並載入目標行程的執行環境。",
+    "optionExplanations": [
+      "Context Switch，作業系統在切換不同行程或執行緒使用 CPU 時保存與恢復執行環境的過程",
+      "記錄各種硬體與軟體中斷事件對應處理函式起始位址的查閱表",
+      "Memory Mapping，將檔案內容或裝置暫存器直接對應到行程虛擬記憶體位址空間的技術",
+      "Page Fault，當程式存取的虛擬記憶體分頁尚未載入實體 RAM 時觸發的核心處理事件"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "現代 64 位元處理器為了加速虛擬記憶體位址到實體 RAM 位址的轉換，避免每次存取都要重新走訪多層分頁表，會在記憶體管理單元內設置哪一種專用高速快取？",
+    "options": [
+      "指令預取器",
+      "轉譯後備緩衝區",
+      "分支預測器",
+      "直接記憶體存取"
+    ],
+    "answer": 1,
+    "explanation": "TLB 即轉譯後備緩衝區，專門快取近期使用過的虛擬頁碼與實體頁框對應關係，讓 MMU 能在單一週期內完成位址轉換。",
+    "optionExplanations": [
+      "CPU 前端負責提前從快取抓取後續機械指令的元件，不負責虛擬記憶體分頁表轉換",
+      "Translation Lookaside Buffer，專門快取虛擬與實體記憶體頁框映射結果的硬體快取",
+      "在管線處理器中預測條件跳躍指令走向以減少管線清空懲罰的電路單元",
+      "DMA，允許磁碟或網卡等周邊硬體繞過 CPU 直接讀寫主記憶體的資料傳輸機制"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "當兩個 CPU 核心各自擁有獨立的 L1 快取並同時頻繁修改同一個 64 位元組快取行內兩個「彼此完全無關的相鄰變數」，卻因硬體快取一致性協定不斷作廢彼此快取而造成效能驟降，這種現象稱為什麼？",
+    "options": [
+      "競爭危害",
+      "指令重排",
+      "偽共享",
+      "活鎖"
+    ],
+    "answer": 2,
+    "explanation": "偽共享 False Sharing 發生於不同核心修改同一快取行內的不同獨立變數時，因快取以整個 Cache Line 為同步單位，導致無謂的跨核心快取失效。",
+    "optionExplanations": [
+      "Race Condition，多個執行緒未同步地同時讀寫同一個共用變數導致非預期錯亂結果",
+      "Instruction Reordering，編譯器或處理器在維持單執行緒語意下調整指令執行順序的優化",
+      "False Sharing，不同核心修改位於同一快取行的不同獨立變數，觸發快取一致性反覆失效",
+      "Livelock，執行緒雖然沒有被阻塞但彼此不斷禮讓重試狀態，導致程式依舊無法向前推進"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在系統架構中，當高階語言將一串由多個位元組組成的 32 位元整數如 0x12345678 寫入記憶體時，x86 與常見 ARM 處理器預設將「最低有效位元組 0x78」放在最低記憶體位址的儲存方式稱為什麼？",
+    "options": [
+      "大端序",
+      "對齊填充",
+      "雙字節對調",
+      "小端序"
+    ],
+    "answer": 3,
+    "explanation": "位元組序分為大端序與小端序：x86-64 架構普遍採用小端序 Little-endian，把最低位元組存放在起始最低位址；網路協定標頭則慣用大端序。",
+    "optionExplanations": [
+      "Big-endian，將最高有效位元組存放在最低記憶體位址，常見於網路傳輸位元組序",
+      "Padding，編譯器為了滿足處理器記憶體位址對齊要求而在結構欄位間插入的空白位元組",
+      "資料位元組序轉換的一種操作動作，並非處理器記憶體儲存順序的標準名詞",
+      "Little-endian，將最低有效位元組存放在最低記憶體位址，為 x86 與多數現代桌面架構預設"
+    ],
+    "source": "ISO/IEC 國際資訊標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "為了提升帳號安全性，除了要求使用者輸入密碼之外，還必須再透過手機動態驗證碼或硬體金鑰進行第二道確認的防護機制簡稱為什麼？",
+    "options": [
+      "2FA",
+      "SSO",
+      "VPN",
+      "ACL"
+    ],
+    "answer": 0,
+    "explanation": "雙因素驗證 2FA 結合兩種不同類型的驗證憑據，例如「你知道的密碼」加上「你擁有的手機認證器」，大幅降低密碼外洩風險。",
+    "optionExplanations": [
+      "Two-Factor Authentication，雙因素驗證，透過密碼以外的第二種憑據保護帳號登入安全",
+      "Single Sign-On，單一登入機制，讓使用者只需登入一次即可存取多個互相關聯的系統",
+      "Virtual Private Network，虛擬私人網路，用來加密通訊通道並隱藏原始網路連線路徑",
+      "Access Control List，存取控制清單，用來定義哪些使用者或群組能讀取或修改系統資源"
+    ],
+    "source": "OWASP 網頁應用安全公開指南"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "駭客經常偽裝成銀行、電商平台或系統管理員寄發假冒電子郵件或簡訊，誘騙受害者點擊假網站輸入帳號密碼與信用卡號，這類社交工程攻擊稱為什麼？",
+    "options": [
+      "暴力破解",
+      "釣魚攻擊",
+      "阻斷服務",
+      "緩衝溢位"
+    ],
+    "answer": 1,
+    "explanation": "網路釣魚攻擊利用心理誘導與逼真偽冒網站騙取機敏憑證，屬於最常見的社交工程安全威脅之一。",
+    "optionExplanations": [
+      "利用自動化程式反覆窮舉嘗試大量密碼組合以猜中正確登入憑證的攻擊手法",
+      "Phishing，透過偽造信任機構訊息與假網站誘導受害者主動交出密碼或金融資料",
+      "透過大量垃圾流量或請求癱瘓目標伺服器正常服務可用性的網路攻擊",
+      "寫入超過記憶體緩衝區邊界的資料，藉此覆寫相鄰控制資料甚至劫持程式執行流程"
+    ],
+    "source": "OWASP 網頁應用安全公開指南"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "一種專門針對資料庫安全漏洞的常見網路攻擊，駭客透過在網頁登入或搜尋欄輸入惡意字串片段，藉此欺騙後端執行非預期的資料庫指令，這種攻擊簡稱為什麼？",
+    "options": [
+      "跨站腳本攻擊",
+      "跨站請求偽造",
+      "SQL 隱碼攻擊",
+      "分散式阻斷服務"
+    ],
+    "answer": 2,
+    "explanation": "SQL 資料隱碼攻擊發生於程式將使用者輸入直接拼接到 SQL 指令字串中而未做參數化查詢，導致攻擊者能竄改查詢邏輯或竊取資料。",
+    "optionExplanations": [
+      "Cross-Site Scripting 跨站腳本攻擊，在網頁中注入惡意 JavaScript 並於受害者瀏覽器執行",
+      "Cross-Site Request Forgery 跨站請求偽造，誘使已登入受害者在不知情下發送非預期請求",
+      "SQL 資料隱碼攻擊，利用未經安全過濾或參數化的輸入改變資料庫查詢語意",
+      "分散式阻斷服務攻擊，動員大量殭屍主機同時發送海量請求癱瘓目標網站"
+    ],
+    "source": "OWASP 網頁應用安全公開指南"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "目前廣泛應用於網站密碼儲存、區塊鏈與數位檔案完整性校驗，且每次固定輸出 256 位元不可逆摘要值的標準雜湊演算法名稱為何？",
+    "options": [
+      "AES-256",
+      "Base64",
+      "DES",
+      "SHA-256"
+    ],
+    "answer": 3,
+    "explanation": "SHA-256 屬於 SHA-2 家族的單向加密雜湊函式，任何長度的輸入都會計算出唯一固定 256 位元的摘要且無法反推還原原文。",
+    "optionExplanations": [
+      "採用 256 位元金鑰的進階對稱加密標準，屬於雙向可解密演算法而非單向雜湊函式",
+      "一種將二進位資料轉換成純 ASCII 文字方便傳輸的編碼格式，不具加密或單向雜湊特性",
+      "早期採 56 位元金鑰的對稱區塊加密標準，現因金鑰過短易遭破解而已被淘汰",
+      "Secure Hash Algorithm 256-bit，單向不可逆的加密雜湊演算法，固定產生 256 位元指紋"
+    ],
+    "source": "NIST 美國國家標準暨技術研究院公開標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "惡意軟體透過將受害者電腦或企業伺服器內的所有重要檔案高強度加密鎖死，並威脅受害者支付虛擬貨幣才提供解密金鑰的攻擊類型稱為什麼？",
+    "options": [
+      "勒索軟體",
+      "廣告軟體",
+      "邏輯炸彈",
+      "鍵盤側錄"
+    ],
+    "answer": 0,
+    "explanation": "勒索軟體 Ransomware 會迅速加密本機與網路共享磁碟機中的文件與備份，向受害者勒索贖金以換取解密金鑰。",
+    "optionExplanations": [
+      "Ransomware，透過加密檔案系統或鎖定裝置來向受害者勒索贖金的惡意軟體",
+      "Adware，在使用者裝置上不斷彈出未經授權廣告視窗以賺取曝光點擊收益的程式",
+      "潛伏於正常程式中並在特定日期或特定條件觸發後才執行破壞指令的惡意程式碼",
+      "Keylogger，秘密記錄使用者鍵盤按鍵輸入以竊取帳號密碼與敏感對話的監控軟體"
+    ],
+    "source": "OWASP 網頁應用安全公開指南"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在系統安全權限設計中，規定每一位使用者或應用程式只應獲得完成其工作任務所需的「最少必要權限」，這項經典資安原則稱為什麼？",
+    "options": [
+      "深度防禦原則",
+      "最小權限原則",
+      "零信任架構",
+      "完全公開原則"
+    ],
+    "answer": 1,
+    "explanation": "最小權限原則確保即使某個帳號或服務遭到入侵，攻擊者所能存取與破壞的系統範圍也能被壓縮至最低限度。",
+    "optionExplanations": [
+      "在系統各層面佈署多重獨立防護措施，即使單一防線失守仍有後續關卡攔截",
+      "Principle of Least Privilege，僅授予完成指定任務所需的最少權限，降低風險擴散",
+      "Zero Trust，強調無論請求來自內網或外網，預設一律不信任並必須持續驗證身分與授權",
+      "與安全性要求強調機密隔離的做法背道而馳，並非保護存取權限的設計原則"
+    ],
+    "source": "OWASP 網頁應用安全公開指南"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在現代對稱式加密通訊與硬碟檔案加密領域中，取代老舊 DES 並成為美國政府與全球業界標準的高效對稱加密演算法簡稱是什麼？",
+    "options": [
+      "MD5",
+      "HMAC",
+      "AES",
+      "ECDH"
+    ],
+    "answer": 2,
+    "explanation": "進階加密標準 AES 支援 128、192 與 256 位元金鑰，加密與解密使用同一把秘密金鑰，運算速度快且具備高度安全性。",
+    "optionExplanations": [
+      "早期 128 位元單向雜湊演算法，不具解密還原能力且已因碰撞弱點不建議用於資安驗證",
+      "基於雜湊函式與共享金鑰計算訊息驗證碼以確認完整性與來源的機制，非加解密演算法",
+      "Advanced Encryption Standard，現今全球最主流的對稱區塊加密標準演算法",
+      "橢圓曲線迪菲-赫爾曼演算法，主要用於在不安全通道上協商產生共享金鑰而非直接大量加密"
+    ],
+    "source": "NIST 美國國家標準暨技術研究院公開標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "當網頁瀏覽器造訪一個採用加密保護的網站時，是透過哪一種受作業系統與瀏覽器信任的第三方機構所簽發的數位憑證，來確認該網站確實屬於其宣稱的網域擁有者？",
+    "options": [
+      "ISP 業者",
+      "W3C 聯盟",
+      "ICANN 機構",
+      "憑證授權單位 CA"
+    ],
+    "answer": 3,
+    "explanation": "憑證授權單位 CA 負責驗證網站網域所有權並簽發 X.509 數位憑證，使瀏覽器得以信任網站公鑰並防止中間人假冒。",
+    "optionExplanations": [
+      "Internet Service Provider，提供用戶寬頻上網連線服務的電信網路業者，非憑證簽發信任根",
+      "World Wide Web Consortium，制定 HTML、CSS 等全球資訊網公開技術標準的組織",
+      "負責統籌管理全球頂層網域名稱系統與 IP 位址資源分配的非營利機構",
+      "Certificate Authority，驗證網域與身分後簽發受瀏覽器信任數位憑證的第三方機構"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "當眾多受感染的物聯網設備或個人電腦組成的殭屍網路，同時向同一家網站伺服器發送海量的無意義連線請求導致正常用戶無法連上網站，這種攻擊稱為什麼？",
+    "options": [
+      "DDoS 攻擊",
+      "中間人攻擊",
+      "彩虹表攻擊",
+      "撞庫攻擊"
+    ],
+    "answer": 0,
+    "explanation": "分散式阻斷服務攻擊 DDoS 利用大量分散來源的請求耗盡目標系統的頻寬、連線數或運算資源，使其對合法使用者癱瘓。",
+    "optionExplanations": [
+      "Distributed Denial of Service，透過龐大分散節點發動海量流量癱瘓目標服務的攻擊",
+      "攻擊者暗中攔截並可能竄改通訊雙方往返封包的竊聽劫持型攻擊",
+      "利用預先計算好的大型明文與雜湊值對照表來快速反查洩漏密碼雜湊的技術",
+      "Credential Stuffing，拿在某外洩網站竊得的帳號密碼清單直接批量嘗試登入其他網站"
+    ],
+    "source": "OWASP 網頁應用安全公開指南"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "跨站腳本攻擊 XSS 讓攻擊者得以將惡意 JavaScript 植入網站頁面並在其他使用者的瀏覽器內執行，開發者最根本的防禦做法是什麼？",
+    "options": [
+      "停用資料庫索引",
+      "嚴格跳脫輸出內容",
+      "關閉所有 HTTPS",
+      "密碼改以明文傳送"
+    ],
+    "answer": 1,
+    "explanation": "防範 XSS 的核心在於針對所有不可信的使用者輸入在輸出到 HTML、屬性或腳本上下文前進行適當編碼跳脫，或採用安全模板框架自動轉義。",
+    "optionExplanations": [
+      "資料庫索引僅影響 SQL 查詢效能，與防止瀏覽器執行惡意前端腳本完全無關",
+      "對使用者輸入進行情境式 HTML 實體編碼跳脫與內容安全政策限制，阻止瀏覽器將資料當程式執行",
+      "停用加密傳輸會讓所有連線暴露於中間人竄改風險中，反而使資安狀況更為惡化",
+      "明文傳輸密碼會直接導致登入憑證遭網路竊聽，與防止跨站腳本攻擊毫無關聯"
+    ],
+    "source": "OWASP 網頁應用安全公開指南"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "後端伺服器在將使用者密碼經過雜湊運算存入資料庫之前，必須為「每一位使用者單獨產生一組隨機字串」併入密碼一起雜湊，這組隨機字串在密碼學中稱為什麼？",
+    "options": [
+      "公開金鑰",
+      "訊息摘要",
+      "鹽值 Salt",
+      "向量 IV"
+    ],
+    "answer": 2,
+    "explanation": "為密碼加入每個帳號專屬的隨機鹽值後再雜湊，即使兩位使用者設定了相同的密碼，產生的雜湊結果也會完全不同，有效防禦彩虹表預先查表破解。",
+    "optionExplanations": [
+      "非對稱加密中可公開分享給他人的金鑰，用於加密訊息或驗證數位簽章",
+      "雜湊函式運算後所產出的固定長度輸出指紋字串本身",
+      "密碼學加鹽技術，在雜湊密碼前混入專屬隨機字串以瓦解預計算彩虹表攻擊",
+      "Initialization Vector，主要用於區塊加密模式如 CBC 中確保相同明文加密出不同密文"
+    ],
+    "source": "OWASP 網頁應用安全公開指南"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "一種利用使用者在 A 銀行網站已經登入且瀏覽器會自動攜帶身分 Cookie 的特性，誘騙使用者瀏覽惡意 B 網站並暗中向 A 銀行發送轉帳請求的攻擊簡稱為什麼？",
+    "options": [
+      "XSS",
+      "MITM",
+      "SSRF",
+      "CSRF"
+    ],
+    "answer": 3,
+    "explanation": "CSRF 跨站請求偽造利用瀏覽器自動附帶目標網站 Cookie 的機制發送非本意請求，可透過 CSRF Token 與設定 Cookie 的 SameSite 屬性防禦。",
+    "optionExplanations": [
+      "跨站腳本攻擊，目標是直接在目標網站網域內注入並執行惡意前端程式碼",
+      "Man-in-the-Middle 中間人攻擊，在網路傳輸路徑中攔截或竄改雙方封包",
+      "Server-Side Request Forgery 伺服器端請求偽造，誘騙後端伺服器主動向內網發送非預期請求",
+      "Cross-Site Request Forgery，跨站請求偽造，假借已登入瀏覽器會話暗中觸發受害網站操作"
+    ],
+    "source": "OWASP 網頁應用安全公開指南"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "當軟體開發商與資安界尚未察覺某個系統程式漏洞、而且官方也還沒有釋出任何修補程式時，駭客就已經搶先利用該漏洞發動攻擊，這種安全威脅稱為什麼？",
+    "options": [
+      "零日漏洞攻擊",
+      "供應鏈投毒",
+      "社交工程攻擊",
+      "後門植入攻擊"
+    ],
+    "answer": 0,
+    "explanation": "零日漏洞是指尚未被軟體廠商修補甚至尚未公開知悉的漏洞，廠商可用來防禦修補的時間只有零天。",
+    "optionExplanations": [
+      "Zero-Day Attack，針對尚未公開或尚未釋出官方安全修補程式之未知漏洞發動的攻擊",
+      "攻擊者滲透上游開源套件或軟體更新伺服器，在合法軟體發布鏈中植入惡意程式碼",
+      "利用人性弱點欺騙或誘導員工主動交出憑證或執行惡意檔案，無關軟體未修補漏洞",
+      "在系統內刻意預留繞過正常身分驗證的秘密入口，與漏洞是否公開與未修補無必然等同"
+    ],
+    "source": "OWASP 網頁應用安全公開指南"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "使用對稱加密與非對稱加密混合架構進行安全通訊時，「數位簽章」主要是使用寄件者的哪一把金鑰來進行簽署運算，以確保收件者能驗證訊息來源與未遭竄改？",
+    "options": [
+      "收件者的公開金鑰",
+      "寄件者的私密金鑰",
+      "寄件者的公開金鑰",
+      "收件者的私密金鑰"
+    ],
+    "answer": 1,
+    "explanation": "數位簽章先對訊息計算雜湊值，再用「寄件者自己的私密金鑰」加密簽署；任何人都可用「寄件者的公開金鑰」驗證簽章真偽，確認不可否認性。",
+    "optionExplanations": [
+      "用收件者公鑰加密是為了確保只有收件者能解密閱讀機密訊息，無法證明寄件者身分",
+      "寄件者以唯有自己持有的私鑰對訊息雜湊簽署，收件者就能用寄件者公鑰驗證真偽",
+      "公開金鑰是公開發佈的，用來驗證數位簽章是否合法，而非用來產生簽章",
+      "收件者私鑰僅用於解密寄給自己的密文，寄件者絕不可能持有收件者的私鑰"
+    ],
+    "source": "NIST 美國國家標準暨技術研究院公開標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "為了防止駭客透過 XSS 腳本利用 JavaScript 的 document.cookie 語法輕易偷走網站使用者的登入會話憑證，後端設定 Cookie 時應該加上哪一個安全旗標屬性？",
+    "options": [
+      "Max-Age",
+      "Domain",
+      "HttpOnly",
+      "Path"
+    ],
+    "answer": 2,
+    "explanation": "標記 HttpOnly 的 Cookie 只能隨 HTTP 請求傳送給伺服器，瀏覽器會禁止前端 JavaScript 讀取或修改該 Cookie，大幅減輕會話劫持風險。",
+    "optionExplanations": [
+      "用來設定 Cookie 從建立起算經過多少秒後自動過期失效的屬性",
+      "用來指定該 Cookie 可被傳送到哪一個網域與子網域的範圍屬性",
+      "限制瀏覽器僅透過 HTTP 請求傳遞該 Cookie，嚴格禁止前端 JavaScript 讀取存取",
+      "用來限定瀏覽器在請求網址包含指定路徑前綴時才附帶傳送該 Cookie"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在密碼學演算法分類中，對稱式加密如 AES 與非對稱式加密各有優缺點，為什麼實務上的安全傳輸協定不在整個通訊過程中全程直接使用非對稱加密來傳輸大量影音或網頁檔案？",
+    "options": [
+      "非對稱加密無法加密文字",
+      "非對稱加密密鑰只有一把",
+      "非對稱加密沒有公開標準",
+      "非對稱加密運算速度太慢"
+    ],
+    "answer": 3,
+    "explanation": "非對稱加密涉及大數指數或橢圓曲線運算，計算資源開銷比對稱加密高出數百至上千倍，因此實務皆先以非對稱交換出對稱對話金鑰，再用對稱加密傳大量資料。",
+    "optionExplanations": [
+      "所有資料在底層皆為位元組序列，非對稱加密理論上同樣能加密文字，只是效能差且有長度限制",
+      "非對稱加密正是因為擁有公鑰與私鑰一對兩把不同金鑰才稱為非對稱加密",
+      "RSA 與 ECC 等非對稱加密皆擁有極為成熟且廣泛部署的國際密碼學公開標準",
+      "非對稱加密涉及複雜大數運算，吞吐效能遠低於對稱加密，不適合直接加密海量傳輸資料"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "駭客在外部網站資料庫外洩事件取得大量使用者的電子郵件與密碼明文後，立即寫腳本拿這份外洩名單到其他銀行、電商與社群平台批量嘗試登入，這種攻擊手法稱為什麼？",
+    "options": [
+      "撞庫攻擊",
+      "旁路攻擊",
+      "降級攻擊",
+      "重放攻擊"
+    ],
+    "answer": 0,
+    "explanation": "撞庫攻擊利用許多人習慣在多個網站重複使用相同帳號與密碼的弱點，將一個平台外洩的憑證自動化批量試探其他網站。",
+    "optionExplanations": [
+      "Credential Stuffing，利用人們跨站重複使用相同密碼的習慣，拿外洩名單批量試登其他平台",
+      "Side-Channel Attack，透過分析硬體耗電量、電磁波或執行時間差異等物理旁路資訊推算密鑰",
+      "Downgrade Attack，誘騙通訊雙方放棄安全高版本協定而退回存在漏洞的舊版協定連線",
+      "Replay Attack，截獲先前合法傳送過的認證封包並在稍後原封不動重新發送以冒充身分"
+    ],
+    "source": "OWASP 網頁應用安全公開指南"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在瀏覽器資安防禦機制中，網站可以透過伺服器回應標頭設定哪一項政策，嚴格白名單規範網頁只允許從自己網域或指定可信網域載入執行 JavaScript 與圖片資源？",
+    "options": [
+      "CORS 標頭",
+      "CSP 標頭",
+      "HSTS 標頭",
+      "ETag 標頭"
+    ],
+    "answer": 1,
+    "explanation": "內容安全政策 CSP 透過 Content-Security-Policy 標頭限制頁面可執行的腳本與資源來源，並可封鎖危險的內聯腳本執行，是緩解 XSS 的重要防線。",
+    "optionExplanations": [
+      "Cross-Origin Resource Sharing，用來規範其他來源網頁是否被允許透過 JS 讀取本伺服器回應",
+      "Content Security Policy，內容安全政策，以白名單限制頁面允許載入與執行的腳本及資源來源",
+      "HTTP Strict Transport Security，強制瀏覽器在未來一段時間內只能透過安全 HTTPS 連線該網站",
+      "Entity Tag，用來驗證快取資源版本是否更動以節省頻寬的快取標籤標頭"
+    ],
+    "source": "MDN Web Docs 公開技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "現代安全連線協定設計重視「前向保密 PFS」特性，這項特性確保即使伺服器長期的私密金鑰在未來某一天不幸遭到竊取，攻擊者仍然無法對過去早已錄下的歷史加密封包進行解密，它是透過何種金鑰交換機制達成？",
+    "options": [
+      "靜態金鑰交換",
+      "單向雜湊校驗",
+      "短暫金鑰交換",
+      "雙重對稱加密"
+    ],
+    "answer": 2,
+    "explanation": "前向保密依賴每次連線皆即時產生並於連線結束後立即銷毀的短暫金鑰交換，例如 ECDHE，使過去每次對話的金鑰彼此獨立且無法由伺服器長期私鑰推算。",
+    "optionExplanations": [
+      "如早期直接用伺服器固定公私鑰加密 pre-master secret，一旦長期私鑰外洩即可解密過去所有錄音",
+      "雜湊只能驗證訊息完整性，無法在兩端間協商產生每次連線獨立的對稱加密會話金鑰",
+      "Ephemeral Key Exchange 如 ECDHE，每次連線隨機生成臨時金鑰並在會話結束後立即丟棄",
+      "重複兩次對稱加密若仍依賴長期靜態主金鑰派發，同樣不具備前向保密防護能力"
+    ],
+    "source": "IETF RFC 網際網路標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在系統安全的輸入驗證策略中，為何現代框架針對「使用者密碼」存入資料庫時，不建議使用快速雜湊演算法 SHA-256 直接計算，而應改用 bcrypt 或 Argon2 這類密碼雜湊函式？",
+    "options": [
+      "前者無法處理中文字",
+      "前者輸出長度太短",
+      "後者支援解密還原",
+      "後者刻意慢且耗記憶體"
+    ],
+    "answer": 3,
+    "explanation": "SHA-256 設計初衷是高速運算，每秒在現代 GPU 上可算數十億次；而 bcrypt 與 Argon2 可調整工作因子刻意拖慢計算並消耗記憶體，大幅增加暴力破解成本。",
+    "optionExplanations": [
+      "SHA-256 處理的是任意位元組資料，經過 UTF-8 編碼後完全支援任何語言文字與符號",
+      "SHA-256 的 256 位元摘要已足夠防止碰撞，問題不在輸出過短而在單次計算速度過快",
+      "bcrypt 與 Argon2 同樣屬於單向不可逆雜湊與金鑰衍生函式，絕不支援解密還原明文密碼",
+      "bcrypt 與 Argon2 設計有可調式時間與記憶體成本參數，刻意大幅降低 GPU 平行暴力窮舉速度"
+    ],
+    "source": "OWASP 網頁應用安全公開指南"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在區塊鏈與網頁認證架構中，一種用來在「不洩漏任何具體秘密數值或隱私內容」的前提下，就能向驗證方數學證明自己確實知道該秘密或滿足特定條件的密碼學協定稱為什麼？",
+    "options": [
+      "零知識證明",
+      "同態加密",
+      "差分隱私",
+      "秘密分享"
+    ],
+    "answer": 0,
+    "explanation": "零知識證明讓證明者能在完全不揭露秘密資訊本身的情況下，使驗證者以極高機率確信陳述為真。",
+    "optionExplanations": [
+      "Zero-Knowledge Proof，讓證明者無須揭露任何秘密本身即可證明自己掌握該秘密或陳述為真",
+      "Homomorphic Encryption，允許直接對加密後的密文進行運算，解密後等同於對明文做相同運算",
+      "Differential Privacy，在統計資料庫查詢結果中加入精確控制的隨機雜訊以保護個人隱私",
+      "Secret Sharing，將一把完整密鑰拆分成多份碎片分給不同人，需湊齊門檻份數才能重建原密鑰"
+    ],
+    "source": "NIST 美國國家標準暨技術研究院公開標準"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "針對允許後端伺服器依據使用者輸入的網址去主動抓取遠端資源或預覽圖的功能，若未封鎖內部網路位址，可能讓攻擊者藉此探測並存取防火牆內的雲端中繼資料或內網服務，這種漏洞簡稱為什麼？",
+    "options": [
+      "CSRF",
+      "SSRF",
+      "XXE",
+      "IDOR"
+    ],
+    "answer": 1,
+    "explanation": "SSRF 伺服器端請求偽造利用伺服器的網路權限代為向 127.0.0.1 或內網 IP 發送請求，常導致內部 API 暴露或雲端執行個體憑證外洩。",
+    "optionExplanations": [
+      "誘導已登入使用者的「瀏覽器」從用戶端向受害網站發出未經授權請求的跨站偽造攻擊",
+      "Server-Side Request Forgery，誘騙後端伺服器主動向非預期的內部或外部網路位址發送請求",
+      "XML External Entity 攻擊，利用解析器未停用外部實體引用讀取伺服器本機敏感檔案",
+      "Insecure Direct Object Reference，程式未檢查權限即直接依網址參數編號存取他人資料"
+    ],
+    "source": "OWASP 網頁應用安全公開指南"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在機器學習領域中，提供大量已經人工標記好「正確答案標籤」的圖片或資料讓模型學習分類與預測，這種訓練方式稱為什麼學習？",
+    "options": [
+      "非監督式學習",
+      "強化學習",
+      "監督式學習",
+      "遷移學習"
+    ],
+    "answer": 2,
+    "explanation": "監督式學習使用成對的輸入特徵與正確標準答案標籤進行訓練，模型透過比較預測值與真實標籤的誤差來調整內部參數。",
+    "optionExplanations": [
+      "Unsupervised Learning，在完全沒有標記答案的資料中讓模型自行發掘群集分群或潛在結構",
+      "Reinforcement Learning，讓代理程式在環境中透過嘗試錯誤與獎勵懲罰訊號學習最佳行動策略",
+      "Supervised Learning，利用帶有明確輸入與標準答案標籤的資料集來訓練分類或迴歸模型",
+      "Transfer Learning，將已在大型任務訓練好的預訓練模型知識遷移微調應用到相關新任務"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "相較於擅長依序處理複雜邏輯分支的中央處理器 CPU，大型人工智慧神經網路訓練特別依賴繪圖處理器 GPU，最核心的硬體優勢為何？",
+    "options": [
+      "單核心時脈高達十倍",
+      "直接連網讀取資料庫",
+      "內建較大機械式硬碟",
+      "數千核心高度平行運算"
+    ],
+    "answer": 3,
+    "explanation": "神經網路訓練的核心是大量的矩陣乘法與向量運算，GPU 擁有數千個小型運算核心，能同時平行計算巨量簡單數學矩陣。",
+    "optionExplanations": [
+      "實際上 GPU 的單核心運作時脈通常比高階桌面型 CPU 更低，強項並不在單核極致速度",
+      "網路通訊與資料庫存取主要由網卡與 CPU 系統匯流排控制，並非 GPU 運算核心優勢",
+      "GPU 內部不含機械式硬碟，而是配備高頻寬顯示記憶體 VRAM 與運算核心",
+      "GPU 具備數千個計算核心，專為高吞吐量的大規模矩陣乘法平行運算架構而設計"
+    ],
+    "source": "NVIDIA CUDA 官方技術架構文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "現代如 ChatGPT 等大型語言模型 LLM 在處理輸入的提示詞與生成文字時，並不是一個個字元獨立處理，而是將文字切分成代表字詞或詞根的最小計算單元，這種基本文字切分單元稱為什麼？",
+    "options": [
+      "Token",
+      "Pixel",
+      "Voxel",
+      "Node"
+    ],
+    "answer": 0,
+    "explanation": "大型語言模型會先透過分詞器 Tokenizer 將文字拆解成稱為 Token 的詞元序列再轉成向量編號處理，計費與上下文長度上限皆以 Token 計算。",
+    "optionExplanations": [
+      "詞元，大型語言模型透過分詞器將文字拆解成的最小語言片段或計算計量單位",
+      "像素，數位點陣影像中最基本的單一彩色顯示點單位",
+      "體素，三維電腦圖學與立體空間網格中對應二維像素的三維體積單元",
+      "節點，常見於圖形結構、樹狀結構或分散式網路架構中的單一運算成員"
+    ],
+    "source": "OpenAI／深度學習基礎公開教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在現代軟體部署與雲端開發中，哪一種輕量級開源工具能將應用程式連同其所需的函式庫與設定檔打包成獨立標準的「容器」，確保在開發者筆電與正式伺服器上執行環境完全一致？",
+    "options": [
+      "Kubernetes",
+      "Docker",
+      "Terraform",
+      "Jenkins"
+    ],
+    "answer": 1,
+    "explanation": "Docker 利用作業系統層虛擬化技術將應用程式與相依環境打包成標準映像檔與隔離容器，徹底解決「在我電腦上明明可以跑」的環境差異問題。",
+    "optionExplanations": [
+      "簡稱 K8s，主要負責在多台主機叢集上自動化調度、擴展與管理大量容器的容器編排平台",
+      "最普及的容器化平台工具，將應用程式與相依套件打包為可攜式隔離容器執行",
+      "基礎設施即程式碼 IaC 工具，用來以宣告式設定檔自動化建立雲端伺服器與網路資源",
+      "老牌的開源持續整合自動化伺服器，負責依排程或提交觸發建置測試與部署流程"
+    ],
+    "source": "Docker 官方技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "訓練人工智慧模型時，如果模型在訓練資料集上表現出幾乎滿分的超高準確率，但一拿到從未見過的新測試資料時表現卻一落千丈，這種「死背題庫卻不會舉一反三」的現象稱為什麼？",
+    "options": [
+      "梯度消失",
+      "欠擬合",
+      "過擬合",
+      "模型蒸餾"
+    ],
+    "answer": 2,
+    "explanation": "過擬合 Overfitting 指模型過度記憶訓練資料中的細節與隨機雜訊，導致對未見過的新資料失去泛化預測能力。",
+    "optionExplanations": [
+      "深度神經網路反向傳播時，梯度層層相乘後趨近於零導致淺層權重幾乎無法更新的問題",
+      "Underfitting，模型過於簡單或訓練不足，連訓練資料本身的規律都無法有效學起來",
+      "Overfitting，模型過度貼合訓練集雜訊與特例，在真實未見測試資料上泛化表現大幅下滑",
+      "Model Distillation，將大型教師模型的知識壓縮訓練轉移至小型輕量學生模型的技術"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "軟體工程自動化開發流程中的「CI/CD」縮寫，其中前面兩個字母 CI 代表透過自動化測試與建置來頻繁合併程式碼並盡早發現整合錯誤的什麼實務？",
+    "options": [
+      "雲端基礎設施",
+      "容器隔離部署",
+      "程式碼審查",
+      "持續整合"
+    ],
+    "answer": 3,
+    "explanation": "CI 即 Continuous Integration 持續整合，開發者頻繁將程式碼變更合併回主幹，每次提交都會自動觸發建置與單元測試驗證；CD 則代表持續交付或持續部署。",
+    "optionExplanations": [
+      "Cloud Infrastructure，指雲端運算提供的虛擬機、儲存與網路硬體資源底座，非 CI 縮寫",
+      "指使用 Docker 等工具進行環境隔離部署的操作，並非 CI 所代表的軟體工程名詞",
+      "Code Review，由團隊人類工程師或輔助工具檢查程式碼品質與邏輯的設計審查活動",
+      "Continuous Integration，開發者頻繁整合程式碼並自動觸發建置與測試的軟體工程實踐"
+    ],
+    "source": "GitHub 官方文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "在 AI 影像辨識與電腦視覺任務中，下列哪一種專門設計含有捲積核濾波器與池化層的深層神經網路架構，能有效擷取圖片的邊緣、紋理與物體空間特徵？",
+    "options": [
+      "捲積神經網路 CNN",
+      "循環神經網路 RNN",
+      "決策樹隨機森林",
+      "支援向量機 SVM"
+    ],
+    "answer": 0,
+    "explanation": "捲積神經網路 CNN 透過局部感受野與權重共享的捲積運算保留影像空間結構，大幅減少參數量並成為視覺辨識的核心架構。",
+    "optionExplanations": [
+      "Convolutional Neural Network，透過捲積層與池化層萃取二維空間特徵的電腦視覺主流架構",
+      "Recurrent Neural Network，具有記憶隱藏狀態並按時間序列逐步處理輸入，傳統多用於文字或時序資料",
+      "由多棵決策樹組合而成的傳統集成機器學習演算法，主要擅長表格結構化數據預測",
+      "尋找最大邊界超平面進行分類的傳統監督式學習模型，並不具備神經網路捲積濾波架構"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "下圍棋的知名人工智慧程式 AlphaGo 在沒有人類完整手把手標註最佳棋步的情況下，透過自己跟自己反覆對弈並根據輸贏結果調整策略越變越強，這種學習範式稱為什麼？",
+    "options": [
+      "聚類分析",
+      "強化學習",
+      "線性迴歸",
+      "特徵降維"
+    ],
+    "answer": 1,
+    "explanation": "強化學習 Reinforcement Learning 透過讓代理程式與環境互動，依據行動獲得的獎勵或懲罰訊號來最大化長期累積報酬。",
+    "optionExplanations": [
+      "Clustering，屬於非監督式學習，依據資料相似度將無標籤樣本分組成數個群集",
+      "Reinforcement Learning，代理程式在環境中透過不斷試錯與輸贏獎勵訊號優化決策策略",
+      "使用一條線性方程式擬合輸入特徵與連續數值目標之間的監督式統計迴歸方法",
+      "如主成分分析 PCA，將高維度資料壓縮投影至低維空間以去除冗餘特徵的技術"
+    ],
+    "source": "DeepMind／深度學習基礎公開教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "簡單",
+    "question": "大型語言模型有時會以極為自信且流暢的語氣，編造出完全違背現實事實或不存在的論文引用與歷史事件，這種現象在 AI 領域通常稱為什麼？",
+    "options": [
+      "模型微調",
+      "量化壓縮",
+      "模型幻覺",
+      "資料增強"
+    ],
+    "answer": 2,
+    "explanation": "由於語言模型本質是依據機率預測下一個最順暢的詞元，當缺乏正確知識或受到提示誘導時，可能生成看似合理但實為虛構的內容，稱為幻覺。",
+    "optionExplanations": [
+      "Fine-tuning，在已訓練完成的基礎模型上使用特定領域小規模資料集進一步訓練調整權重",
+      "Quantization，將模型參數從 32 位元浮點數降低精度為 8 位元或 4 位元整數以減少記憶體佔用",
+      "Hallucination，生成式 AI 模型產生語氣自信流暢但事實錯誤或憑空捏造內容的現象",
+      "Data Augmentation，對訓練圖片進行旋轉裁切或文字改寫來人工擴充訓練資料多樣性"
+    ],
+    "source": "OpenAI／深度學習基礎公開教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "當需要把一個「完全相同的應用程式」和相依系統打包隔離運行時，相較於每個實例都必須各自包含完整客座作業系統的傳統「虛擬機器 VM」，「容器 Container」為何啟動速度更快且佔用資源更少？",
+    "options": [
+      "容器不需任何記憶體",
+      "容器直接跳過 CPU",
+      "容器改用純文字編譯",
+      "容器共享宿主機核心"
+    ],
+    "answer": 3,
+    "explanation": "虛擬機器透過 Hypervisor 模擬硬體並為每個實例啟動獨立作業系統核心；容器則透過 Linux Namespace 與 cgroups 直接共享宿主機的 OS 核心，免去重複啟動作業系統的開銷。",
+    "optionExplanations": [
+      "容器內運行的應用程式行程依然需要向作業系統配置並使用實體記憶體空間",
+      "容器內部的程式指令同樣是在宿主機的實體 CPU 上執行，不可能跳過處理器",
+      "容器打包的是已編譯好的二進位程式與檔案系統層，並非單純因為文字編譯而變輕量",
+      "容器與宿主機共用同一個作業系統核心 Kernel，僅在行程與檔案系統層級隔離，免除啟動多套 OS"
+    ],
+    "source": "Docker 官方技術文件"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "訓練神經網路時，演算法透過計算損失函數相對於各層權重的偏導數，並沿著誤差下降最快的反方向一步步更新參數以尋找最低誤差點，這個最佳化演算法稱為什麼？",
+    "options": [
+      "梯度下降法",
+      "動態規劃法",
+      "模擬退火法",
+      "K 平均分群法"
+    ],
+    "answer": 0,
+    "explanation": "梯度下降法利用微積分梯度方向代表函數上升最快方向的特性，往負梯度方向按學習率更新神經網路權重，藉此最小化損失函數。",
+    "optionExplanations": [
+      "Gradient Descent，沿著損失函數梯度的反方向逐步更新模型權重參數以最小化預測誤差",
+      "將複雜最佳化問題拆解為重疊子問題並儲存表格求解的傳統離散演算法設計方法",
+      "借鑑金屬冷卻退火物理現象、在早期允許一定機率跳出局部極值的隨機啟發式搜尋法",
+      "K-Means，一種依據歐氏距離反覆更新群心以將資料分群的非監督式機器學習演算法"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在神經網路結構中，如果在各層神經元輸出後完全不加入 ReLU 或 Sigmoid 等「非線性激活函數」，那麼不論把神經網路疊加到幾百層，整個模型在數學本質上都會退化成什麼？",
+    "options": [
+      "無窮遞迴迴圈",
+      "單層線性變換",
+      "高階多項式曲線",
+      "隨機雜訊產生器"
+    ],
+    "answer": 1,
+    "explanation": "線性矩陣乘法的連續組合依舊只是一個線性矩陣乘法；只有加入非線性激活函數，深度神經網路才能逼近複雜的非線性函數。",
+    "optionExplanations": [
+      "前向傳播屬於有向無環計算圖，缺乏非線性函數並不會導致執行陷入無窮迴圈",
+      "多層線性矩陣相乘仍等價於單一個線性矩陣運算，使深層結構失去表達複雜非線性關係的能力",
+      "線性運算的線性組合次數永遠只是一次線性函數，無法自動形成高階曲線",
+      "未經激活函數的線性網路仍能做出確定性的線性迴歸輸出，並非無意義隨機雜訊"
+    ],
+    "source": "DeepMind／深度學習基礎公開教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "推動當代生成式大型語言模型 GPT 與 Gemini 等技術大爆發的 2017 年經典神經網路架構名稱為何，其拋棄傳統序列循環結構並全面採用平行化處理？",
+    "options": [
+      "Autoencoder",
+      "Perceptron",
+      "Transformer",
+      "LSTM"
+    ],
+    "answer": 2,
+    "explanation": "Google 研究團隊於 2017 年發表《Attention Is All You Need》提出 Transformer 架構，透過自注意力機制實現長距離語意依賴捕捉與大規模平行訓練。",
+    "optionExplanations": [
+      "自編碼器，由編碼器與解碼器組成，主要用來進行非監督式資料壓縮與去噪重建",
+      "感知器，1957 年提出的最早期單層線性二元分類人工神經元模型",
+      "2017 年發表的顛覆性神經網路架構，捨棄循環依賴並以自注意力機制成為當代大模型基礎",
+      "長短期記憶網路，為改善傳統 RNN 梯度消失問題而加入閘控機制的循環序列模型"
+    ],
+    "source": "OpenAI／深度學習基礎公開教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "為了讓大型語言模型能夠回答訓練截止日期之後的最新企業內部文件內容，同時降低模型憑空捏造幻覺的機率，業界常在生成回答前先從向量資料庫檢索相關段落並附在提示詞中，這套架構簡稱為什麼？",
+    "options": [
+      "RLHF",
+      "LoRA",
+      "MoE",
+      "RAG"
+    ],
+    "answer": 3,
+    "explanation": "檢索增強生成 RAG 結合外部知識庫檢索與語言模型生成能力，不需重新訓練模型權重即可提供即時且有依據的參考回答。",
+    "optionExplanations": [
+      "Reinforcement Learning from Human Feedback，利用人類偏好回饋微調對齊語言模型回答風格",
+      "Low-Rank Adaptation，僅微調少量低秩矩陣參數以大幅節省模型微調記憶體的技術",
+      "Mixture of Experts，將大型模型內部切分為多個專家子網路，推論時只啟用部分專家處理",
+      "Retrieval-Augmented Generation，先檢索外部向量知識庫相關文件再交由語言模型參考生成回答"
+    ],
+    "source": "OpenAI／深度學習基礎公開教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在資料科學與文字語意搜尋領域，系統會透過模型將一段文字、圖片或聲音轉換成一串固定維度且具備語意相似性幾何關係的實數陣列，這個數值表示形式稱為什麼？",
+    "options": [
+      "向量嵌入",
+      "獨熱編碼",
+      "二進位遮罩",
+      "詞頻統計表"
+    ],
+    "answer": 0,
+    "explanation": "向量嵌入 Embedding 將離散物件映射到連續的多維向量空間中，語意相近的詞句在空間中的距離與餘弦相似度會非常接近。",
+    "optionExplanations": [
+      "Embedding，將文字或影像轉換為連續高維實數向量，使語意相近概念在向量空間中彼此靠近",
+      "One-Hot Encoding，僅在對應類別位置標記 1 其餘皆 0，向量維度龐大且無法表達詞義相似度",
+      "通常用於圖形處理或注意力機制中遮蔽特定位置使計算無效的 0 與 1 矩陣",
+      "僅單純統計詞彙出現次數或權重如 Bag-of-Words，缺乏深層上下文語意空間映射"
+    ],
+    "source": "OpenAI／深度學習基礎公開教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "調整大型語言模型生成文字的 API 參數時，哪一個數值參數用來控制模型採樣下一個詞元的機率分布隨機性，設為接近 0 時輸出最為穩定保守，調高時回答會更具創意與多樣性？",
+    "options": [
+      "Context Window",
+      "Temperature",
+      "Batch Size",
+      "Epoch"
+    ],
+    "answer": 1,
+    "explanation": "溫度參數 Temperature 會縮放 Softmax 層前的 logits 分布：溫度越低高機率詞元優勢越集中，回答越確定；溫度越高則低機率詞元有較多機會被選中。",
+    "optionExplanations": [
+      "模型單次推理所能容納與處理的最大輸入加輸出詞元總長度上限",
+      "溫度參數，用來調節文字生成時詞元機率分布的平滑程度與輸出隨機創意度",
+      "在神經網路訓練過程中，單一次參數更新迭代所同時輸入處理的樣本數量",
+      "神經網路完整看過並訓練過整個訓練資料集一遍的訓練週期單位"
+    ],
+    "source": "OpenAI／深度學習基礎公開教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在評估一個醫療篩檢分類模型時，如果資料集中「99% 都是健康人、只有 1% 是患者」，一個偷懶把所有人全部猜成健康的假模型準確率也會高達 99%，因此實務上必須改用同時考量精確率與召回率的哪一項綜合指標？",
+    "options": [
+      "均方誤差 MSE",
+      "決定係數 R²",
+      "F1 分數",
+      "學習率 LR"
+    ],
+    "answer": 2,
+    "explanation": "F1 分數是精確率 Precision 與召回率 Recall 的調和平均數，對於極度不平衡的分類資料集，只有兩者同時表現良好才能得到高 F1 分數。",
+    "optionExplanations": [
+      "Mean Squared Error，用來衡量預測值與真實連續數值誤差平方平均的迴歸任務指標",
+      "解釋變異比例，用來評估連續數值迴歸模型擬合資料趨勢優劣的統計指標",
+      "精確率與召回率的調和平均數，特別適合類別分布極不平衡的分類模型效果評估",
+      "Learning Rate，控制梯度下降每次更新權重步幅大小的訓練超參數，非評估指標"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "普通",
+    "question": "在處理非監督式分群任務時，哪一種演算法會事先指定要分成 K 個群集，並不斷反覆進行「將資料點歸入最近中心點」與「重新計算各群集平均值為新中心」兩步驟直到收斂？",
+    "options": [
+      "邏輯斯迴歸",
+      "梯度提升樹",
+      "主成分分析",
+      "K-Means"
+    ],
+    "answer": 3,
+    "explanation": "K-Means 分群演算法旨在最小化每個群集內部資料點到該群質心的距離平方和，是資料探勘與顧客分群最經典的非監督學習演算法。",
+    "optionExplanations": [
+      "一種用於解決二元分類問題的監督式線性分類模型，需要預先提供標記答案",
+      "如 XGBoost，透過逐棵建立決策樹修正殘差的強大監督式集成學習演算法",
+      "PCA，用於將高維度資料線性投影降至較低維度的特徵降維技術，並非指定 K 群中心聚類法",
+      "經典非監督分群演算法，反覆分配資料至最近質心並更新質心位置直到群集結果穩定"
+    ],
+    "source": "ACM／計算機科學基礎架構與演算法教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在神經網路反向傳播演算法中，為了在不必重新推導計算式的情況下，高效計算龐大計算圖中任意損失函數對數十億個參數的梯度，演算法在微積分上本質是反覆套用哪一條規則？",
+    "options": [
+      "微積分連鎖律",
+      "羅必達法則",
+      "貝氏定理",
+      "高斯消去法"
+    ],
+    "answer": 0,
+    "explanation": "神經網路是一連串複合函數的層層嵌套，反向傳播由輸出層向輸入層逐層相乘偏導數以重用中間梯度，數學核心正是多變數微積分的連鎖律。",
+    "optionExplanations": [
+      "Chain Rule，使神經網路得以從輸出端將誤差梯度逐層往回傳遞並拆解相乘計算的數學基礎",
+      "用來計算 0 除以 0 或無窮大除以無窮大等不定型極限值的微積分求極限技巧",
+      "用來根據先驗機率與新觀察證據更新條件機率的機率統計定理",
+      "透過基本列運算逐步消元求解線性聯立方程組的線性代數演算法"
+    ],
+    "source": "DeepMind／深度學習基礎公開教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在標準 Transformer 架構中，為了讓每一個詞元都能計算它與同一句話裡「所有其他詞元」之間的關聯權重，自注意力機制依賴每個詞向量線性投影產生的哪三個關鍵向量？",
+    "options": [
+      "輸入、輸出、隱藏",
+      "查詢、鍵、值",
+      "權重、偏差、梯度",
+      "編碼、解碼、壓縮"
+    ],
+    "answer": 1,
+    "explanation": "自注意力機制將輸入向量轉換為 Query 查詢、Key 鍵與 Value 值三組向量，先計算 Query 與各 Key 的點積相似度並歸一化為權重，再對 Value 加權求和。",
+    "optionExplanations": [
+      "用於描述傳統循環神經網路 RNN 在每個時間步運作時的狀態名稱，非注意力機制三向量",
+      "Query、Key、Value，透過計算查詢與鍵的相似度權重再對值向量進行加權總和",
+      "神經網路參數與訓練最佳化過程中的常見通用名詞，非自注意力投影三向量名稱",
+      "描述自編碼器或一般通訊編解碼階段的概念詞彙，並非自注意力公式中的三個核心向量"
+    ],
+    "source": "OpenAI／深度學習基礎公開教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在標準 Transformer 的「縮放點積自注意力」計算架構中，當輸入序列的詞元長度為 n 時，由於每個詞元都必須兩兩互相計算注意力分數矩陣，其計算時間與記憶體複雜度會呈現何種成長級數？",
+    "options": [
+      "O(log n)",
+      "O(n)",
+      "O(n²)",
+      "O(2ⁿ)"
+    ],
+    "answer": 2,
+    "explanation": "長度為 n 的序列建立 n 乘 n 的注意力矩陣需要計算每對詞元間的關聯分數，因此時間與空間複雜度皆為 O(n²)，這也是長上下文推論成本高昂的主因。",
+    "optionExplanations": [
+      "僅見於樹高或對半搜尋，標準自注意力必須兩兩交互比對所有詞元，不可能只達對數級",
+      "線性複雜度是目前各種稀疏注意力或狀態空間模型致力追求的改善目標，非標準全注意力複雜度",
+      "標準自注意力需生成並儲存 n 乘 n 規模的注意力權重矩陣，隨序列長度呈平方成長",
+      "指數級成長過於誇張，注意力機制是兩兩矩陣乘法而非窮舉所有子集合"
+    ],
+    "source": "OpenAI／深度學習基礎公開教材"
+  },
+  {
+    "category": "電腦程式",
+    "difficulty": "困難",
+    "question": "在分散式系統微服務部署架構如 Kubernetes 中，能夠在同一個叢集工作節點內共同調度、共享同一個網路命名空間 IP 位址與儲存卷的「最小可部署計算單元」稱為什麼？",
+    "options": [
+      "Node",
+      "Cluster",
+      "Ingress",
+      "Pod"
+    ],
+    "answer": 3,
+    "explanation": "在 Kubernetes 中，最小調度單位不是單一容器而是 Pod；一個 Pod 可封裝一個或多個緊密協作的容器，它們共享同一個 IP 與 localhost 通訊。",
+    "optionExplanations": [
+      "Kubernetes 叢集中實際運行工作負載的實體主機或虛擬機器運算節點",
+      "由控制平面與多個工作節點共同組成的整個 Kubernetes 叢集系統總稱",
+      "管理從叢集外部進入內部服務的 HTTP 與 HTTPS 流量路由規則的 API 物件",
+      "Kubernetes 最小部署與調度單元，可容納一或多個共享網路與儲存的緊密關聯容器"
+    ],
+    "source": "Kubernetes 官方技術文件"
   },
   {
     "category": "娛樂",

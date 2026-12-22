@@ -20,7 +20,7 @@
   const SPEED_PENALTY_PER_SEC = 10;
   const STREAK_THRESHOLD = 3;
   const STREAK_BONUS = 50;
-  const LEADERBOARD_KEY = "quiz_king_leaderboard_v1";
+  const LEADERBOARD_KEY = "quiz_king_leaderboard_v2";
   const GUEST_SEQ_KEY = "quiz_king_guest_seq_v1";
   const SESSION_GUEST_KEY = "quiz_king_session_guest_v1";
   const SEEN_QUESTIONS_KEY = "quiz_king_seen_questions_v1";
@@ -35,8 +35,17 @@
   const MAX_LEADERBOARD = 10;
   const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
-  const APP_VERSION = "2026-12-22-l";
+  const APP_VERSION = "2026-12-22-m";
   const CHANGELOG_ENTRIES = [
+    {
+      version: "2026-12-22-m",
+      date: "2026/12/22",
+      title: "新賽季榜單啟用：重置本機試玩舊榜 ＋ 上限調為 2,900 分",
+      items: [
+        "配合全新 15 秒公平計分規則，本機試玩排行榜已切入新賽季重新累計（已登入帳號與記住的暱稱不受影響）。",
+        "將單局最高分數上限由 3,400 分調整為新制理論滿分 2,900 分。"
+      ]
+    },
     {
       version: "2026-12-22-l",
       date: "2026/12/22",
@@ -620,7 +629,7 @@
     const payload = {
       user_id: session.user.id,
       player_name: uploadName,
-      score: Math.max(0, Math.min(3400, Math.round(Number(entry.score) || 0))),
+      score: Math.max(0, Math.min(2900, Math.round(Number(entry.score) || 0))),
       category: entry.category || "綜合",
       difficulty: entry.difficulty || "普通"
     };

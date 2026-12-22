@@ -30,13 +30,24 @@
   const ACCOUNT_NAMES_KEY = "quiz_king_account_names_v1";
   const FEEDBACK_STORAGE_KEY = "quiz_king_feedback_v1";
   const FEEDBACK_COOLDOWN_MS = 10000;
+  const PRESENCE_SID_KEY = "quiz_king_presence_sid_v1";
+  const PRESENCE_INTERVAL_MS = 25000;
   const SUPABASE_URL = "https://uwixdqmzvwghllccmnjl.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1EFu8LrWP0aAvZQpkI7dGg_rUHXVXPx";
   const MAX_LEADERBOARD = 10;
   const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
-  const APP_VERSION = "2026-12-22-o";
+  const APP_VERSION = "2026-12-23-a";
   const CHANGELOG_ENTRIES = [
+    {
+      version: "2026-12-23-a",
+      date: "2026/12/23",
+      title: "新增「忘記密碼」重設信功能 ＋ 開發者即時監控支援",
+      items: [
+        "首頁與結算頁登入表單新增「🔑 忘記密碼」按鈕，可透過信箱連結安全重設新密碼。",
+        "支援即時在線狀態與題庫答錯率統計（配合獨立開發者頁面與 Cloudflare 城市級別偵測，不存精確座標或原始 IP）。"
+      ]
+    },
     {
       version: "2026-12-22-o",
       date: "2026/12/22",
@@ -132,6 +143,13 @@
     homeScreen: document.getElementById("home-screen"),
     quizScreen: document.getElementById("quiz-screen"),
     resultScreen: document.getElementById("result-screen"),
+    passwordRecoveryBox: document.getElementById("password-recovery-box"),
+    recoveryForm: document.getElementById("recovery-form"),
+    recoveryPassword: document.getElementById("recovery-password"),
+    recoveryPasswordConfirm: document.getElementById("recovery-password-confirm"),
+    recoverySubmitBtn: document.getElementById("recovery-submit-btn"),
+    recoveryCancelBtn: document.getElementById("recovery-cancel-btn"),
+    recoveryMessage: document.getElementById("recovery-message"),
     changelogToggleBtn: document.getElementById("changelog-toggle-btn"),
     changelogNewBadge: document.getElementById("changelog-new-badge"),
     changelogLatestText: document.getElementById("changelog-latest-text"),
@@ -146,6 +164,7 @@
     authPassword: document.getElementById("auth-password"),
     authLoginBtn: document.getElementById("auth-login-btn"),
     authSignupBtn: document.getElementById("auth-signup-btn"),
+    authForgotBtn: document.getElementById("auth-forgot-btn"),
     authCancelBtn: document.getElementById("auth-cancel-btn"),
     authMessage: document.getElementById("auth-message"),
     startForm: document.getElementById("start-form"),
@@ -218,6 +237,7 @@
     resultAuthPassword: document.getElementById("result-auth-password"),
     resultAuthLoginBtn: document.getElementById("result-auth-login-btn"),
     resultAuthSignupBtn: document.getElementById("result-auth-signup-btn"),
+    resultAuthForgotBtn: document.getElementById("result-auth-forgot-btn"),
     resultAuthCancelBtn: document.getElementById("result-auth-cancel-btn"),
     resultAuthMessage: document.getElementById("result-auth-message"),
     resultLeaderboardTitle: document.getElementById("result-leaderboard-title"),
@@ -248,6 +268,168 @@
   let authSessionFallback = null;
   let accountNamesFallback = {};
   let hasUserEditedPlayerName = false;
+  let presenceSessionIdFallback = "";
+  let presenceMeta = { country: "", region: "", city: "", device: detectLocalDeviceType() };
+  let presenceMetaLoaded = false;
+  let presenceTableMissing = false;
+  let answerEventsTableMissing = false;
+  let lastPresenceScreen = "home";
+  let lastPresenceStatus = "首頁大廳";
+  let recoveryAccessToken = "";
+
+  function detectLocalDeviceType() {
+    const ua = typeof navigator !== "undefined" && navigator.userAgent ? navigator.userAgent : "";
+    if (/iPad|Tablet|PlayBook|Silk|(android(?!.*mobile))/i.test(ua)) return "平板";
+    if (/Mobi|Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua)) return "手機";
+    return "電腦";
+  }
+
+  function getPresenceSessionId() {
+    if (presenceSessionIdFallback) return presenceSessionIdFallback;
+    try {
+      const existing = sessionStorage.getItem(PRESENCE_SID_KEY);
+      if (existing) {
+        presenceSessionIdFallback = existing;
+        return existing;
+      }
+      const generated =
+        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+      presenceSessionIdFallback = generated;
+      sessionStorage.setItem(PRESENCE_SID_KEY, generated);
+      return generated;
+    } catch (err) {
+      presenceSessionIdFallback = `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+      return presenceSessionIdFallback;
+    }
+  }
+
+  function getPresenceMetaEndpoint() {
+    if (
+      typeof window !== "undefined" &&
+      window.location &&
+      typeof window.location.hostname === "string" &&
+      window.location.hostname.endsWith(".workers.dev")
+    ) {
+      return "/api/presence-meta";
+    }
+    return "https://quiz-king.yehvik.workers.dev/api/presence-meta";
+  }
+
+  async function fetchPresenceMetaOnce() {
+    if (presenceMetaLoaded || !canUseFetch()) return presenceMeta;
+    presenceMetaLoaded = true;
+    try {
+      const resp = await fetch(getPresenceMetaEndpoint(), { method: "GET" });
+      if (resp && resp.ok) {
+        const data = await resp.json();
+        if (data && typeof data === "object") {
+          presenceMeta = {
+            country: String(data.country || "").slice(0, 16),
+            region: String(data.region || "").slice(0, 60),
+            city: String(data.city || "").slice(0, 60),
+            device: String(data.device || detectLocalDeviceType()).slice(0, 16)
+          };
+        }
+      }
+    } catch (err) {}
+    return presenceMeta;
+  }
+
+  function getActiveTelemetryIdentity() {
+    const session = readAuthSession();
+    if (session) {
+      return {
+        user_id: session.user.id,
+        player_name: getResolvedAccountName(session),
+        is_logged_in: true,
+        accessToken: session.access_token
+      };
+    }
+    const typed = els.playerName ? els.playerName.value.trim() : "";
+    const guest = readSessionGuest() || (state && state.playerName) || "訪客";
+    return {
+      user_id: null,
+      player_name: (typed || guest).slice(0, 20),
+      is_logged_in: false,
+      accessToken: undefined
+    };
+  }
+
+  async function sendPresenceHeartbeat(screenName, statusText) {
+    if (screenName) lastPresenceScreen = screenName;
+    if (statusText) lastPresenceStatus = statusText;
+    if (!canUseFetch() || presenceTableMissing) return;
+    if (!presenceMetaLoaded) await fetchPresenceMetaOnce();
+    const id = getActiveTelemetryIdentity();
+    const payload = {
+      session_id: getPresenceSessionId(),
+      user_id: id.user_id,
+      player_name: id.player_name,
+      is_logged_in: id.is_logged_in,
+      country: presenceMeta.country || "",
+      region: presenceMeta.region || "",
+      city: presenceMeta.city || "",
+      device: presenceMeta.device || detectLocalDeviceType(),
+      screen: String(lastPresenceScreen || "home").slice(0, 20),
+      status_text: String(lastPresenceStatus || "首頁大廳").slice(0, 80),
+      last_seen_at: new Date().toISOString()
+    };
+    try {
+      await supabaseRequest("/rest/v1/quiz_presence?on_conflict=session_id", {
+        method: "POST",
+        accessToken: id.accessToken,
+        headers: {
+          "Content-Type": "application/json",
+          Prefer: "resolution=merge-duplicates,return=minimal"
+        },
+        body: payload
+      });
+    } catch (err) {
+      const msg = String((err && err.message) || "");
+      if ((err && err.status === 404) || /quiz_presence|PGRST205|does not exist/i.test(msg)) {
+        presenceTableMissing = true;
+      }
+    }
+  }
+
+  async function recordAnswerEvent(info) {
+    if (!canUseFetch() || answerEventsTableMissing || !info || !info.current) return;
+    const id = getActiveTelemetryIdentity();
+    const payload = {
+      session_id: getPresenceSessionId(),
+      user_id: id.user_id,
+      player_name: (state && state.playerName ? state.playerName : id.player_name).slice(0, 20),
+      is_logged_in: id.is_logged_in,
+      country: presenceMeta.country || "",
+      city: presenceMeta.city || "",
+      device: presenceMeta.device || detectLocalDeviceType(),
+      category: String(info.current.category || "").slice(0, 30),
+      difficulty: String(info.current.difficulty || "").slice(0, 20),
+      question_text: String(info.current.question || "").slice(0, 300),
+      is_correct: Boolean(info.isCorrect),
+      is_timeout: Boolean(info.isTimeout),
+      chosen_option: String(info.chosenOption || "").slice(0, 120),
+      elapsed_seconds: Math.max(0, Math.round(Number(info.elapsedSeconds) || 0))
+    };
+    try {
+      await supabaseRequest("/rest/v1/quiz_answer_events", {
+        method: "POST",
+        accessToken: id.accessToken,
+        headers: {
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: payload
+      });
+    } catch (err) {
+      const msg = String((err && err.message) || "");
+      if ((err && err.status === 404) || /quiz_answer_events|PGRST205|does not exist/i.test(msg)) {
+        answerEventsTableMissing = true;
+      }
+    }
+  }
 
   function canUseFetch() {
     return typeof fetch === "function";
@@ -445,6 +627,56 @@
       return { session: saveAuthSession(data), needsEmailConfirm: false };
     }
     return { session: null, needsEmailConfirm: true };
+  }
+
+  async function requestPasswordReset(email, msgEl) {
+    const cleanEmail = String(email || "").trim();
+    if (!cleanEmail || !cleanEmail.includes("@")) {
+      showAuthFeedback(msgEl, "請先在上方輸入註冊時的 Email，再按「忘記密碼」。", true);
+      return false;
+    }
+    showAuthFeedback(msgEl, "正在寄出重設密碼信...", false);
+    const redirectTo =
+      typeof window !== "undefined" && window.location && window.location.origin && window.location.origin !== "null"
+        ? `${window.location.origin}${window.location.pathname || "/"}`
+        : undefined;
+    try {
+      await supabaseRequest("/auth/v1/recover", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: redirectTo ? { email: cleanEmail, redirect_to: redirectTo } : { email: cleanEmail }
+      });
+      showAuthFeedback(
+        msgEl,
+        `📧 已寄出重設密碼信至「${cleanEmail}」，請到信箱點擊連結設定新密碼（找不到請檢查垃圾信件匣）。`,
+        false
+      );
+      return true;
+    } catch (err) {
+      showAuthFeedback(msgEl, translateAuthError(err && err.message), true);
+      return false;
+    }
+  }
+
+  function checkPasswordRecoveryHash() {
+    if (typeof window === "undefined" || !window.location || !window.location.hash) return false;
+    const rawHash = window.location.hash.replace(/^#/, "");
+    if (!rawHash) return false;
+    const params = new URLSearchParams(rawHash);
+    const type = params.get("type");
+    const token = params.get("access_token");
+    if (type === "recovery" && token) {
+      recoveryAccessToken = token;
+      if (els.passwordRecoveryBox) els.passwordRecoveryBox.hidden = false;
+      showAuthFeedback(els.recoveryMessage, "", false);
+      try {
+        if (window.history && typeof window.history.replaceState === "function") {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      } catch (err) {}
+      return true;
+    }
+    return false;
   }
 
   async function logoutCloudAccount() {
@@ -977,6 +1209,9 @@
     els.homeScreen.hidden = target !== "home";
     els.quizScreen.hidden = target !== "quiz";
     els.resultScreen.hidden = target !== "result";
+    if (target === "home") {
+      sendPresenceHeartbeat("home", "首頁大廳");
+    }
   }
 
   // 依類別抽 10 題，優先抽取跨局未出過的題目；選「綜合難度」時確保簡單（4）、普通（4）、困難（2）都有出到
@@ -1101,6 +1336,7 @@
         ? `綜合難度・本題${current.difficulty}（限時 ${state.timeLimit} 秒）`
         : `難度：${state.difficulty}（限時 ${state.timeLimit} 秒）`;
     els.questionText.textContent = current.question;
+    sendPresenceHeartbeat("quiz", `答題中：${current.category}（第 ${state.currentIndex + 1}/${total} 題）`);
 
     els.feedbackBox.hidden = true;
     els.feedbackBox.className = "feedback-box";
@@ -1165,6 +1401,7 @@
 
     const current = state.questions[state.currentIndex];
     const isCorrect = selectedIndex === current.answer;
+    const elapsedSeconds = Math.max(0, state.timeLimit - state.timeLeft);
     const buttons = els.optionsContainer.querySelectorAll(".option-btn");
 
     buttons.forEach((btn, idx) => {
@@ -1182,7 +1419,6 @@
       state.maxStreak = Math.max(state.maxStreak, state.streak);
 
       const basePoints = DIFFICULTY_BASE_POINTS[state.difficulty] || 100;
-      const elapsedSeconds = Math.max(0, state.timeLimit - state.timeLeft);
       const speedPoints = Math.max(0, SPEED_BONUS_MAX - elapsedSeconds * SPEED_PENALTY_PER_SEC);
       const streakPoints = state.streak >= STREAK_THRESHOLD ? STREAK_BONUS : 0;
       const earned = basePoints + speedPoints + streakPoints;
@@ -1200,6 +1436,14 @@
           ? `⏰ 時間到！正確答案是 ${correctText}`
           : `❌ 答錯了！正確答案是 ${correctText}`;
     }
+
+    recordAnswerEvent({
+      current,
+      isCorrect,
+      isTimeout: selectedIndex === -1,
+      chosenOption: selectedIndex >= 0 ? current.options[selectedIndex] : "超時未作答",
+      elapsedSeconds
+    });
 
     els.currentScore.textContent = state.score;
     els.currentStreak.textContent = `${state.streak} 🔥`;
@@ -1616,6 +1860,7 @@
 
     renderAllLeaderboards();
     showScreen("result");
+    sendPresenceHeartbeat("result", `查看成績：${state.score} 分（${state.category}）`);
     if (canUseFetch()) {
       updateCloudComparisonUI(roundEntry, null, "");
       syncResultWithCloud(roundEntry);
@@ -1743,6 +1988,11 @@
     if (cfg.signupBtn) {
       cfg.signupBtn.addEventListener("click", () => handleAuth(true));
     }
+    if (cfg.forgotBtn) {
+      cfg.forgotBtn.addEventListener("click", () => {
+        requestPasswordReset(cfg.emailInput ? cfg.emailInput.value : "", cfg.msgEl);
+      });
+    }
     if (cfg.cancelBtn) {
       cfg.cancelBtn.addEventListener("click", () => {
         cfg.form.hidden = true;
@@ -1756,6 +2006,7 @@
     emailInput: els.authEmail,
     passwordInput: els.authPassword,
     signupBtn: els.authSignupBtn,
+    forgotBtn: els.authForgotBtn,
     cancelBtn: els.authCancelBtn,
     msgEl: els.authMessage,
     uploadOnSuccess: false
@@ -1766,10 +2017,60 @@
     emailInput: els.resultAuthEmail,
     passwordInput: els.resultAuthPassword,
     signupBtn: els.resultAuthSignupBtn,
+    forgotBtn: els.resultAuthForgotBtn,
     cancelBtn: els.resultAuthCancelBtn,
     msgEl: els.resultAuthMessage,
     uploadOnSuccess: true
   });
+
+  if (els.recoveryForm) {
+    els.recoveryForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pw = els.recoveryPassword ? els.recoveryPassword.value : "";
+      const confirmPw = els.recoveryPasswordConfirm ? els.recoveryPasswordConfirm.value : "";
+      if (pw.length < 6) {
+        showAuthFeedback(els.recoveryMessage, "新密碼長度至少需要 6 個字元。", true);
+        return;
+      }
+      if (pw !== confirmPw) {
+        showAuthFeedback(els.recoveryMessage, "兩次輸入的新密碼不一致，請重新確認。", true);
+        return;
+      }
+      if (!recoveryAccessToken) {
+        showAuthFeedback(els.recoveryMessage, "重設連結已失效，請重新申請忘記密碼信。", true);
+        return;
+      }
+      if (els.recoverySubmitBtn) els.recoverySubmitBtn.disabled = true;
+      showAuthFeedback(els.recoveryMessage, "正在更新密碼...", false);
+      try {
+        await supabaseRequest("/auth/v1/user", {
+          method: "PUT",
+          accessToken: recoveryAccessToken,
+          headers: { "Content-Type": "application/json" },
+          body: { password: pw }
+        });
+        recoveryAccessToken = "";
+        if (els.recoveryPassword) els.recoveryPassword.value = "";
+        if (els.recoveryPasswordConfirm) els.recoveryPasswordConfirm.value = "";
+        showAuthFeedback(
+          els.recoveryMessage,
+          "✅ 新密碼設定成功！你現在可以直接使用新密碼登入帳號。",
+          false
+        );
+      } catch (err) {
+        showAuthFeedback(els.recoveryMessage, translateAuthError(err && err.message), true);
+      } finally {
+        if (els.recoverySubmitBtn) els.recoverySubmitBtn.disabled = false;
+      }
+    });
+  }
+  if (els.recoveryCancelBtn && els.passwordRecoveryBox) {
+    els.recoveryCancelBtn.addEventListener("click", () => {
+      recoveryAccessToken = "";
+      els.passwordRecoveryBox.hidden = true;
+      showAuthFeedback(els.recoveryMessage, "", false);
+    });
+  }
 
   if (els.toggleAuthBtn) {
     els.toggleAuthBtn.addEventListener("click", () => {
@@ -2166,6 +2467,7 @@
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden && canUseFetch()) {
         fetchCloudLeaderboard({ silent: true });
+        sendPresenceHeartbeat();
       }
     });
   }
@@ -2180,11 +2482,18 @@
         fetchCloudLeaderboard({ silent: true });
       }
     }, 30000);
+    setInterval(() => {
+      const hidden = typeof document !== "undefined" && Boolean(document.hidden);
+      if (!hidden) {
+        sendPresenceHeartbeat();
+      }
+    }, PRESENCE_INTERVAL_MS);
   }
 
   renderChangelog();
   renderFeedbackHistory();
   updateSuggestionCharCount();
+  checkPasswordRecoveryHash();
   updateAuthUI();
   prefillLoggedInPlayerName(false);
   updateGuestPreview();
@@ -2197,6 +2506,7 @@
       updateGuestPreview();
       fetchCloudLeaderboard();
       fetchSeason1Leaderboard({ silent: true });
+      sendPresenceHeartbeat("home", "首頁大廳");
     });
   }
   showScreen("home");

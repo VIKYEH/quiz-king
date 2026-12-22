@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聰明大挑戰・開發者後台</title>
+  <link rel="stylesheet" href="style.css?v=20261223a">
+</head>
+<body>
+  <div class="app-shell admin-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge">DEVELOPER CONSOLE</span>
+        <h1>🛠️ 聰明大挑戰・開發者後台</h1>
+      </div>
+      <p class="subtitle">即時在線地區、答題動態、題庫難度健檢與玩家意見管理（限管理員存取）</p>
+    </header>
+
+    <main>
+      <section id="admin-recovery-box" class="card recovery-card" hidden>
+        <h2>🔑 重設管理員密碼</h2>
+        <p class="subtitle">已通過重設密碼信驗證，請輸入新的登入密碼：</p>
+        <form id="admin-recovery-form" class="cloud-auth-form">
+          <div class="auth-inputs">
+            <input id="admin-recovery-pw" type="password" autocomplete="new-password" minlength="6" placeholder="輸入新密碼（至少 6 碼）" required>
+            <input id="admin-recovery-pw2" type="password" autocomplete="new-password" minlength="6" placeholder="再次確認新密碼" required>
+          </div>
+          <div class="auth-buttons">
+            <button type="submit" id="admin-recovery-submit" class="btn btn-primary btn-sm">💾 儲存新密碼</button>
+            <button type="button" id="admin-recovery-cancel" class="btn btn-ghost btn-sm">取消</button>
+          </div>
+          <p id="admin-recovery-msg" class="field-hint auth-message" hidden></p>
+        </form>
+      </section>
+
+      <section id="admin-auth-card" class="card">
+        <div class="admin-header-bar">
+          <div>
+            <h2>🔐 開發者身分驗證</h2>
+            <p id="admin-auth-status" class="empty-hint">請使用管理員帳號登入以讀取即時監控資料。</p>
+          </div>
+          <div class="cloud-auth-actions">
+            <a href="./" class="btn btn-ghost btn-sm">⬅️ 回遊戲首頁</a>
+            <button type="button" id="admin-logout-btn" class="btn btn-ghost btn-sm" hidden>登出</button>
+          </div>
+        </div>
+
+        <form id="admin-login-form" class="cloud-auth-form">
+          <div class="auth-inputs">
+            <input id="admin-email" type="email" autocomplete="email" placeholder="管理員 Email" required>
+            <input id="admin-password" type="password" autocomplete="current-password" minlength="6" placeholder="密碼（至少 6 碼）" required>
+          </div>
+          <div class="auth-buttons">
+            <button type="submit" id="admin-login-btn" class="btn btn-primary btn-sm">登入開發者後台</button>
+            <button type="button" id="admin-forgot-btn" class="btn btn-ghost btn-sm">🔑 忘記密碼</button>
+          </div>
+          <p id="admin-auth-msg" class="field-hint auth-message" hidden></p>
+        </form>
+      </section>
+
+      <section id="admin-dashboard" class="card" hidden>
+        <div class="admin-header-bar">
+          <div>
+            <h2>📡 即時監控總覽</h2>
+            <p id="admin-last-updated" class="empty-hint">尚未更新資料</p>
+          </div>
+          <div class="admin-filters">
+            <label><input type="checkbox" id="admin-autorefresh-toggle" checked> 每 10 秒自動更新</label>
+            <button type="button" id="admin-refresh-btn" class="btn btn-secondary btn-sm">🔄 立即整理</button>
+          </div>
+        </div>
+
+        <p id="admin-db-warning" class="season-notice" hidden></p>
+
+        <div class="admin-kpi-grid">
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">🟢 目前在線（近 65 秒）</span>
+            <strong id="admin-kpi-online" class="admin-kpi-value">0</strong>
+            <span id="admin-kpi-online-sub" class="admin-kpi-sub">已登入 0｜訪客 0</span>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">🌍 24h 上線會話</span>
+            <strong id="admin-kpi-24h" class="admin-kpi-value">0</strong>
+            <span id="admin-kpi-24h-sub" class="admin-kpi-sub">涵蓋 0 個地區</span>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">⚡ 近期作答事件</span>
+            <strong id="admin-kpi-answers" class="admin-kpi-value">0</strong>
+            <span id="admin-kpi-accuracy" class="admin-kpi-sub">整體答對率 --%</span>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">📬 意見箱待處理</span>
+            <strong id="admin-kpi-feedback" class="admin-kpi-value">0</strong>
+            <span id="admin-kpi-feedback-sub" class="admin-kpi-sub">共 0 則意見</span>
+          </div>
+        </div>
+
+        <!-- 1. 即時在線動態 -->
+        <div class="admin-section">
+          <div class="admin-section-head">
+            <h3>🟢 即時在線玩家與地區</h3>
+            <span id="admin-online-note" class="admin-row-meta">顯示近 65 秒內有活動心跳的使用者</span>
+          </div>
+          <ul id="admin-online-list" class="admin-list"></ul>
+        </div>
+
+        <!-- 2. 即時答題動態流 -->
+        <div class="admin-section">
+          <div class="admin-section-head">
+            <h3>⚡ 即時答題動態（誰答對／答錯哪一題）</h3>
+            <div class="admin-filters">
+              <select id="admin-answer-cat" aria-label="依題目類別篩選">
+                <option value="全部">全部類別</option>
+                <option value="生活常識">生活常識</option>
+                <option value="歷史地理">歷史地理</option>
+                <option value="自然">自然</option>
+                <option value="電腦程式">電腦程式</option>
+                <option value="娛樂">娛樂</option>
+                <option value="文學">文學</option>
+                <option value="電影">電影</option>
+                <option value="公民">公民</option>
+                <option value="台灣政治">台灣政治</option>
+                <option value="流行樂曲">流行樂曲</option>
+                <option value="冷笑話">冷笑話</option>
+              </select>
+              <select id="admin-answer-result" aria-label="依作答結果篩選">
+                <option value="all">全部結果</option>
+                <option value="wrong">只看答錯 / 超時</option>
+                <option value="correct">只看答對</option>
+              </select>
+            </div>
+          </div>
+          <ul id="admin-answers-list" class="admin-list"></ul>
+        </div>
+
+        <!-- 3. 地區分佈與熱門類別 -->
+        <div class="admin-section admin-two-col">
+          <div>
+            <div class="admin-section-head">
+              <h3>🌍 24h 上線地區分佈</h3>
+            </div>
+            <ul id="admin-geo-list" class="admin-list"></ul>
+          </div>
+          <div>
+            <div class="admin-section-head">
+              <h3>🔥 熱門挑戰分類與難度</h3>
+            </div>
+            <ul id="admin-topic-list" class="admin-list"></ul>
+          </div>
+        </div>
+
+        <!-- 4. 題庫健康度（最低答對率） -->
+        <div class="admin-section">
+          <div class="admin-section-head">
+            <h3>📊 題庫健檢：答錯率最高的前 15 題</h3>
+            <span class="admin-row-meta">統計近期作答紀錄，方便揪出過難或敘述易誤解題目</span>
+          </div>
+          <ul id="admin-hardest-list" class="admin-list"></ul>
+        </div>
+
+        <!-- 5. 玩家意見箱管理 -->
+        <div class="admin-section">
+          <div class="admin-section-head">
+            <h3>📬 玩家意見箱與「回報此題」管理</h3>
+            <div class="admin-filters">
+              <select id="admin-feedback-filter" aria-label="篩選意見狀態">
+                <option value="all">全部意見</option>
+                <option value="待處理">僅看待處理</option>
+                <option value="已處理">僅看已處理</option>
+              </select>
+            </div>
+          </div>
+          <ul id="admin-feedback-list" class="admin-list"></ul>
+        </div>
+
+        <!-- 6. 賽季榜單管理 -->
+        <div class="admin-section">
+          <div class="admin-section-head">
+            <h3>🏆 雲端排行榜管理</h3>
+            <div class="admin-filters">
+              <select id="admin-board-season" aria-label="選擇賽季">
+                <option value="s2">賽季 2（新計分制）</option>
+                <option value="s1">賽季 1（歷史封存榜）</option>
+              </select>
+            </div>
+          </div>
+          <ul id="admin-board-list" class="admin-list"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js?v=20261223a"></script>
+</body>
+</html>

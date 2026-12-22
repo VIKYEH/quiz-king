@@ -10,8 +10,14 @@
     "困難": 10,
     "綜合難度": 15
   };
-  const BASE_POINTS = 100;
-  const SPEED_MULTIPLIER = 10;
+  const DIFFICULTY_BASE_POINTS = {
+    "簡單": 100,
+    "普通": 120,
+    "困難": 150,
+    "綜合難度": 120
+  };
+  const SPEED_BONUS_MAX = 100;
+  const SPEED_PENALTY_PER_SEC = 10;
   const STREAK_THRESHOLD = 3;
   const STREAK_BONUS = 50;
   const LEADERBOARD_KEY = "quiz_king_leaderboard_v1";
@@ -27,8 +33,17 @@
   const MAX_LEADERBOARD = 10;
   const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
-  const APP_VERSION = "2026-12-22-i";
+  const APP_VERSION = "2026-12-22-j";
   const CHANGELOG_ENTRIES = [
+    {
+      version: "2026-12-22-j",
+      date: "2026/12/22",
+      title: "修正計分公平性：改依花費秒數與難度計分",
+      items: [
+        "將原本「剩餘秒數 × 10」修正為依實際「花費時間」計算速度分（100 − 花費秒數 × 10，最低 0 分），消除開簡單模式靠總秒數多刷分的漏洞。",
+        "依難度給予不同答對底分（簡單 100 分／普通與綜合 120 分／困難 150 分），保留第 3 題起連勝 +50 分。"
+      ]
+    },
     {
       version: "2026-12-22-i",
       date: "2026/12/22",
@@ -1064,14 +1079,16 @@
       state.streak += 1;
       state.maxStreak = Math.max(state.maxStreak, state.streak);
 
-      const speedPoints = state.timeLeft * SPEED_MULTIPLIER;
+      const basePoints = DIFFICULTY_BASE_POINTS[state.difficulty] || 100;
+      const elapsedSeconds = Math.max(0, state.timeLimit - state.timeLeft);
+      const speedPoints = Math.max(0, SPEED_BONUS_MAX - elapsedSeconds * SPEED_PENALTY_PER_SEC);
       const streakPoints = state.streak >= STREAK_THRESHOLD ? STREAK_BONUS : 0;
-      const earned = BASE_POINTS + speedPoints + streakPoints;
+      const earned = basePoints + speedPoints + streakPoints;
       state.score += earned;
 
-      const bonusNote = streakPoints > 0 ? `（含連勝加成 +${streakPoints}）` : "";
+      const bonusNote = streakPoints > 0 ? `，連勝 +${streakPoints}` : "";
       els.feedbackBox.classList.add("correct");
-      els.feedbackTitle.textContent = `✅ 答對了！獲得 +${earned} 分 ${bonusNote}`;
+      els.feedbackTitle.textContent = `✅ 答對了！獲得 +${earned} 分（底分 ${basePoints}，速度 +${speedPoints}${bonusNote}）`;
     } else {
       state.streak = 0;
       const correctText = `${OPTION_LABELS[current.answer]}. ${current.options[current.answer]}`;

@@ -5,9 +5,9 @@
 
   const QUESTIONS_PER_ROUND = 10;
   const DIFFICULTY_SECONDS = {
-    "簡單": 20,
+    "簡單": 15,
     "普通": 15,
-    "困難": 10,
+    "困難": 15,
     "綜合難度": 15
   };
   const DIFFICULTY_BASE_POINTS = {
@@ -35,8 +35,17 @@
   const MAX_LEADERBOARD = 10;
   const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
-  const APP_VERSION = "2026-12-22-k";
+  const APP_VERSION = "2026-12-22-l";
   const CHANGELOG_ENTRIES = [
+    {
+      version: "2026-12-22-l",
+      date: "2026/12/22",
+      title: "統一 15 秒計時 ＋ 大幅降低「簡單」題庫入門門檻",
+      items: [
+        "簡單／普通／困難改為統一每題限時 15 秒，難度完全以題目知識門檻區分，不再用縮短秒數卡關。",
+        "徹底重寫電腦程式、公民與台灣政治等分類共 149 題「簡單」入門題，將艱澀法條與程式語法換成貼近日常的生活數位與公民常識。"
+      ]
+    },
     {
       version: "2026-12-22-k",
       date: "2026/12/22",

@@ -1056,6 +1056,18 @@ select:focus {
   flex-wrap: wrap;
 }
 
+.season-notice {
+  margin: 8px 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
 .app-footer {
   margin-top: 16px;
   text-align: center;

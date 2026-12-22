@@ -35,15 +35,15 @@
   const MAX_LEADERBOARD = 10;
   const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
-  const APP_VERSION = "2026-12-22-n";
+  const APP_VERSION = "2026-12-22-o";
   const CHANGELOG_ENTRIES = [
     {
-      version: "2026-12-22-n",
+      version: "2026-12-22-o",
       date: "2026/12/22",
-      title: "📢 公告：因計分制全面改版已清除舊制排行榜紀錄，敬請見諒！",
+      title: "🏅 保留「賽季 1 歷史榜」＋ 開啟「賽季 2 全新公平計分榜」！",
       items: [
-        "因計分規則改為全難度統一 15 秒、依作答花費時間與難度底分計算（理論滿分調整為 2,900 分），為確保榜單公平性，舊制排行榜紀錄已清除重計，敬請大家見諒！",
-        "已登入的雲端帳號、密碼、已作答題目紀錄與記住的暱稱皆會完整保留，隨時可重新挑戰上榜。"
+        "保留舊計分制的雲端紀錄為「🏅 賽季 1 歷史榜」，讓早期玩家的心血依然完整留存、隨時可切換回顧。",
+        "開啟全新「🏆 賽季 2 雲端榜」（統一 15 秒計時、理論滿分 2,900 分），已登入帳號與記住的暱稱會自動帶入，歡迎用新規則重新衝榜！"
       ]
     },
     {
@@ -159,6 +159,7 @@
     seenProgress: document.getElementById("seen-progress"),
     homeLeaderboardTitle: document.getElementById("home-leaderboard-title"),
     homeTabCloud: document.getElementById("home-tab-cloud"),
+    homeTabS1: document.getElementById("home-tab-s1"),
     homeTabLocal: document.getElementById("home-tab-local"),
     refreshCloudBtn: document.getElementById("refresh-cloud-btn"),
     homeLeaderboardNote: document.getElementById("home-leaderboard-note"),
@@ -221,6 +222,7 @@
     resultAuthMessage: document.getElementById("result-auth-message"),
     resultLeaderboardTitle: document.getElementById("result-leaderboard-title"),
     resultTabCloud: document.getElementById("result-tab-cloud"),
+    resultTabS1: document.getElementById("result-tab-s1"),
     resultTabLocal: document.getElementById("result-tab-local"),
     resultLeaderboardNote: document.getElementById("result-leaderboard-note"),
     resultLeaderboardList: document.getElementById("result-leaderboard-list"),
@@ -236,6 +238,9 @@
   let cloudEntries = [];
   let cloudLoadError = "";
   let cloudLoading = false;
+  let season1Entries = [];
+  let season1LoadError = "";
+  let season1Loading = false;
   let homeBoardMode = "cloud";
   let resultBoardMode = "cloud";
   let lastCloudRoundEntry = null;
@@ -345,6 +350,8 @@
     if (saved) return saved.slice(0, 20);
     const cached = readAccountNameCache(session.user.id);
     if (cached) return cached;
+    const s1Row = season1Entries.find((item) => item.user_id === session.user.id);
+    if (s1Row && s1Row.name) return String(s1Row.name).trim().slice(0, 20);
     return getDefaultAccountDisplayName(session.user.email);
   }
 
@@ -472,7 +479,7 @@
     }
     try {
       const rows = await supabaseRequest(
-        `/rest/v1/quiz_leaderboard?select=user_id,player_name,score,category,difficulty,updated_at&order=score.desc,updated_at.asc&limit=${CLOUD_FETCH_LIMIT}`
+        `/rest/v1/quiz_leaderboard_s2?select=user_id,player_name,score,category,difficulty,updated_at&order=score.desc,updated_at.asc&limit=${CLOUD_FETCH_LIMIT}`
       );
       cloudEntries = Array.isArray(rows)
         ? rows.map((row) => ({
@@ -501,13 +508,57 @@
       }
     } catch (err) {
       if (!silent) {
-        cloudLoadError = err && err.message ? err.message : "無法連線雲端排行榜";
+        const msg = err && err.message ? err.message : "無法連線賽季 2 雲端排行榜";
+        cloudLoadError =
+          (err && err.status === 404) || /quiz_leaderboard_s2|PGRST205|does not exist/i.test(msg)
+            ? "賽季 2 資料表尚未建立（可先切換查看「🏅 賽季 1 歷史榜」）"
+            : msg;
       }
     } finally {
       cloudLoading = false;
       renderAllLeaderboards();
     }
     return cloudEntries;
+  }
+
+  async function fetchSeason1Leaderboard(options) {
+    if (!canUseFetch()) return season1Entries;
+    const silent = Boolean(options && options.silent);
+    if (!silent) {
+      season1Loading = true;
+      season1LoadError = "";
+      renderAllLeaderboards();
+    }
+    try {
+      const rows = await supabaseRequest(
+        `/rest/v1/quiz_leaderboard?select=user_id,player_name,score,category,difficulty,updated_at&order=score.desc,updated_at.asc&limit=${CLOUD_FETCH_LIMIT}`
+      );
+      season1Entries = Array.isArray(rows)
+        ? rows.map((row) => ({
+            user_id: row.user_id,
+            name: String(row.player_name || "玩家").trim() || "玩家",
+            score: Number(row.score) || 0,
+            category: row.category || "綜合",
+            difficulty: row.difficulty || "普通",
+            updated_at: row.updated_at || ""
+          }))
+        : [];
+      season1LoadError = "";
+      const session = readAuthSession();
+      if (session) {
+        prefillLoggedInPlayerName(false);
+        updateAuthUI();
+        updateGuestPreview();
+      }
+    } catch (err) {
+      if (!silent) {
+        season1LoadError = err && err.message ? err.message : "無法讀取賽季 1 歷史榜";
+      }
+    } finally {
+      season1Loading = false;
+      renderAllLeaderboards();
+    }
+    return season1Entries;
   }
 
   async function syncCloudPlayerName(rawName, options) {
@@ -539,7 +590,7 @@
 
       const patchBoard = (token) =>
         supabaseRequest(
-          `/rest/v1/quiz_leaderboard?user_id=eq.${encodeURIComponent(session.user.id)}`,
+          `/rest/v1/quiz_leaderboard_s2?user_id=eq.${encodeURIComponent(session.user.id)}`,
           {
             method: "PATCH",
             accessToken: token,
@@ -635,7 +686,7 @@
     };
 
     const doUpsert = (token) =>
-      supabaseRequest("/rest/v1/quiz_leaderboard?on_conflict=user_id", {
+      supabaseRequest("/rest/v1/quiz_leaderboard_s2?on_conflict=user_id", {
         method: "POST",
         accessToken: token,
         headers: {
@@ -1337,6 +1388,7 @@
     const {
       mode,
       tabCloud,
+      tabS1,
       tabLocal,
       titleEl,
       noteEl,
@@ -1346,25 +1398,50 @@
       session
     } = opts;
     if (tabCloud && tabCloud.classList) tabCloud.classList.toggle("is-active", mode === "cloud");
+    if (tabS1 && tabS1.classList) tabS1.classList.toggle("is-active", mode === "s1");
     if (tabLocal && tabLocal.classList) tabLocal.classList.toggle("is-active", mode === "local");
 
     if (mode === "cloud" && canUseFetch()) {
-      if (titleEl) titleEl.textContent = "🏆 全班雲端共享排行榜（前 10 名）";
+      if (titleEl) titleEl.textContent = "🏆 賽季 2 雲端共享排行榜（前 10 名）";
       if (noteEl) {
         if (cloudLoading && cloudEntries.length === 0) {
-          noteEl.textContent = "正在載入最新雲端排行榜...";
+          noteEl.textContent = "正在載入賽季 2 雲端排行榜...";
         } else if (cloudLoadError) {
-          noteEl.textContent = `⚠️ 暫時無法連線雲端榜（${cloudLoadError}），可切換查看本機試玩榜`;
+          noteEl.textContent = `⚠️ ${cloudLoadError}`;
         } else if (cloudEntries.length > 0) {
-          noteEl.textContent = `目前共 ${cloudEntries.length} 位帳號上榜（每人限 1 席次，只留最高分）`;
+          noteEl.textContent = `目前賽季 2 共 ${cloudEntries.length} 位帳號上榜（每人限 1 席次，統一 15 秒公平計分）`;
         } else {
-          noteEl.textContent = "";
+          noteEl.textContent = "賽季 2 新榜已開跑（統一 15 秒計時、理論滿分 2,900 分），快來搶下首榜！";
         }
       }
       renderLeaderboard(
         listEl,
         emptyEl,
         cloudEntries.slice(0, MAX_LEADERBOARD),
+        null,
+        session ? session.user.id : "__none__",
+        "你"
+      );
+      return;
+    }
+
+    if (mode === "s1" && canUseFetch()) {
+      if (titleEl) titleEl.textContent = "🏅 賽季 1 雲端歷史榜（舊制封存，前 10 名）";
+      if (noteEl) {
+        if (season1Loading && season1Entries.length === 0) {
+          noteEl.textContent = "正在載入賽季 1 歷史封存榜...";
+        } else if (season1LoadError) {
+          noteEl.textContent = `⚠️ 暫時無法讀取賽季 1 歷史榜（${season1LoadError}）`;
+        } else if (season1Entries.length > 0) {
+          noteEl.textContent = `賽季 1 歷史封存共 ${season1Entries.length} 筆紀錄（舊 20/15/10 秒制，最高 3,400 分；僅供回顧，新挑戰請看賽季 2）`;
+        } else {
+          noteEl.textContent = "賽季 1 尚無歷史紀錄。";
+        }
+      }
+      renderLeaderboard(
+        listEl,
+        emptyEl,
+        season1Entries.slice(0, MAX_LEADERBOARD),
         null,
         session ? session.user.id : "__none__",
         "你"
@@ -1385,13 +1462,14 @@
 
   function renderAllLeaderboards() {
     const session = readAuthSession();
-    const useCloudHome = homeBoardMode === "cloud" && canUseFetch();
+    const useCloudHome = (homeBoardMode === "cloud" || homeBoardMode === "s1") && canUseFetch();
     if (els.refreshCloudBtn) els.refreshCloudBtn.hidden = !useCloudHome;
-    if (els.clearLeaderboardBtn) els.clearLeaderboardBtn.hidden = useCloudHome;
+    if (els.clearLeaderboardBtn) els.clearLeaderboardBtn.hidden = homeBoardMode !== "local" && canUseFetch();
 
     renderBoardView({
       mode: homeBoardMode,
       tabCloud: els.homeTabCloud,
+      tabS1: els.homeTabS1,
       tabLocal: els.homeTabLocal,
       titleEl: els.homeLeaderboardTitle,
       noteEl: els.homeLeaderboardNote,
@@ -1405,6 +1483,7 @@
       renderBoardView({
         mode: resultBoardMode,
         tabCloud: els.resultTabCloud,
+        tabS1: els.resultTabS1,
         tabLocal: els.resultTabLocal,
         titleEl: els.resultLeaderboardTitle,
         noteEl: els.resultLeaderboardNote,
@@ -1716,6 +1795,13 @@
       fetchCloudLeaderboard();
     });
   }
+  if (els.homeTabS1) {
+    els.homeTabS1.addEventListener("click", () => {
+      homeBoardMode = "s1";
+      renderAllLeaderboards();
+      fetchSeason1Leaderboard();
+    });
+  }
   if (els.homeTabLocal) {
     els.homeTabLocal.addEventListener("click", () => {
       homeBoardMode = "local";
@@ -1729,6 +1815,13 @@
       fetchCloudLeaderboard();
     });
   }
+  if (els.resultTabS1) {
+    els.resultTabS1.addEventListener("click", () => {
+      resultBoardMode = "s1";
+      renderAllLeaderboards();
+      fetchSeason1Leaderboard();
+    });
+  }
   if (els.resultTabLocal) {
     els.resultTabLocal.addEventListener("click", () => {
       resultBoardMode = "local";
@@ -1736,7 +1829,13 @@
     });
   }
   if (els.refreshCloudBtn) {
-    els.refreshCloudBtn.addEventListener("click", () => fetchCloudLeaderboard());
+    els.refreshCloudBtn.addEventListener("click", () => {
+      if (homeBoardMode === "s1") {
+        fetchSeason1Leaderboard();
+      } else {
+        fetchCloudLeaderboard();
+      }
+    });
   }
   if (els.syncCloudNameBtn) {
     els.syncCloudNameBtn.addEventListener("click", () => {
@@ -2097,6 +2196,7 @@
       prefillLoggedInPlayerName(false);
       updateGuestPreview();
       fetchCloudLeaderboard();
+      fetchSeason1Leaderboard({ silent: true });
     });
   }
   showScreen("home");

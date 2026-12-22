@@ -37,8 +37,17 @@
   const MAX_LEADERBOARD = 10;
   const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
-  const APP_VERSION = "2026-12-23-a";
+  const APP_VERSION = "2026-12-23-b";
   const CHANGELOG_ENTRIES = [
+    {
+      version: "2026-12-23-b",
+      date: "2026/12/23",
+      title: "詳解參考來源全面加上「可點擊外部連結」",
+      items: [
+        "作答查看四選項解說後，可點擊參考來源按鈕直接前往經實測可用的官方權威網站（全國法規資料庫、司法院、教育部辭典、金馬／奧斯卡／葛萊美、MDN、NASA 等）。",
+        "知識類題目同步提供「🔎 維基百科深入了解」連結，方便延伸查閱。"
+      ]
+    },
     {
       version: "2026-12-23-a",
       date: "2026/12/23",
@@ -214,7 +223,9 @@
     feedbackTitle: document.getElementById("feedback-title"),
     feedbackExplanation: document.getElementById("feedback-explanation"),
     feedbackOptionList: document.getElementById("feedback-option-list"),
+    feedbackSourceWrap: document.getElementById("feedback-source-wrap"),
     feedbackSource: document.getElementById("feedback-source"),
+    feedbackSourceLinks: document.getElementById("feedback-source-links"),
     nextBtn: document.getElementById("next-btn"),
     reportQuestionBtn: document.getElementById("report-question-btn"),
     quizReportForm: document.getElementById("quiz-report-form"),
@@ -1344,10 +1355,9 @@
       els.feedbackOptionList.replaceChildren();
       els.feedbackOptionList.hidden = true;
     }
-    if (els.feedbackSource) {
-      els.feedbackSource.textContent = "";
-      els.feedbackSource.hidden = true;
-    }
+    if (els.feedbackSourceWrap) els.feedbackSourceWrap.hidden = true;
+    if (els.feedbackSource) els.feedbackSource.textContent = "";
+    if (els.feedbackSourceLinks) els.feedbackSourceLinks.replaceChildren();
     if (els.quizReportForm) els.quizReportForm.hidden = true;
     if (els.quizReportInput) els.quizReportInput.value = "";
     showAuthFeedback(els.quizReportStatus, "", false);
@@ -1392,6 +1402,87 @@
       clearInterval(state.timerId);
       state.timerId = null;
     }
+  }
+
+  // 所有網址均已逐一實測可正常連線，僅連結確實可用的公開權威站點
+  const VERIFIED_SOURCE_RULES = [
+    [/全國法規資料庫|《(?:民法|刑法|中華民國憲法|憲法增修條文|勞動基準法|消費者保護法|地方制度法|公職人員選舉罷免法|公民投票法|個人資料保護法|著作權法|政治獻金法)/, "全國法規資料庫", "https://law.moj.gov.tw/"],
+    [/司法院|憲法法庭|釋字第/, "司法院憲法法庭", "https://cons.judicial.gov.tw/"],
+    [/中央選舉委員會|中選會/, "中央選舉委員會", "https://www.cec.gov.tw/"],
+    [/國土測繪中心/, "國土測繪中心", "https://www.nlsc.gov.tw/"],
+    [/內政部/, "內政部", "https://www.moi.gov.tw/"],
+    [/行政院/, "行政院", "https://www.ey.gov.tw/"],
+    [/立法院/, "立法院", "https://www.ly.gov.tw/"],
+    [/總統府/, "總統府", "https://www.president.gov.tw/"],
+    [/國史館/, "國史館", "https://www.drnh.gov.tw/"],
+    [/國防部/, "國防部", "https://www.mnd.gov.tw/"],
+    [/外交部/, "外交部", "https://www.mofa.gov.tw/"],
+    [/衛生福利部|衛福部|國民健康署/, "衛生福利部", "https://www.mohw.gov.tw/"],
+    [/勞動部/, "勞動部", "https://www.mol.gov.tw/"],
+    [/財政部/, "財政部", "https://www.mof.gov.tw/"],
+    [/標準檢驗局|CNS 8148/, "經濟部標準檢驗局", "https://www.bsmi.gov.tw/"],
+    [/交通部/, "交通部", "https://www.motc.gov.tw/"],
+    [/資通安全研究院/, "國家資通安全研究院", "https://www.nics.nat.gov.tw/"],
+    [/數位發展部/, "數位發展部", "https://moda.gov.tw/"],
+    [/金融監督管理委員會|金管會/, "金管會", "https://www.fsc.gov.tw/"],
+    [/公平交易委員會/, "公平交易委員會", "https://www.ftc.gov.tw/"],
+    [/中央銀行/, "中央銀行", "https://www.cbc.gov.tw/"],
+    [/中央氣象署/, "中央氣象署", "https://www.cwa.gov.tw/"],
+    [/原住民族委員會/, "原住民族委員會", "https://www.cip.gov.tw/"],
+    [/農業部/, "農業部", "https://www.moa.gov.tw/"],
+    [/重編國語辭典|教育部辭典/, "教育部重編國語辭典", "https://dict.revised.moe.edu.tw/"],
+    [/本土語言資源網/, "教育部本土語言資源網", "https://language.moe.gov.tw/"],
+    [/教育部/, "教育部", "https://www.edu.tw/"],
+    [/國立臺?灣文學館/, "國立臺灣文學館", "https://www.nmtl.gov.tw/"],
+    [/國家文化記憶庫/, "國家文化記憶庫", "https://tcmb.culture.tw/"],
+    [/臺灣華文電子書庫|國家圖書館/, "國家圖書館電子書庫", "https://taiwanebook.ncl.edu.tw/"],
+    [/臺北市立圖書館/, "臺北市立圖書館", "https://tpml.gov.taipei/"],
+    [/影視及流行音樂產業局|金曲獎/, "文化部影視及流行音樂局", "https://www.bamid.gov.tw/"],
+    [/文化部/, "文化部", "https://www.moc.gov.tw/"],
+    [/金馬/, "台北金馬影展", "https://www.goldenhorse.org.tw/"],
+    [/奧斯卡|美國影藝學院|美國電影藝術與科學學院/, "奧斯卡官方網站", "https://www.oscars.org/"],
+    [/香港電影金像獎/, "香港電影金像獎", "https://www.hkfaa.com/"],
+    [/葛萊美|Recording Academy/, "葛萊美獎官網", "https://www.grammy.com/"],
+    [/Billboard|告示牌/, "Billboard 榜單", "https://www.billboard.com/"],
+    [/諾貝爾/, "諾貝爾獎官網", "https://www.nobelprize.org/"],
+    [/聯合國/, "聯合國官網", "https://www.un.org/"],
+    [/NASA/, "NASA 官網", "https://www.nasa.gov/"],
+    [/IUPAC/, "IUPAC 化學聯合會", "https://iupac.org/"],
+    [/國際度量衡局|BIPM/, "BIPM 國際度量衡局", "https://www.bipm.org/"],
+    [/MDN/, "MDN Web Docs", "https://developer.mozilla.org/zh-TW/"],
+    [/W3C/, "W3C 網頁標準", "https://www.w3.org/"],
+    [/OWASP/, "OWASP 資安指南", "https://owasp.org/"],
+    [/IETF|RFC/, "IETF RFC 標準庫", "https://www.rfc-editor.org/"],
+    [/Git 官方/, "Git 官方文件", "https://git-scm.com/doc"],
+    [/Python 官方/, "Python 官方文件", "https://docs.python.org/zh-tw/3/"],
+    [/PostgreSQL/, "PostgreSQL 官方文件", "https://www.postgresql.org/docs/"]
+  ];
+
+  function resolveSourceLinks(current) {
+    const src = String((current && current.source) || "");
+    const links = [];
+    const seenUrls = new Set();
+
+    for (const [pattern, label, url] of VERIFIED_SOURCE_RULES) {
+      if (pattern.test(src) && !seenUrls.has(url)) {
+        seenUrls.add(url);
+        links.push({ label: `🔗 前往${label} ↗`, url });
+        if (links.length >= 2) break;
+      }
+    }
+
+    const ansText =
+      current && Array.isArray(current.options) && typeof current.answer === "number"
+        ? String(current.options[current.answer] || "").trim()
+        : "";
+    const isOriginalJoke = /原創問答|原創創作|冷笑話改編|歇後語整理改編/.test(src);
+    if (ansText && !isOriginalJoke) {
+      links.push({
+        label: `🔎 維基百科查「${ansText.slice(0, 14)}${ansText.length > 14 ? "…" : ""}」 ↗`,
+        url: `https://zh.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(ansText)}`
+      });
+    }
+    return links;
   }
 
   function handleAnswer(selectedIndex) {
@@ -1491,12 +1582,24 @@
       els.feedbackOptionList.hidden = false;
     }
 
-    if (els.feedbackSource) {
+    if (els.feedbackSourceWrap || els.feedbackSource) {
       if (current.source) {
-        els.feedbackSource.textContent = `📚 參考來源：${current.source}`;
-        els.feedbackSource.hidden = false;
+        if (els.feedbackSource) els.feedbackSource.textContent = `📚 參考來源：${current.source}`;
+        if (els.feedbackSourceLinks) {
+          els.feedbackSourceLinks.replaceChildren();
+          resolveSourceLinks(current).forEach((link) => {
+            const a = document.createElement("a");
+            a.className = "source-link-btn";
+            a.href = link.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = link.label;
+            els.feedbackSourceLinks.appendChild(a);
+          });
+        }
+        if (els.feedbackSourceWrap) els.feedbackSourceWrap.hidden = false;
       } else {
-        els.feedbackSource.hidden = true;
+        if (els.feedbackSourceWrap) els.feedbackSourceWrap.hidden = true;
       }
     }
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>聰明大挑戰</title>
-  <link rel="stylesheet" href="style.css?v=20261223a">
+  <link rel="stylesheet" href="style.css?v=20261223b">
 </head>
 <body>
   <div class="app-shell">
@@ -259,7 +259,10 @@
           <p id="feedback-title" class="feedback-title"></p>
           <p id="feedback-explanation" class="feedback-explanation"></p>
           <ul id="feedback-option-list" class="feedback-option-list" hidden></ul>
-          <p id="feedback-source" class="feedback-source" hidden></p>
+          <div id="feedback-source-wrap" class="feedback-source-wrap" hidden>
+            <p id="feedback-source" class="feedback-source"></p>
+            <div id="feedback-source-links" class="feedback-source-links"></div>
+          </div>
           <div class="feedback-actions">
             <button type="button" id="next-btn" class="btn btn-primary">下一題 ➡️</button>
             <button type="button" id="report-question-btn" class="btn btn-ghost btn-sm">🚩 回報此題</button>
@@ -352,6 +355,6 @@
   </div>
 
   <script src="questions.js?v=20261222l"></script>
-  <script src="script.js?v=20261223a"></script>
+  <script src="script.js?v=20261223b"></script>
 </body>
 </html>

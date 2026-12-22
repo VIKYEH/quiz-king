@@ -898,11 +898,43 @@ select:focus {
   color: #334155;
 }
 
-.feedback-source {
+.feedback-source-wrap {
   margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.feedback-source {
+  margin: 0;
   font-size: 0.82rem;
   color: #475569;
   font-weight: 600;
+}
+
+.feedback-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.source-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.source-link-btn:hover {
+  background: #dbeafe;
+  text-decoration: underline;
 }
 
 .feedback-actions {

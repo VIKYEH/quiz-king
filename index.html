@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>聰明大挑戰</title>
-  <link rel="stylesheet" href="style.css?v=20261222d">
+  <link rel="stylesheet" href="style.css?v=20261222k">
 </head>
 <body>
   <div class="app-shell">
@@ -141,6 +141,60 @@
           <ol id="home-leaderboard-list" class="leaderboard-list"></ol>
           <p id="home-leaderboard-empty" class="empty-hint">目前還沒有挑戰紀錄，快來搶下第一名！</p>
         </div>
+
+        <div class="suggestion-bar" id="suggestion-box">
+          <button
+            type="button"
+            id="suggestion-toggle-btn"
+            class="suggestion-toggle"
+            aria-expanded="false"
+            aria-controls="suggestion-panel"
+          >
+            <span>📬 玩家意見箱：許願新題、吐槽或回報題目勘誤</span>
+            <span id="suggestion-arrow" class="changelog-arrow">填寫 ▾</span>
+          </button>
+          <div id="suggestion-panel" class="suggestion-panel" hidden>
+            <form id="suggestion-form" class="suggestion-form">
+              <div class="suggestion-grid">
+                <select id="suggestion-type" aria-label="意見類型">
+                  <option value="許願新題目">💡 許願新題目 / 冷笑話投稿</option>
+                  <option value="題目有誤 / 建議修正">🚩 題目有誤 / 建議修正</option>
+                  <option value="玩法或計分建議">⚙️ 玩法或計分建議</option>
+                  <option value="鼓勵與吐槽">💬 鼓勵與吐槽</option>
+                </select>
+                <input
+                  id="suggestion-author"
+                  type="text"
+                  maxlength="20"
+                  placeholder="你的暱稱（可匿名留空）"
+                >
+              </div>
+              <input
+                id="suggestion-question-ref"
+                type="text"
+                maxlength="200"
+                placeholder="相關題目（選填；或於答題後點「🚩 回報此題」自動帶入）"
+              >
+              <textarea
+                id="suggestion-content"
+                rows="3"
+                minlength="2"
+                maxlength="500"
+                placeholder="寫下你想新增的題庫主題、好笑的冷笑話、或覺得哪一題有問題..."
+                required
+              ></textarea>
+              <div class="suggestion-footer">
+                <span id="suggestion-count" class="suggestion-count">0 / 500 字</span>
+                <button type="submit" id="suggestion-submit-btn" class="btn btn-primary btn-sm">📨 送出意見</button>
+              </div>
+              <p id="suggestion-status" class="field-hint auth-message" hidden></p>
+            </form>
+            <div id="suggestion-history" class="suggestion-history" hidden>
+              <p class="suggestion-history-title">🕒 我最近送出的意見（僅顯示於此裝置）</p>
+              <ul id="suggestion-history-list" class="suggestion-history-list"></ul>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 答題畫面 -->
@@ -187,7 +241,25 @@
           <p id="feedback-explanation" class="feedback-explanation"></p>
           <ul id="feedback-option-list" class="feedback-option-list" hidden></ul>
           <p id="feedback-source" class="feedback-source" hidden></p>
-          <button type="button" id="next-btn" class="btn btn-primary">下一題 ➡️</button>
+          <div class="feedback-actions">
+            <button type="button" id="next-btn" class="btn btn-primary">下一題 ➡️</button>
+            <button type="button" id="report-question-btn" class="btn btn-ghost btn-sm">🚩 回報此題</button>
+          </div>
+          <form id="quiz-report-form" class="quiz-report-box" hidden>
+            <textarea
+              id="quiz-report-input"
+              rows="2"
+              minlength="2"
+              maxlength="500"
+              placeholder="請問這題哪裡有誤或想建議怎麼修改？（例如：答案疑似有錯、選項解說不清楚...）"
+              required
+            ></textarea>
+            <div class="quiz-report-actions">
+              <button type="submit" id="quiz-report-submit-btn" class="btn btn-secondary btn-sm">📨 送出回報</button>
+              <button type="button" id="quiz-report-cancel-btn" class="btn btn-ghost btn-sm">取消</button>
+            </div>
+            <p id="quiz-report-status" class="field-hint auth-message" hidden></p>
+          </form>
         </div>
       </section>
 
@@ -259,6 +331,6 @@
   </div>
 
   <script src="questions.js?v=20261222f"></script>
-  <script src="script.js?v=20261222j"></script>
+  <script src="script.js?v=20261222k"></script>
 </body>
 </html>

@@ -28,13 +28,24 @@
   const SEEN_CHANGELOG_VERSION_KEY = "quiz_king_seen_version_v1";
   const SUPABASE_AUTH_KEY = "quiz_king_supabase_auth_v1";
   const ACCOUNT_NAMES_KEY = "quiz_king_account_names_v1";
+  const FEEDBACK_STORAGE_KEY = "quiz_king_feedback_v1";
+  const FEEDBACK_COOLDOWN_MS = 10000;
   const SUPABASE_URL = "https://uwixdqmzvwghllccmnjl.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1EFu8LrWP0aAvZQpkI7dGg_rUHXVXPx";
   const MAX_LEADERBOARD = 10;
   const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
-  const APP_VERSION = "2026-12-22-j";
+  const APP_VERSION = "2026-12-22-k";
   const CHANGELOG_ENTRIES = [
+    {
+      version: "2026-12-22-k",
+      date: "2026/12/22",
+      title: "新增「玩家意見箱」與答題「回報此題」功能",
+      items: [
+        "首頁新增可收合「📬 玩家意見箱」，支援許願新題目、冷笑話投稿、玩法建議與題目勘誤。",
+        "答題詳解下方新增「🚩 回報此題」快捷鈕，可自動帶入該題題幹立即回報，無需離開挑戰。"
+      ]
+    },
     {
       version: "2026-12-22-j",
       date: "2026/12/22",
@@ -136,6 +147,19 @@
     clearLeaderboardBtn: document.getElementById("clear-leaderboard-btn"),
     homeLeaderboardList: document.getElementById("home-leaderboard-list"),
     homeLeaderboardEmpty: document.getElementById("home-leaderboard-empty"),
+    suggestionToggleBtn: document.getElementById("suggestion-toggle-btn"),
+    suggestionArrow: document.getElementById("suggestion-arrow"),
+    suggestionPanel: document.getElementById("suggestion-panel"),
+    suggestionForm: document.getElementById("suggestion-form"),
+    suggestionType: document.getElementById("suggestion-type"),
+    suggestionAuthor: document.getElementById("suggestion-author"),
+    suggestionQuestionRef: document.getElementById("suggestion-question-ref"),
+    suggestionContent: document.getElementById("suggestion-content"),
+    suggestionCount: document.getElementById("suggestion-count"),
+    suggestionSubmitBtn: document.getElementById("suggestion-submit-btn"),
+    suggestionStatus: document.getElementById("suggestion-status"),
+    suggestionHistory: document.getElementById("suggestion-history"),
+    suggestionHistoryList: document.getElementById("suggestion-history-list"),
     questionProgress: document.getElementById("question-progress"),
     currentScore: document.getElementById("current-score"),
     currentStreak: document.getElementById("current-streak"),
@@ -154,6 +178,12 @@
     feedbackOptionList: document.getElementById("feedback-option-list"),
     feedbackSource: document.getElementById("feedback-source"),
     nextBtn: document.getElementById("next-btn"),
+    reportQuestionBtn: document.getElementById("report-question-btn"),
+    quizReportForm: document.getElementById("quiz-report-form"),
+    quizReportInput: document.getElementById("quiz-report-input"),
+    quizReportSubmitBtn: document.getElementById("quiz-report-submit-btn"),
+    quizReportCancelBtn: document.getElementById("quiz-report-cancel-btn"),
+    quizReportStatus: document.getElementById("quiz-report-status"),
     resultPlayer: document.getElementById("result-player"),
     resultTitleBadge: document.getElementById("result-title-badge"),
     resultScore: document.getElementById("result-score"),
@@ -1013,6 +1043,9 @@
       els.feedbackSource.textContent = "";
       els.feedbackSource.hidden = true;
     }
+    if (els.quizReportForm) els.quizReportForm.hidden = true;
+    if (els.quizReportInput) els.quizReportInput.value = "";
+    showAuthFeedback(els.quizReportStatus, "", false);
     els.optionsContainer.replaceChildren();
 
     current.options.forEach((optionText, index) => {
@@ -1768,6 +1801,238 @@
     els.changelogToggleBtn.addEventListener("click", toggleChangelog);
   }
 
+  let feedbackHistoryFallback = [];
+  let lastFeedbackSubmitAt = 0;
+
+  function readFeedbackHistory() {
+    try {
+      const raw = localStorage.getItem(FEEDBACK_STORAGE_KEY);
+      const parsed = JSON.parse(raw || "[]");
+      if (Array.isArray(parsed)) {
+        feedbackHistoryFallback = parsed;
+        return parsed;
+      }
+    } catch (err) {}
+    return feedbackHistoryFallback;
+  }
+
+  function saveFeedbackHistoryItem(item) {
+    const list = readFeedbackHistory().slice(0, 4);
+    list.unshift(item);
+    feedbackHistoryFallback = list;
+    try {
+      localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(list));
+    } catch (err) {}
+    renderFeedbackHistory();
+  }
+
+  function renderFeedbackHistory() {
+    if (!els.suggestionHistory || !els.suggestionHistoryList) return;
+    const list = readFeedbackHistory();
+    els.suggestionHistory.hidden = list.length === 0;
+    els.suggestionHistoryList.replaceChildren();
+    list.forEach((item) => {
+      const li = document.createElement("li");
+      li.className = "suggestion-history-item";
+
+      const meta = document.createElement("div");
+      meta.className = "suggestion-history-meta";
+
+      const left = document.createElement("span");
+      left.textContent = `${item.type}・${item.author}`;
+
+      const right = document.createElement("span");
+      right.textContent = item.synced ? "☁️ 已送出" : "💾 本機暫存";
+
+      meta.append(left, right);
+
+      const body = document.createElement("div");
+      body.textContent = item.questionRef ? `[${item.questionRef}] ${item.content}` : item.content;
+
+      li.append(meta, body);
+      els.suggestionHistoryList.appendChild(li);
+    });
+  }
+
+  function updateSuggestionCharCount() {
+    if (!els.suggestionCount || !els.suggestionContent) return;
+    const len = els.suggestionContent.value.length;
+    els.suggestionCount.textContent = `${len} / 500 字`;
+  }
+
+  function prefillFeedbackAuthor() {
+    if (!els.suggestionAuthor || els.suggestionAuthor.value.trim()) return;
+    const session = readAuthSession();
+    if (session) {
+      els.suggestionAuthor.value = getResolvedAccountName(session);
+    } else if (els.playerName && els.playerName.value.trim()) {
+      els.suggestionAuthor.value = els.playerName.value.trim().slice(0, 20);
+    }
+  }
+
+  function toggleSuggestionBox() {
+    if (!els.suggestionPanel || !els.suggestionToggleBtn) return;
+    const opening = els.suggestionPanel.hidden;
+    els.suggestionPanel.hidden = !opening;
+    if (els.suggestionToggleBtn.setAttribute) {
+      els.suggestionToggleBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+    }
+    if (els.suggestionArrow) {
+      els.suggestionArrow.textContent = opening ? "收起 ▴" : "填寫 ▾";
+    }
+    if (opening) {
+      prefillFeedbackAuthor();
+      renderFeedbackHistory();
+      updateSuggestionCharCount();
+    }
+  }
+
+  async function submitFeedbackEntry(opts) {
+    const content = String(opts.content || "").trim();
+    const type = String(opts.type || "許願新題目").trim();
+    const questionRef = String(opts.questionRef || "").trim().slice(0, 200);
+    const statusEl = opts.statusEl;
+    const submitBtn = opts.submitBtn;
+
+    if (content.length < 2) {
+      showAuthFeedback(statusEl, "請至少輸入 2 個字的意見內容。", true);
+      return false;
+    }
+
+    const now = Date.now();
+    if (now - lastFeedbackSubmitAt < FEEDBACK_COOLDOWN_MS) {
+      showAuthFeedback(statusEl, "送出太快囉，請稍候 10 秒再送下一則。", true);
+      return false;
+    }
+
+    const session = await ensureValidSession();
+    const fallbackAuthor = session
+      ? getResolvedAccountName(session)
+      : (els.playerName && els.playerName.value.trim()) || "匿名玩家";
+    const authorName = (String(opts.author || "").trim() || fallbackAuthor).slice(0, 20);
+
+    if (submitBtn) submitBtn.disabled = true;
+    showAuthFeedback(statusEl, "正在送出你的意見...", false);
+
+    const payload = {
+      user_id: session ? session.user.id : null,
+      author_name: authorName,
+      feedback_type: type,
+      question_ref: questionRef,
+      content: content.slice(0, 500),
+      app_version: APP_VERSION
+    };
+
+    let cloudSaved = false;
+    let tableMissing = false;
+    if (canUseFetch()) {
+      try {
+        await supabaseRequest("/rest/v1/quiz_feedback", {
+          method: "POST",
+          accessToken: session ? session.access_token : undefined,
+          headers: {
+            "Content-Type": "application/json",
+            Prefer: "return=minimal"
+          },
+          body: payload
+        });
+        cloudSaved = true;
+      } catch (err) {
+        const msg = String((err && err.message) || "");
+        if ((err && err.status === 404) || /quiz_feedback|PGRST205|does not exist/i.test(msg)) {
+          tableMissing = true;
+        } else {
+          if (submitBtn) submitBtn.disabled = false;
+          showAuthFeedback(statusEl, `⚠️ 送出失敗：${translateAuthError(msg)}`, true);
+          return false;
+        }
+      }
+    }
+
+    lastFeedbackSubmitAt = Date.now();
+    saveFeedbackHistoryItem({
+      type,
+      author: authorName,
+      questionRef,
+      content: payload.content,
+      synced: cloudSaved,
+      createdAt: new Date().toISOString()
+    });
+
+    if (submitBtn) submitBtn.disabled = false;
+    if (typeof opts.onSuccess === "function") opts.onSuccess();
+
+    if (cloudSaved) {
+      showAuthFeedback(statusEl, "✅ 已送出至雲端意見箱，感謝你的回饋！", false);
+    } else if (tableMissing) {
+      showAuthFeedback(
+        statusEl,
+        "💾 已先儲存於此裝置紀錄（請於 Supabase 建立 quiz_feedback 資料表以開啟雲端收集）。",
+        false
+      );
+    } else {
+      showAuthFeedback(statusEl, "💾 已保存你的意見紀錄，感謝回饋！", false);
+    }
+    return true;
+  }
+
+  if (els.suggestionToggleBtn) {
+    els.suggestionToggleBtn.addEventListener("click", toggleSuggestionBox);
+  }
+  if (els.suggestionContent) {
+    els.suggestionContent.addEventListener("input", updateSuggestionCharCount);
+  }
+  if (els.suggestionForm) {
+    els.suggestionForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await submitFeedbackEntry({
+        type: els.suggestionType ? els.suggestionType.value : "許願新題目",
+        author: els.suggestionAuthor ? els.suggestionAuthor.value : "",
+        questionRef: els.suggestionQuestionRef ? els.suggestionQuestionRef.value : "",
+        content: els.suggestionContent ? els.suggestionContent.value : "",
+        statusEl: els.suggestionStatus,
+        submitBtn: els.suggestionSubmitBtn,
+        onSuccess: () => {
+          if (els.suggestionContent) els.suggestionContent.value = "";
+          if (els.suggestionQuestionRef) els.suggestionQuestionRef.value = "";
+          updateSuggestionCharCount();
+        }
+      });
+    });
+  }
+  if (els.reportQuestionBtn && els.quizReportForm) {
+    els.reportQuestionBtn.addEventListener("click", () => {
+      els.quizReportForm.hidden = !els.quizReportForm.hidden;
+      showAuthFeedback(els.quizReportStatus, "", false);
+    });
+  }
+  if (els.quizReportCancelBtn && els.quizReportForm) {
+    els.quizReportCancelBtn.addEventListener("click", () => {
+      els.quizReportForm.hidden = true;
+      showAuthFeedback(els.quizReportStatus, "", false);
+    });
+  }
+  if (els.quizReportForm) {
+    els.quizReportForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const current = state.questions && state.questions[state.currentIndex];
+      const qRef = current ? `${current.category}/${current.difficulty}: ${current.question}` : "";
+      const session = readAuthSession();
+      const author = session ? getResolvedAccountName(session) : state.playerName;
+      await submitFeedbackEntry({
+        type: "題目有誤 / 建議修正",
+        author,
+        questionRef: qRef,
+        content: els.quizReportInput ? els.quizReportInput.value : "",
+        statusEl: els.quizReportStatus,
+        submitBtn: els.quizReportSubmitBtn,
+        onSuccess: () => {
+          if (els.quizReportInput) els.quizReportInput.value = "";
+        }
+      });
+    });
+  }
+
   els.startForm.addEventListener("submit", startRound);
   els.playerName.addEventListener("input", () => {
     hasUserEditedPlayerName = true;
@@ -1801,6 +2066,8 @@
   }
 
   renderChangelog();
+  renderFeedbackHistory();
+  updateSuggestionCharCount();
   updateAuthUI();
   prefillLoggedInPlayerName(false);
   updateGuestPreview();

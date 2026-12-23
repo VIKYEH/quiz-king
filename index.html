@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="141tvmCnPdMXGiG5_qz_HaFLDkwXPD7TuqYhkLoSiP0" />
   <title>聰明大挑戰｜線上益智問答與冷笑話猜謎（2,200 題免費挑戰）</title>
-  <meta name="description" content="「聰明大挑戰」是一款免費線上益智問答遊戲，收錄生活常識、歷史地理、自然、電腦程式、文學、電影、公民、台灣政治、流行樂曲與台灣燈謎冷笑話等 11 類共 2,200 題。每題限時 15 秒、四選項逐一詳解＋權威參考來源，支援賽季雲端排行榜！">
+  <meta name="description" content="「聰明大挑戰」是一款免費線上益智問答遊戲，收錄生活常識、歷史地理、自然、電腦程式、文學、電影、公民、台灣政治、流行樂曲與台灣燈謎冷笑話等 11 類共 2,200 題。每題限時 20 秒、四選項逐一詳解＋權威參考來源，支援賽季雲端排行榜！">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://quiz-king.yehvik.workers.dev/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="聰明大挑戰">
   <meta property="og:title" content="聰明大挑戰｜線上益智問答與台灣燈謎冷笑話">
-  <meta property="og:description" content="11 大主題共 2,200 題，每題限時 15 秒！作答立即看四選項詳解，還能與全網玩家競爭賽季雲端排行榜。">
+  <meta property="og:description" content="11 大主題共 2,200 題，每題限時 20 秒！作答立即看四選項詳解，還能與全網玩家競爭賽季雲端排行榜。">
   <meta property="og:url" content="https://quiz-king.yehvik.workers.dev/">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="聰明大挑戰｜線上益智問答與台灣燈謎冷笑話">
-  <meta name="twitter:description" content="11 大主題共 2,200 題，每題限時 15 秒，四選項逐一詳解＋賽季雲端榜！">
+  <meta name="twitter:description" content="11 大主題共 2,200 題，每題限時 20 秒，四選項逐一詳解＋賽季雲端榜！">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -27,7 +27,7 @@
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
     "inLanguage": "zh-Hant",
-    "description": "免費線上益智問答遊戲，收錄 11 類共 2,200 題常識、科學、時事與台灣燈謎冷笑話，支援限時 15 秒挑戰、四選項詳細解說與賽季雲端排行榜。",
+    "description": "免費線上益智問答遊戲，收錄 11 類共 2,200 題常識、科學、時事與台灣燈謎冷笑話，支援限時 20 秒挑戰、四選項詳細解說與賽季雲端排行榜。",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -162,12 +162,12 @@
               </div>
 
               <div class="form-group">
-                <label for="difficulty-select">難度（依知識門檻區分，皆限時 15 秒）</label>
+                <label for="difficulty-select">難度（依知識門檻區分，皆限時 20 秒）</label>
                 <select id="difficulty-select">
-                  <option value="簡單">簡單（大眾入門常識，每題 15 秒）</option>
-                  <option value="普通" selected>普通（進階通識／延伸知識，每題 15 秒）</option>
-                  <option value="困難">困難（深度專業／冷門挑戰，每題 15 秒）</option>
-                  <option value="綜合難度">綜合難度（混合三難度，每題 15 秒）</option>
+                  <option value="簡單">簡單（大眾入門常識，每題 20 秒）</option>
+                  <option value="普通" selected>普通（進階通識／延伸知識，每題 20 秒）</option>
+                  <option value="困難">困難（深度專業／冷門挑戰，每題 20 秒）</option>
+                  <option value="綜合難度">綜合難度（混合三難度，每題 20 秒）</option>
                 </select>
               </div>
             </div>
@@ -175,16 +175,16 @@
             <div class="rules-summary rules-compact">
               <div class="rules-compact-head">
                 <button type="button" id="rules-toggle-btn" class="rules-toggle-btn" aria-expanded="false" aria-controls="rules-panel">
-                  <span>📜 計分規則（每題 15 秒・滿分 2,900）</span>
+                  <span>📜 計分規則（每題 20 秒・滿分 2,900）</span>
                   <span id="rules-arrow" class="changelog-arrow">查看 ▾</span>
                 </button>
                 <span id="seen-progress" class="seen-chip"></span>
               </div>
               <div id="rules-panel" class="rules-panel" hidden>
                 <ul>
-                  <li>每局固定 <strong>10 題</strong>，選項順序每局隨機洗牌</li>
+                  <li>每局固定 <strong>10 題</strong>（每題 <strong>20 秒</strong>），選項順序隨機洗牌</li>
                   <li>難度底分：簡單 <strong>100 分</strong>｜普通／綜合 <strong>120 分</strong>｜困難 <strong>150 分</strong></li>
-                  <li>速度加分：<strong>100 − 花費秒數 × 10 分</strong>（最低 0 分）</li>
+                  <li>速度加分：<strong>100 − 花費秒數 × 10 分</strong>（最低 0 分；超過 10 秒答對仍可得完整底分與連勝）</li>
                   <li>連續答對第 3 題起，每題額外連勝加成 <strong>+50 分</strong>；答錯或超時歸零</li>
                   <li>稱號判定：8–10 題 <strong>金腦袋</strong>｜5–7 題 <strong>有腦袋</strong>｜0–4 題 <strong>膝蓋</strong></li>
                 </ul>
@@ -211,7 +211,7 @@
                 <button type="button" id="clear-leaderboard-btn" class="btn btn-ghost btn-sm" hidden>清除本機紀錄</button>
               </div>
             </div>
-            <p class="season-hint-line">💡 舊計分制封存於「賽季 1 歷史榜」，賽季 2 統一 15 秒計分。</p>
+            <p class="season-hint-line">💡 舊計分制封存於「賽季 1 歷史榜」，賽季 2 統一 20 秒作答、依花費秒數計分。</p>
             <p id="home-leaderboard-note" class="empty-hint"></p>
             <ol id="home-leaderboard-list" class="leaderboard-list leaderboard-list-fixed"></ol>
             <p id="home-leaderboard-empty" class="empty-hint">賽季 2 目前還沒有挑戰紀錄，快來搶下第一名！</p>
@@ -304,7 +304,7 @@
           </div>
           <div class="hud-item timer-box">
             <span class="hud-label">剩餘秒數</span>
-            <strong id="timer-text">15s</strong>
+            <strong id="timer-text">20s</strong>
           </div>
         </div>
 
@@ -426,6 +426,6 @@
   </div>
 
   <script src="questions.js?v=20261222l"></script>
-  <script src="script.js?v=20261224b"></script>
+  <script src="script.js?v=20261224c"></script>
 </body>
 </html>

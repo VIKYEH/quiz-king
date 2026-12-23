@@ -5,10 +5,10 @@
 
   const QUESTIONS_PER_ROUND = 10;
   const DIFFICULTY_SECONDS = {
-    "簡單": 15,
-    "普通": 15,
-    "困難": 15,
-    "綜合難度": 15
+    "簡單": 20,
+    "普通": 20,
+    "困難": 20,
+    "綜合難度": 20
   };
   const DIFFICULTY_BASE_POINTS = {
     "簡單": 100,
@@ -37,8 +37,17 @@
   const MAX_LEADERBOARD = 10;
   const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
-  const APP_VERSION = "2026-12-24-a";
+  const APP_VERSION = "2026-12-24-b";
   const CHANGELOG_ENTRIES = [
+    {
+      version: "2026-12-24-b",
+      date: "2026/12/24",
+      title: "⏱️ 全難度統一放寬為每題 20 秒（保留 2,900 滿分公平計分制）",
+      items: [
+        "考量部分玩家閱讀較長題幹需要更多時間，將簡單／普通／困難／綜合難度一律放寬為每題限時 20 秒。",
+        "速度加分與滿分規則不變（前 10 秒內作答依速度加分、滿分仍為 2,900 分），第 11–20 秒答對仍可拿滿該難度底分與連勝加成，賽季 2 榜單延續累積不重置。"
+      ]
+    },
     {
       version: "2026-12-24-a",
       date: "2026/12/24",
@@ -1767,9 +1776,9 @@
         } else if (cloudLoadError) {
           noteEl.textContent = `⚠️ ${cloudLoadError}`;
         } else if (cloudEntries.length > 0) {
-          noteEl.textContent = `目前賽季 2 共 ${cloudEntries.length} 位帳號上榜（每人限 1 席次，統一 15 秒公平計分）`;
+          noteEl.textContent = `目前賽季 2 共 ${cloudEntries.length} 位帳號上榜（每人限 1 席次，統一 20 秒公平計分）`;
         } else {
-          noteEl.textContent = "賽季 2 新榜已開跑（統一 15 秒計時、理論滿分 2,900 分），快來搶下首榜！";
+          noteEl.textContent = "賽季 2 新榜已開跑（統一 20 秒計時、理論滿分 2,900 分），快來搶下首榜！";
         }
       }
       renderLeaderboard(

@@ -354,7 +354,7 @@
     ) {
       return "/api/presence-meta";
     }
-    return "https://quiz-king.yehvik.workers.dev/api/presence-meta";
+    return "https://quiz-king.kneeeee.workers.dev/api/presence-meta";
   }
 
   async function fetchPresenceMetaOnce() {

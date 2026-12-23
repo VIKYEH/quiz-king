@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /api/
 
-Sitemap: https://quiz-king.yehvik.workers.dev/sitemap.xml
+Sitemap: https://quiz-king.kneeeee.workers.dev/sitemap.xml

@@ -4,7 +4,6 @@
   const SUPABASE_URL = "https://uwixdqmzvwghllccmnjl.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1EFu8LrWP0aAvZQpkI7dGg_rUHXVXPx";
   const SUPABASE_AUTH_KEY = "quiz_king_supabase_auth_v1";
-  const ADMIN_EMAIL = "yehvik@gmail.com";
   const ONLINE_WINDOW_MS = 65000;
   const AUTO_REFRESH_MS = 10000;
 
@@ -23,6 +22,20 @@
     passwordInput: document.getElementById("admin-password"),
     forgotBtn: document.getElementById("admin-forgot-btn"),
     authMsg: document.getElementById("admin-auth-msg"),
+    mfaSetupBox: document.getElementById("admin-mfa-setup-box"),
+    mfaQrImg: document.getElementById("admin-mfa-qr"),
+    mfaSecretText: document.getElementById("admin-mfa-secret"),
+    mfaRefreshQrBtn: document.getElementById("admin-mfa-refresh-qr-btn"),
+    mfaSetupForm: document.getElementById("admin-mfa-setup-form"),
+    mfaSetupCode: document.getElementById("admin-mfa-setup-code"),
+    mfaSetupBtn: document.getElementById("admin-mfa-setup-btn"),
+    mfaSetupMsg: document.getElementById("admin-mfa-setup-msg"),
+    mfaVerifyBox: document.getElementById("admin-mfa-verify-box"),
+    mfaVerifyForm: document.getElementById("admin-mfa-verify-form"),
+    mfaVerifyCode: document.getElementById("admin-mfa-verify-code"),
+    mfaVerifyBtn: document.getElementById("admin-mfa-verify-btn"),
+    mfaVerifyMsg: document.getElementById("admin-mfa-verify-msg"),
+    authDbWarning: document.getElementById("admin-auth-db-warning"),
     dashboard: document.getElementById("admin-dashboard"),
     lastUpdated: document.getElementById("admin-last-updated"),
     autoRefreshToggle: document.getElementById("admin-autorefresh-toggle"),
@@ -57,6 +70,15 @@
   let boardRowsS2 = [];
   let boardRowsS1 = [];
   let isLoading = false;
+  let adminAccessState = {
+    checkedToken: "",
+    checking: false,
+    isAdminAccount: false,
+    is2faReady: false,
+    verifiedFactorId: "",
+    setupFactor: null,
+    sqlMissing: false
+  };
 
   function canUseFetch() {
     return typeof fetch === "function";
@@ -117,11 +139,38 @@
     return session;
   }
 
+  function getTokenAal(token) {
+    try {
+      const parts = String(token || "").split(".");
+      if (parts.length < 2 || typeof atob !== "function") return "";
+      const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+      const pad = b64.length % 4 === 0 ? b64 : b64 + "=".repeat(4 - (b64.length % 4));
+      const payload = JSON.parse(atob(pad));
+      return String((payload && payload.aal) || "");
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function resetAdminAccessState() {
+    adminAccessState = {
+      checkedToken: "",
+      checking: false,
+      isAdminAccount: false,
+      is2faReady: false,
+      verifiedFactorId: "",
+      setupFactor: null,
+      sqlMissing: false
+    };
+  }
+
   function isAdminSession(session) {
     return Boolean(
       session &&
-        session.user &&
-        String(session.user.email || "").trim().toLowerCase() === ADMIN_EMAIL
+        session.access_token &&
+        adminAccessState.checkedToken === session.access_token &&
+        adminAccessState.isAdminAccount &&
+        adminAccessState.is2faReady
     );
   }
 
@@ -657,27 +706,233 @@
     }
   }
 
+  async function startTotpEnrollment(session) {
+    if (!session || !session.access_token) return;
+    try {
+      const userData = await supabaseRequest("/auth/v1/user", {
+        method: "GET",
+        accessToken: session.access_token
+      });
+      const existing = Array.isArray(userData && userData.factors) ? userData.factors : [];
+      for (const f of existing) {
+        if (f && f.factor_type === "totp" && f.status !== "verified" && f.id) {
+          try {
+            await supabaseRequest(`/auth/v1/factors/${encodeURIComponent(f.id)}`, {
+              method: "DELETE",
+              accessToken: session.access_token
+            });
+          } catch (delErr) {}
+        }
+      }
+      const enrolled = await supabaseRequest("/auth/v1/factors", {
+        method: "POST",
+        accessToken: session.access_token,
+        headers: { "Content-Type": "application/json" },
+        body: {
+          factor_type: "totp",
+          friendly_name: "Google Authenticator",
+          issuer: "聰明大挑戰後台"
+        }
+      });
+      adminAccessState.setupFactor = enrolled;
+      renderMfaEnrollmentQr(enrolled);
+    } catch (err) {
+      showMessage(
+        els.mfaSetupMsg,
+        `產生 QR Code 失敗：${err && err.message ? err.message : "請稍後重試"}`,
+        true
+      );
+    }
+  }
+
+  function renderMfaEnrollmentQr(factor) {
+    const totp = (factor && factor.totp) || {};
+    const qrRaw = String(totp.qr_code || "").trim();
+    if (els.mfaQrImg) {
+      if (qrRaw) {
+        els.mfaQrImg.src = qrRaw.startsWith("data:")
+          ? qrRaw
+          : `data:image/svg+xml;utf8,${encodeURIComponent(qrRaw)}`;
+        els.mfaQrImg.hidden = false;
+      } else {
+        els.mfaQrImg.hidden = true;
+      }
+    }
+    if (els.mfaSecretText) {
+      els.mfaSecretText.textContent = totp.secret || "（請掃描左側 QR Code）";
+    }
+  }
+
+  async function verifyTotpCode(session, factorId, code, msgEl, submitBtn) {
+    const cleanCode = String(code || "").replace(/\s+/g, "");
+    if (!/^\d{6}$/.test(cleanCode)) {
+      showMessage(msgEl, "請輸入 Google Authenticator 上的 6 位數數字驗證碼。", true);
+      return null;
+    }
+    if (submitBtn) submitBtn.disabled = true;
+    showMessage(msgEl, "正在驗證 6 位數動態代碼...", false);
+    try {
+      const challenge = await supabaseRequest(
+        `/auth/v1/factors/${encodeURIComponent(factorId)}/challenge`,
+        {
+          method: "POST",
+          accessToken: session.access_token,
+          headers: { "Content-Type": "application/json" },
+          body: {}
+        }
+      );
+      const verified = await supabaseRequest(
+        `/auth/v1/factors/${encodeURIComponent(factorId)}/verify`,
+        {
+          method: "POST",
+          accessToken: session.access_token,
+          headers: { "Content-Type": "application/json" },
+          body: {
+            challenge_id: challenge && challenge.id,
+            code: cleanCode
+          }
+        }
+      );
+      const nextSession = saveAuthSession(verified);
+      showMessage(msgEl, "", false);
+      return nextSession;
+    } catch (err) {
+      showMessage(msgEl, `驗證失敗：${err && err.message ? err.message : "請確認最新 6 位數代碼"}`, true);
+      return null;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  }
+
+  async function inspectAdminAndMfa(session, opts) {
+    const force = Boolean(opts && opts.force);
+    if (!session || !session.access_token || !canUseFetch()) {
+      resetAdminAccessState();
+      updateAdminView();
+      return false;
+    }
+    if (!force && adminAccessState.checkedToken === session.access_token) {
+      updateAdminView();
+      return isAdminSession(session);
+    }
+
+    adminAccessState.checking = true;
+    updateAdminView();
+    try {
+      let isAdmin = false;
+      let sqlMissing = false;
+      try {
+        const res = await supabaseRequest("/rest/v1/rpc/is_quiz_admin_account", {
+          method: "POST",
+          accessToken: session.access_token,
+          headers: { "Content-Type": "application/json" },
+          body: {}
+        });
+        isAdmin = res === true;
+      } catch (err) {
+        const msg = String((err && err.message) || "");
+        if ((err && err.status === 404) || /is_quiz_admin_account|PGRST202|does not exist/i.test(msg)) {
+          sqlMissing = true;
+        }
+        isAdmin = false;
+      }
+
+      adminAccessState.checkedToken = session.access_token;
+      adminAccessState.isAdminAccount = isAdmin;
+      adminAccessState.sqlMissing = sqlMissing;
+      adminAccessState.is2faReady = false;
+      adminAccessState.verifiedFactorId = "";
+
+      if (!isAdmin) {
+        adminAccessState.setupFactor = null;
+        return false;
+      }
+
+      const userData = await supabaseRequest("/auth/v1/user", {
+        method: "GET",
+        accessToken: session.access_token
+      });
+      const factors = Array.isArray(userData && userData.factors) ? userData.factors : [];
+      const verifiedTotp = factors.filter((f) => f && f.factor_type === "totp" && f.status === "verified");
+      const aal = getTokenAal(session.access_token);
+
+      if (verifiedTotp.length > 0) {
+        adminAccessState.verifiedFactorId = verifiedTotp[0].id;
+        adminAccessState.setupFactor = null;
+        adminAccessState.is2faReady = aal === "aal2";
+      } else {
+        adminAccessState.is2faReady = false;
+        if (!adminAccessState.setupFactor) {
+          await startTotpEnrollment(session);
+        }
+      }
+      return adminAccessState.is2faReady;
+    } catch (err) {
+      adminAccessState.checkedToken = session.access_token;
+      adminAccessState.isAdminAccount = false;
+      adminAccessState.is2faReady = false;
+      return false;
+    } finally {
+      adminAccessState.checking = false;
+      updateAdminView();
+    }
+  }
+
   function updateAdminView() {
     const session = readAuthSession();
-    const isAdmin = isAdminSession(session);
+    const checked = Boolean(session && adminAccessState.checkedToken === session.access_token);
+    const isAdmin = checked && adminAccessState.isAdminAccount;
+    const is2faReady = isAdmin && adminAccessState.is2faReady;
+    const needsSetup = isAdmin && !is2faReady && !adminAccessState.verifiedFactorId;
+    const needsVerify = isAdmin && !is2faReady && Boolean(adminAccessState.verifiedFactorId);
+
     if (els.logoutBtn) els.logoutBtn.hidden = !session;
-    if (els.loginForm) els.loginForm.hidden = isAdmin;
-    if (els.dashboard) els.dashboard.hidden = !isAdmin;
+    if (els.loginForm) els.loginForm.hidden = Boolean(session);
+    if (els.mfaSetupBox) els.mfaSetupBox.hidden = !needsSetup;
+    if (els.mfaVerifyBox) els.mfaVerifyBox.hidden = !needsVerify;
+    if (els.dashboard) els.dashboard.hidden = !is2faReady;
+    if (els.authDbWarning) {
+      if (session && checked && adminAccessState.sqlMissing) {
+        els.authDbWarning.textContent =
+          "⚠️ 尚未在 Supabase 執行最新「管理員 2FA 權限 SQL」（找不到 is_quiz_admin_account），請先於 Supabase SQL Editor 執行後重新整理。";
+        els.authDbWarning.hidden = false;
+      } else {
+        els.authDbWarning.hidden = true;
+      }
+    }
 
     if (!session) {
       if (els.authStatus) {
-        els.authStatus.textContent = "請使用管理員帳號 yehvik@gmail.com 登入以讀取即時監控資料。";
+        els.authStatus.textContent = "請使用管理員帳號登入，並完成 Google Authenticator 雙重驗證（2FA）。";
+      }
+      return;
+    }
+    if (adminAccessState.checking || !checked) {
+      if (els.authStatus) {
+        els.authStatus.textContent = "⏳ 正在確認管理員權限與 2FA 驗證狀態...";
       }
       return;
     }
     if (!isAdmin) {
       if (els.authStatus) {
-        els.authStatus.textContent = `⚠️ 目前登入帳號為 ${session.user.email}，無開發者權限；請登出後改用 ${ADMIN_EMAIL} 登入。`;
+        els.authStatus.textContent = "⚠️ 目前登入帳號無開發者權限；請登出後改用管理員帳號登入。";
+      }
+      return;
+    }
+    if (needsSetup) {
+      if (els.authStatus) {
+        els.authStatus.textContent = `🔐 已登入管理員（${session.user.email}），請先綁定 Google Authenticator（2FA）以啟用後台。`;
+      }
+      return;
+    }
+    if (needsVerify) {
+      if (els.authStatus) {
+        els.authStatus.textContent = `🔒 已通過密碼登入（${session.user.email}），請輸入 Google Authenticator 6 位數驗證碼。`;
       }
       return;
     }
     if (els.authStatus) {
-      els.authStatus.textContent = `✅ 已驗證管理員身分：${session.user.email}`;
+      els.authStatus.textContent = `✅ 已通過管理員與 Google Authenticator 2FA 雙重驗證：${session.user.email}`;
     }
   }
 
@@ -714,12 +969,74 @@
         const session = saveAuthSession(data);
         if (els.passwordInput) els.passwordInput.value = "";
         showMessage(els.authMsg, "", false);
-        updateAdminView();
-        if (isAdminSession(session)) {
+        const ready = await inspectAdminAndMfa(session, { force: true });
+        if (ready) {
           await loadAllAdminData();
         }
       } catch (err) {
         showMessage(els.authMsg, `登入失敗：${err && err.message ? err.message : "請檢查帳密"}`, true);
+      }
+    });
+  }
+
+  if (els.mfaRefreshQrBtn) {
+    els.mfaRefreshQrBtn.addEventListener("click", async () => {
+      const session = await ensureValidSession();
+      if (session) {
+        await startTotpEnrollment(session);
+      }
+    });
+  }
+
+  if (els.mfaSetupForm) {
+    els.mfaSetupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const session = await ensureValidSession();
+      const factor = adminAccessState.setupFactor;
+      if (!session || !factor || !factor.id) {
+        showMessage(els.mfaSetupMsg, "尚未取得綁定金鑰，請點「重新產生 QR Code」。", true);
+        return;
+      }
+      const nextSession = await verifyTotpCode(
+        session,
+        factor.id,
+        els.mfaSetupCode ? els.mfaSetupCode.value : "",
+        els.mfaSetupMsg,
+        els.mfaSetupBtn
+      );
+      if (nextSession) {
+        if (els.mfaSetupCode) els.mfaSetupCode.value = "";
+        adminAccessState.setupFactor = null;
+        const ready = await inspectAdminAndMfa(nextSession, { force: true });
+        if (ready) {
+          await loadAllAdminData();
+        }
+      }
+    });
+  }
+
+  if (els.mfaVerifyForm) {
+    els.mfaVerifyForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const session = await ensureValidSession();
+      const factorId = adminAccessState.verifiedFactorId;
+      if (!session || !factorId) {
+        showMessage(els.mfaVerifyMsg, "找不到已綁定的驗證裝置，請重新登入後再試。", true);
+        return;
+      }
+      const nextSession = await verifyTotpCode(
+        session,
+        factorId,
+        els.mfaVerifyCode ? els.mfaVerifyCode.value : "",
+        els.mfaVerifyMsg,
+        els.mfaVerifyBtn
+      );
+      if (nextSession) {
+        if (els.mfaVerifyCode) els.mfaVerifyCode.value = "";
+        const ready = await inspectAdminAndMfa(nextSession, { force: true });
+        if (ready) {
+          await loadAllAdminData();
+        }
       }
     });
   }
@@ -785,6 +1102,7 @@
     els.logoutBtn.addEventListener("click", async () => {
       const session = readAuthSession();
       saveAuthSession(null);
+      resetAdminAccessState();
       if (session && session.access_token && canUseFetch()) {
         try {
           await supabaseRequest("/auth/v1/logout", {
@@ -816,9 +1134,9 @@
   checkRecoveryHash();
   updateAdminView();
   if (canUseFetch()) {
-    ensureValidSession().then((session) => {
-      updateAdminView();
-      if (isAdminSession(session)) {
+    ensureValidSession().then(async (session) => {
+      const ready = await inspectAdminAndMfa(session, { force: true });
+      if (ready) {
         loadAllAdminData();
       }
     });

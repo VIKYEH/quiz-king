@@ -44,8 +44,8 @@
       date: "2026/12/23",
       title: "詳解參考來源全面加上「可點擊外部連結」",
       items: [
-        "作答查看四選項解說後，可點擊參考來源按鈕直接前往經實測可用的官方權威網站（全國法規資料庫、司法院、教育部辭典、金馬／奧斯卡／葛萊美、MDN、NASA 等）。",
-        "知識類題目同步提供「🔎 維基百科深入了解」連結，方便延伸查閱。"
+        "作答查看四選項解說後，可點擊參考來源按鈕直接前往經實測可用的官方與權威網站（全國法規資料庫、司法院、教育部辭典、金馬／奧斯卡／葛萊美、MDN、NASA 等）。",
+        "僅連結官方機構、法規資料庫、學術與標準組織等權威來源，不引用共同編輯之百科網站，確保查證準確性。"
       ]
     },
     {
@@ -1447,7 +1447,7 @@
     [/重編國語辭典|教育部辭典/, "教育部重編國語辭典", "https://dict.revised.moe.edu.tw/"],
     [/本土語言資源網/, "教育部本土語言資源網", "https://language.moe.gov.tw/"],
     [/教育部/, "教育部", "https://www.edu.tw/"],
-    [/國立臺?灣文學館/, "國立臺灣文學館", "https://www.nmtl.gov.tw/"],
+    [/國立[臺台]灣文學館/, "國立臺灣文學館", "https://www.nmtl.gov.tw/"],
     [/國家文化記憶庫/, "國家文化記憶庫", "https://tcmb.culture.tw/"],
     [/臺灣華文電子書庫|國家圖書館/, "國家圖書館電子書庫", "https://taiwanebook.ncl.edu.tw/"],
     [/臺北市立圖書館/, "臺北市立圖書館", "https://tpml.gov.taipei/"],
@@ -1485,17 +1485,6 @@
       }
     }
 
-    const ansText =
-      current && Array.isArray(current.options) && typeof current.answer === "number"
-        ? String(current.options[current.answer] || "").trim()
-        : "";
-    const isOriginalJoke = /原創問答|原創創作|冷笑話改編|歇後語整理改編/.test(src);
-    if (ansText && !isOriginalJoke) {
-      links.push({
-        label: `🔎 維基百科查「${ansText.slice(0, 14)}${ansText.length > 14 ? "…" : ""}」 ↗`,
-        url: `https://zh.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(ansText)}`
-      });
-    }
     return links;
   }
 
@@ -1601,7 +1590,8 @@
         if (els.feedbackSource) els.feedbackSource.textContent = `📚 參考來源：${current.source}`;
         if (els.feedbackSourceLinks) {
           els.feedbackSourceLinks.replaceChildren();
-          resolveSourceLinks(current).forEach((link) => {
+          const links = resolveSourceLinks(current);
+          links.forEach((link) => {
             const a = document.createElement("a");
             a.className = "source-link-btn";
             a.href = link.url;
@@ -1610,6 +1600,7 @@
             a.textContent = link.label;
             els.feedbackSourceLinks.appendChild(a);
           });
+          els.feedbackSourceLinks.hidden = links.length === 0;
         }
         if (els.feedbackSourceWrap) els.feedbackSourceWrap.hidden = false;
       } else {

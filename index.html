@@ -3,11 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>聰明大挑戰</title>
-  <link rel="stylesheet" href="style.css?v=20261223b">
+  <title>聰明大挑戰（介面預覽版）</title>
+  <link rel="stylesheet" href="style.css?v=20261224p">
 </head>
-<body>
+<body class="ui-style-a">
   <div class="app-shell">
+    <div id="preview-style-bar" class="preview-style-bar" role="region" aria-label="預覽版排版切換列">
+      <div class="preview-bar-title">
+        <span class="preview-pill">🧪 介面預覽版</span>
+        <span id="preview-style-desc" class="preview-bar-desc">風格 A：單頁精簡＋定高捲動</span>
+      </div>
+      <div class="preview-bar-actions">
+        <button type="button" id="preview-btn-a" class="preview-switch-btn is-active">風格 A：極簡單頁</button>
+        <button type="button" id="preview-btn-b" class="preview-switch-btn">風格 B：雙分頁 App</button>
+      </div>
+    </div>
+
     <header class="app-header">
       <div class="brand">
         <span class="brand-badge">SMART CHALLENGE</span>
@@ -35,182 +46,222 @@
 
       <!-- 首頁畫面 -->
       <section id="home-screen" class="card screen">
-        <div class="changelog-bar" id="changelog-box">
-          <button
-            type="button"
-            id="changelog-toggle-btn"
-            class="changelog-toggle"
-            aria-expanded="false"
-            aria-controls="changelog-panel"
-          >
-            <span class="changelog-summary">
-              <span id="changelog-new-badge" class="changelog-new-badge">NEW</span>
-              <span id="changelog-latest-text">🆕 最近更新內容</span>
-            </span>
-            <span id="changelog-arrow" class="changelog-arrow">展開 ▾</span>
-          </button>
-          <div id="changelog-panel" class="changelog-panel" hidden>
-            <ul id="changelog-list" class="changelog-list"></ul>
+        <div class="home-utility-bar">
+          <div class="utility-pills" id="changelog-box">
+            <button
+              type="button"
+              id="changelog-toggle-btn"
+              class="utility-pill-btn utility-pill-changelog"
+              aria-expanded="false"
+              aria-controls="changelog-panel"
+            >
+              <span class="changelog-summary">
+                <span id="changelog-new-badge" class="changelog-new-badge">NEW</span>
+                <span id="changelog-latest-text">🆕 最近更新內容</span>
+              </span>
+              <span id="changelog-arrow" class="changelog-arrow">展開 ▾</span>
+            </button>
+            <div class="suggestion-bar-inline" id="suggestion-box">
+              <button
+                type="button"
+                id="suggestion-toggle-btn"
+                class="utility-pill-btn utility-pill-suggestion"
+                aria-expanded="false"
+                aria-controls="suggestion-panel"
+              >
+                <span>📬 意見箱</span>
+                <span id="suggestion-arrow" class="changelog-arrow">填寫 ▾</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cloud-auth-bar" id="cloud-auth-bar">
+            <div class="cloud-auth-summary">
+              <span id="cloud-auth-status" class="cloud-status-text">🌐 試玩模式：可自由遊玩並比對雲端榜（登入後才會上傳成績）</span>
+              <div class="cloud-auth-actions">
+                <button type="button" id="toggle-auth-btn" class="btn btn-secondary btn-sm">🔐 登入 / 註冊</button>
+                <button type="button" id="logout-btn" class="btn btn-ghost btn-sm" hidden>登出</button>
+              </div>
+            </div>
+            <form id="cloud-auth-form" class="cloud-auth-form" hidden>
+              <div class="auth-inputs">
+                <input id="auth-email" type="email" autocomplete="email" placeholder="輸入 Email（例：name@gms.ndhu.edu.tw）" required>
+                <input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="密碼（至少 6 碼）" required>
+              </div>
+              <div class="auth-buttons">
+                <button type="submit" id="auth-login-btn" class="btn btn-primary btn-sm">登入帳號</button>
+                <button type="button" id="auth-signup-btn" class="btn btn-secondary btn-sm">註冊新帳號</button>
+                <button type="button" id="auth-forgot-btn" class="btn btn-ghost btn-sm">🔑 忘記密碼</button>
+                <button type="button" id="auth-cancel-btn" class="btn btn-ghost btn-sm">收起</button>
+              </div>
+              <p id="auth-message" class="field-hint auth-message" hidden></p>
+            </form>
           </div>
         </div>
 
-        <div class="cloud-auth-bar" id="cloud-auth-bar">
-          <div class="cloud-auth-summary">
-            <span id="cloud-auth-status" class="cloud-status-text">🌐 試玩模式：可自由遊玩並比對雲端榜（登入後才會上傳成績）</span>
-            <div class="cloud-auth-actions">
-              <button type="button" id="toggle-auth-btn" class="btn btn-secondary btn-sm">🔐 登入 / 註冊上雲端榜</button>
-              <button type="button" id="logout-btn" class="btn btn-ghost btn-sm" hidden>登出</button>
+        <div id="home-mode-tabs" class="home-mode-tabs" role="tablist" aria-label="首頁功能分頁">
+          <button type="button" id="home-mode-play-btn" class="home-mode-tab is-active" data-pane="play">🎮 開始挑戰</button>
+          <button type="button" id="home-mode-board-btn" class="home-mode-tab" data-pane="board">🏆 排行榜</button>
+        </div>
+
+        <div id="home-setup-pane" class="home-pane is-active">
+          <form id="start-form" class="setup-form">
+            <div class="form-group">
+              <label for="player-name">玩家名稱（空白將自動配發編號）</label>
+              <input
+                id="player-name"
+                type="text"
+                maxlength="20"
+                placeholder="輸入你的暱稱（可留空）"
+              >
+              <div class="guest-bar">
+                <p id="guest-preview" class="field-hint"></p>
+                <button type="button" id="switch-guest-btn" class="btn btn-ghost btn-sm" hidden>🔀 換人玩</button>
+                <button type="button" id="sync-cloud-name-btn" class="btn btn-secondary btn-sm" hidden>💾 套用暱稱並同步榜單</button>
+              </div>
+              <p id="cloud-name-feedback" class="field-hint auth-message" hidden></p>
             </div>
-          </div>
-          <form id="cloud-auth-form" class="cloud-auth-form" hidden>
-            <div class="auth-inputs">
-              <input id="auth-email" type="email" autocomplete="email" placeholder="輸入 Email（例：name@gms.ndhu.edu.tw）" required>
-              <input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="密碼（至少 6 碼）" required>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="category-select">題目類別</label>
+                <select id="category-select">
+                  <option value="綜合">綜合（2200 題隨機抽 10 題）</option>
+                  <option value="生活常識">生活常識</option>
+                  <option value="歷史地理">歷史地理</option>
+                  <option value="自然">自然</option>
+                  <option value="電腦程式">電腦程式</option>
+                  <option value="娛樂">娛樂</option>
+                  <option value="文學">文學</option>
+                  <option value="電影">電影</option>
+                  <option value="公民">公民</option>
+                  <option value="台灣政治">台灣政治</option>
+                  <option value="流行樂曲">流行樂曲</option>
+                  <option value="冷笑話">冷笑話（台灣燈謎、拆字謎、歇後語）</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="difficulty-select">難度（依知識門檻區分，皆限時 15 秒）</label>
+                <select id="difficulty-select">
+                  <option value="簡單">簡單（大眾入門常識，每題 15 秒）</option>
+                  <option value="普通" selected>普通（進階通識／延伸知識，每題 15 秒）</option>
+                  <option value="困難">困難（深度專業／冷門挑戰，每題 15 秒）</option>
+                  <option value="綜合難度">綜合難度（混合三難度，每題 15 秒）</option>
+                </select>
+              </div>
             </div>
-            <div class="auth-buttons">
-              <button type="submit" id="auth-login-btn" class="btn btn-primary btn-sm">登入帳號</button>
-              <button type="button" id="auth-signup-btn" class="btn btn-secondary btn-sm">註冊新帳號</button>
-              <button type="button" id="auth-forgot-btn" class="btn btn-ghost btn-sm">🔑 忘記密碼</button>
-              <button type="button" id="auth-cancel-btn" class="btn btn-ghost btn-sm">收起</button>
+
+            <div class="rules-summary rules-compact">
+              <div class="rules-compact-head">
+                <button type="button" id="rules-toggle-btn" class="rules-toggle-btn" aria-expanded="false" aria-controls="rules-panel">
+                  <span>📜 計分規則（每題 15 秒・滿分 2,900）</span>
+                  <span id="rules-arrow" class="changelog-arrow">查看 ▾</span>
+                </button>
+                <span id="seen-progress" class="seen-chip"></span>
+              </div>
+              <div id="rules-panel" class="rules-panel" hidden>
+                <ul>
+                  <li>每局固定 <strong>10 題</strong>，選項順序每局隨機洗牌</li>
+                  <li>難度底分：簡單 <strong>100 分</strong>｜普通／綜合 <strong>120 分</strong>｜困難 <strong>150 分</strong></li>
+                  <li>速度加分：<strong>100 − 花費秒數 × 10 分</strong>（最低 0 分）</li>
+                  <li>連續答對第 3 題起，每題額外連勝加成 <strong>+50 分</strong>；答錯或超時歸零</li>
+                  <li>稱號判定：8–10 題 <strong>金腦袋</strong>｜5–7 題 <strong>有腦袋</strong>｜0–4 題 <strong>膝蓋</strong></li>
+                </ul>
+              </div>
             </div>
-            <p id="auth-message" class="field-hint auth-message" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-lg">🚀 開始挑戰</button>
           </form>
         </div>
 
-        <h2>準備開始挑戰</h2>
-        <form id="start-form" class="setup-form">
-          <div class="form-group">
-            <label for="player-name">玩家名稱（空白將自動配發編號，同人連玩不霸榜）</label>
-            <input
-              id="player-name"
-              type="text"
-              maxlength="20"
-              placeholder="輸入你的暱稱（可留空）"
-            >
-            <div class="guest-bar">
-              <p id="guest-preview" class="field-hint"></p>
-              <button type="button" id="switch-guest-btn" class="btn btn-ghost btn-sm" hidden>🔀 換人玩</button>
-              <button type="button" id="sync-cloud-name-btn" class="btn btn-secondary btn-sm" hidden>💾 套用暱稱並同步榜單</button>
-            </div>
-            <p id="cloud-name-feedback" class="field-hint auth-message" hidden></p>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="category-select">題目類別</label>
-              <select id="category-select">
-                <option value="綜合">綜合（2200 題隨機抽 10 題）</option>
-                <option value="生活常識">生活常識</option>
-                <option value="歷史地理">歷史地理</option>
-                <option value="自然">自然</option>
-                <option value="電腦程式">電腦程式</option>
-                <option value="娛樂">娛樂</option>
-                <option value="文學">文學</option>
-                <option value="電影">電影</option>
-                <option value="公民">公民</option>
-                <option value="台灣政治">台灣政治</option>
-                <option value="流行樂曲">流行樂曲</option>
-                <option value="冷笑話">冷笑話（台灣燈謎、拆字謎、歇後語）</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="difficulty-select">難度選擇（依題目知識門檻區分，每題皆限時 15 秒）</label>
-              <select id="difficulty-select">
-                <option value="簡單">簡單（大眾入門常識，每題 15 秒）</option>
-                <option value="普通" selected>普通（進階通識／延伸知識，每題 15 秒）</option>
-                <option value="困難">困難（深度專業／冷門挑戰，每題 15 秒）</option>
-                <option value="綜合難度">綜合難度（混合三難度，每題 15 秒）</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="rules-summary">
-            <h3>計分與稱號規則</h3>
-            <ul>
-              <li>每局固定 <strong>10 題</strong>，選項順序每局隨機洗牌</li>
-              <li>難度底分：簡單 <strong>100 分</strong>｜普通／綜合 <strong>120 分</strong>｜困難 <strong>150 分</strong></li>
-              <li>速度加分：<strong>100 − 花費秒數 × 10 分</strong>（最低 0 分，不因選擇簡單模式而多領秒數分）</li>
-              <li>連續答對第 3 題起，每題額外連勝加成 <strong>+50 分</strong>；答錯或超時歸零</li>
-              <li>稱號判定：8–10 題 <strong>金腦袋</strong>｜5–7 題 <strong>有腦袋</strong>｜0–4 題 <strong>膝蓋</strong></li>
-            </ul>
-            <p id="seen-progress" class="empty-hint"></p>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-lg">🚀 開始挑戰</button>
-        </form>
-
-        <div class="leaderboard-box">
-          <div class="leaderboard-header">
-            <div class="leaderboard-title-group">
-              <h3 id="home-leaderboard-title">🏆 賽季 2 雲端共享排行榜（前 10 名）</h3>
-              <div class="tab-group" role="tablist" aria-label="排行榜來源切換">
-                <button type="button" id="home-tab-cloud" class="tab-btn is-active" data-board="cloud">🏆 賽季 2 雲端榜</button>
-                <button type="button" id="home-tab-s1" class="tab-btn" data-board="s1">🏅 賽季 1 歷史榜</button>
-                <button type="button" id="home-tab-local" class="tab-btn" data-board="local">💻 本機試玩榜</button>
+        <div id="home-board-pane" class="home-pane">
+          <div class="leaderboard-box">
+            <div class="leaderboard-header">
+              <div class="leaderboard-title-group">
+                <h3 id="home-leaderboard-title">🏆 賽季 2 雲端共享排行榜（前 10 名）</h3>
+                <div class="tab-group" role="tablist" aria-label="排行榜來源切換">
+                  <button type="button" id="home-tab-cloud" class="tab-btn is-active" data-board="cloud">🏆 賽季 2 雲端榜</button>
+                  <button type="button" id="home-tab-s1" class="tab-btn" data-board="s1">🏅 賽季 1 歷史榜</button>
+                  <button type="button" id="home-tab-local" class="tab-btn" data-board="local">💻 本機試玩榜</button>
+                </div>
+              </div>
+              <div class="leaderboard-header-actions">
+                <button type="button" id="refresh-cloud-btn" class="btn btn-ghost btn-sm">🔄 重新整理</button>
+                <button type="button" id="clear-leaderboard-btn" class="btn btn-ghost btn-sm" hidden>清除本機紀錄</button>
               </div>
             </div>
-            <div class="leaderboard-header-actions">
-              <button type="button" id="refresh-cloud-btn" class="btn btn-ghost btn-sm">🔄 重新整理</button>
-              <button type="button" id="clear-leaderboard-btn" class="btn btn-ghost btn-sm" hidden>清除本機紀錄</button>
-            </div>
+            <p class="season-hint-line">💡 舊計分制封存於「賽季 1 歷史榜」，賽季 2 統一 15 秒計分。</p>
+            <p id="home-leaderboard-note" class="empty-hint"></p>
+            <ol id="home-leaderboard-list" class="leaderboard-list leaderboard-list-fixed"></ol>
+            <p id="home-leaderboard-empty" class="empty-hint">賽季 2 目前還沒有挑戰紀錄，快來搶下第一名！</p>
+            <p id="my-cloud-rank-bar" class="my-rank-pill" hidden></p>
           </div>
-          <p class="season-notice">📢 公告：因計分規則已改為全難度統一 15 秒與花費時間計分，原紀錄已完整保留為「🏅 賽季 1 歷史榜」，歡迎在「🏆 賽季 2 雲端榜」用新規則重新衝榜！</p>
-          <p id="home-leaderboard-note" class="empty-hint"></p>
-          <ol id="home-leaderboard-list" class="leaderboard-list"></ol>
-          <p id="home-leaderboard-empty" class="empty-hint">賽季 2 目前還沒有挑戰紀錄，快來搶下第一名！</p>
         </div>
 
-        <div class="suggestion-bar" id="suggestion-box">
-          <button
-            type="button"
-            id="suggestion-toggle-btn"
-            class="suggestion-toggle"
-            aria-expanded="false"
-            aria-controls="suggestion-panel"
-          >
-            <span>📬 玩家意見箱：許願新題、吐槽或回報題目勘誤</span>
-            <span id="suggestion-arrow" class="changelog-arrow">填寫 ▾</span>
-          </button>
-          <div id="suggestion-panel" class="suggestion-panel" hidden>
-            <form id="suggestion-form" class="suggestion-form">
-              <div class="suggestion-grid">
-                <select id="suggestion-type" aria-label="意見類型">
-                  <option value="許願新題目">💡 許願新題目 / 冷笑話投稿</option>
-                  <option value="題目有誤 / 建議修正">🚩 題目有誤 / 建議修正</option>
-                  <option value="玩法或計分建議">⚙️ 玩法或計分建議</option>
-                  <option value="鼓勵與吐槽">💬 鼓勵與吐槽</option>
-                </select>
+        <!-- 更新紀錄彈窗（固定高度可捲動） -->
+        <div id="changelog-panel" class="changelog-panel ui-modal-overlay" hidden>
+          <div class="ui-modal-card" role="dialog" aria-modal="true" aria-label="版本更新紀錄">
+            <div class="ui-modal-head">
+              <h3>🆕 版本更新紀錄</h3>
+              <button type="button" id="changelog-close-btn" class="ui-modal-close" aria-label="關閉更新紀錄">✕</button>
+            </div>
+            <div class="ui-modal-scroll">
+              <ul id="changelog-list" class="changelog-list"></ul>
+            </div>
+            <div class="ui-modal-foot">
+              <button type="button" id="changelog-show-all-btn" class="btn btn-ghost btn-sm">顯示全部紀錄</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 玩家意見箱彈窗（固定高度可捲動） -->
+        <div id="suggestion-panel" class="suggestion-panel ui-modal-overlay" hidden>
+          <div class="ui-modal-card" role="dialog" aria-modal="true" aria-label="玩家意見箱">
+            <div class="ui-modal-head">
+              <h3>📬 玩家意見箱</h3>
+              <button type="button" id="suggestion-close-btn" class="ui-modal-close" aria-label="關閉意見箱">✕</button>
+            </div>
+            <div class="ui-modal-scroll">
+              <form id="suggestion-form" class="suggestion-form">
+                <div class="suggestion-grid">
+                  <select id="suggestion-type" aria-label="意見類型">
+                    <option value="許願新題目">💡 許願新題目 / 冷笑話投稿</option>
+                    <option value="題目有誤 / 建議修正">🚩 題目有誤 / 建議修正</option>
+                    <option value="玩法或計分建議">⚙️ 玩法或計分建議</option>
+                    <option value="鼓勵與吐槽">💬 鼓勵與吐槽</option>
+                  </select>
+                  <input
+                    id="suggestion-author"
+                    type="text"
+                    maxlength="20"
+                    placeholder="你的暱稱（可匿名留空）"
+                  >
+                </div>
                 <input
-                  id="suggestion-author"
+                  id="suggestion-question-ref"
                   type="text"
-                  maxlength="20"
-                  placeholder="你的暱稱（可匿名留空）"
+                  maxlength="200"
+                  placeholder="相關題目（選填；或於答題後點「🚩 回報此題」自動帶入）"
                 >
+                <textarea
+                  id="suggestion-content"
+                  rows="3"
+                  minlength="2"
+                  maxlength="500"
+                  placeholder="寫下你想新增的題庫主題、好笑的冷笑話、或覺得哪一題有問題..."
+                  required
+                ></textarea>
+                <div class="suggestion-footer">
+                  <span id="suggestion-count" class="suggestion-count">0 / 500 字</span>
+                  <button type="submit" id="suggestion-submit-btn" class="btn btn-primary btn-sm">📨 送出意見</button>
+                </div>
+                <p id="suggestion-status" class="field-hint auth-message" hidden></p>
+              </form>
+              <div id="suggestion-history" class="suggestion-history" hidden>
+                <p class="suggestion-history-title">🕒 我最近送出的意見（僅顯示於此裝置）</p>
+                <ul id="suggestion-history-list" class="suggestion-history-list"></ul>
               </div>
-              <input
-                id="suggestion-question-ref"
-                type="text"
-                maxlength="200"
-                placeholder="相關題目（選填；或於答題後點「🚩 回報此題」自動帶入）"
-              >
-              <textarea
-                id="suggestion-content"
-                rows="3"
-                minlength="2"
-                maxlength="500"
-                placeholder="寫下你想新增的題庫主題、好笑的冷笑話、或覺得哪一題有問題..."
-                required
-              ></textarea>
-              <div class="suggestion-footer">
-                <span id="suggestion-count" class="suggestion-count">0 / 500 字</span>
-                <button type="submit" id="suggestion-submit-btn" class="btn btn-primary btn-sm">📨 送出意見</button>
-              </div>
-              <p id="suggestion-status" class="field-hint auth-message" hidden></p>
-            </form>
-            <div id="suggestion-history" class="suggestion-history" hidden>
-              <p class="suggestion-history-title">🕒 我最近送出的意見（僅顯示於此裝置）</p>
-              <ul id="suggestion-history-list" class="suggestion-history-list"></ul>
             </div>
           </div>
         </div>
@@ -355,6 +406,6 @@
   </div>
 
   <script src="questions.js?v=20261222l"></script>
-  <script src="script.js?v=20261223b"></script>
+  <script src="script.js?v=20261224p"></script>
 </body>
 </html>

@@ -184,6 +184,16 @@
     cloudNameFeedback: document.getElementById("cloud-name-feedback"),
     categorySelect: document.getElementById("category-select"),
     difficultySelect: document.getElementById("difficulty-select"),
+    previewStyleDesc: document.getElementById("preview-style-desc"),
+    previewBtnA: document.getElementById("preview-btn-a"),
+    previewBtnB: document.getElementById("preview-btn-b"),
+    homeModePlayBtn: document.getElementById("home-mode-play-btn"),
+    homeModeBoardBtn: document.getElementById("home-mode-board-btn"),
+    homeSetupPane: document.getElementById("home-setup-pane"),
+    homeBoardPane: document.getElementById("home-board-pane"),
+    rulesToggleBtn: document.getElementById("rules-toggle-btn"),
+    rulesArrow: document.getElementById("rules-arrow"),
+    rulesPanel: document.getElementById("rules-panel"),
     seenProgress: document.getElementById("seen-progress"),
     homeLeaderboardTitle: document.getElementById("home-leaderboard-title"),
     homeTabCloud: document.getElementById("home-tab-cloud"),
@@ -194,6 +204,10 @@
     clearLeaderboardBtn: document.getElementById("clear-leaderboard-btn"),
     homeLeaderboardList: document.getElementById("home-leaderboard-list"),
     homeLeaderboardEmpty: document.getElementById("home-leaderboard-empty"),
+    myCloudRankBar: document.getElementById("my-cloud-rank-bar"),
+    changelogCloseBtn: document.getElementById("changelog-close-btn"),
+    changelogShowAllBtn: document.getElementById("changelog-show-all-btn"),
+    suggestionCloseBtn: document.getElementById("suggestion-close-btn"),
     suggestionToggleBtn: document.getElementById("suggestion-toggle-btn"),
     suggestionArrow: document.getElementById("suggestion-arrow"),
     suggestionPanel: document.getElementById("suggestion-panel"),
@@ -1018,7 +1032,7 @@
   function updateSeenProgress() {
     if (!els.seenProgress) return;
     const seenCount = readSeenQuestions().size;
-    els.seenProgress.textContent = `已挑戰進度：${seenCount} / ${QUESTIONS.length} 題（優先出未作答過的新題）`;
+    els.seenProgress.textContent = `已練 ${seenCount} / ${QUESTIONS.length} 題`;
   }
 
   function readSeenQuestions() {
@@ -1826,6 +1840,20 @@
       session
     });
 
+    if (els.myCloudRankBar) {
+      if (homeBoardMode === "cloud" && canUseFetch() && session && !cloudLoading && !cloudLoadError) {
+        const myIndex = cloudEntries.findIndex((item) => item.user_id === session.user.id);
+        if (myIndex >= 0) {
+          els.myCloudRankBar.textContent = `🎯 我的目前排名：第 ${myIndex + 1} 名（${cloudEntries[myIndex].score} 分）`;
+        } else {
+          els.myCloudRankBar.textContent = "🎯 尚未進入賽季 2 雲端榜，完成一局挑戰即可上榜！";
+        }
+        els.myCloudRankBar.hidden = false;
+      } else {
+        els.myCloudRankBar.hidden = true;
+      }
+    }
+
     if (els.resultLeaderboardList) {
       renderBoardView({
         mode: resultBoardMode,
@@ -2262,6 +2290,8 @@
     if (els.changelogNewBadge) els.changelogNewBadge.hidden = true;
   }
 
+  let showingAllChangelog = false;
+
   function renderChangelog() {
     if (!els.changelogList || CHANGELOG_ENTRIES.length === 0) return;
     if (els.changelogPanel) els.changelogPanel.hidden = true;
@@ -2273,9 +2303,9 @@
       els.changelogNewBadge.hidden = hasSeenLatestChangelog();
     }
     els.changelogList.replaceChildren();
-    CHANGELOG_ENTRIES.forEach((entry) => {
+    CHANGELOG_ENTRIES.forEach((entry, idx) => {
       const li = document.createElement("li");
-      li.className = "changelog-item";
+      li.className = idx >= 3 ? "changelog-item is-older-hidden" : "changelog-item";
 
       const head = document.createElement("div");
       head.className = "changelog-item-head";
@@ -2301,11 +2331,37 @@
       li.append(head, subList);
       els.changelogList.appendChild(li);
     });
+    if (els.changelogShowAllBtn) {
+      const hasMore = CHANGELOG_ENTRIES.length > 3;
+      els.changelogShowAllBtn.hidden = !hasMore;
+      els.changelogShowAllBtn.textContent = showingAllChangelog
+        ? "只看最新 3 筆"
+        : `顯示全部 ${CHANGELOG_ENTRIES.length} 筆紀錄`;
+    }
+  }
+
+  function closeChangelogModal() {
+    if (!els.changelogPanel || els.changelogPanel.hidden) return;
+    els.changelogPanel.hidden = true;
+    if (els.changelogToggleBtn && els.changelogToggleBtn.setAttribute) {
+      els.changelogToggleBtn.setAttribute("aria-expanded", "false");
+    }
+    if (els.changelogArrow) els.changelogArrow.textContent = "展開 ▾";
+  }
+
+  function closeSuggestionModal() {
+    if (!els.suggestionPanel || els.suggestionPanel.hidden) return;
+    els.suggestionPanel.hidden = true;
+    if (els.suggestionToggleBtn && els.suggestionToggleBtn.setAttribute) {
+      els.suggestionToggleBtn.setAttribute("aria-expanded", "false");
+    }
+    if (els.suggestionArrow) els.suggestionArrow.textContent = "填寫 ▾";
   }
 
   function toggleChangelog() {
     if (!els.changelogPanel || !els.changelogToggleBtn) return;
     const opening = els.changelogPanel.hidden;
+    if (opening) closeSuggestionModal();
     els.changelogPanel.hidden = !opening;
     if (els.changelogToggleBtn.setAttribute) {
       els.changelogToggleBtn.setAttribute("aria-expanded", opening ? "true" : "false");
@@ -2321,6 +2377,101 @@
   if (els.changelogToggleBtn) {
     els.changelogToggleBtn.addEventListener("click", toggleChangelog);
   }
+  if (els.changelogCloseBtn) {
+    els.changelogCloseBtn.addEventListener("click", closeChangelogModal);
+  }
+  if (els.changelogPanel) {
+    els.changelogPanel.addEventListener("click", (e) => {
+      if (e && e.target === els.changelogPanel) closeChangelogModal();
+    });
+  }
+  if (els.changelogShowAllBtn && els.changelogList) {
+    els.changelogShowAllBtn.addEventListener("click", () => {
+      showingAllChangelog = !showingAllChangelog;
+      if (els.changelogList.classList) {
+        els.changelogList.classList.toggle("show-all", showingAllChangelog);
+      }
+      els.changelogShowAllBtn.textContent = showingAllChangelog
+        ? "只看最新 3 筆"
+        : `顯示全部 ${CHANGELOG_ENTRIES.length} 筆紀錄`;
+    });
+  }
+
+  // 介面預覽 A/B 風格切換與規則折疊
+  function applyPreviewStyle(styleName) {
+    const useB = styleName === "b";
+    if (typeof document !== "undefined" && document.body && document.body.classList) {
+      document.body.classList.toggle("ui-style-a", !useB);
+      document.body.classList.toggle("ui-style-b", useB);
+    }
+    if (els.previewBtnA && els.previewBtnA.classList) {
+      els.previewBtnA.classList.toggle("is-active", !useB);
+    }
+    if (els.previewBtnB && els.previewBtnB.classList) {
+      els.previewBtnB.classList.toggle("is-active", useB);
+    }
+    if (els.previewStyleDesc) {
+      els.previewStyleDesc.textContent = useB
+        ? "風格 B：雙分頁 App 風（一頁只看一件事）"
+        : "風格 A：單頁精簡＋定高捲動";
+    }
+    try {
+      localStorage.setItem("quiz_king_preview_style_v1", useB ? "b" : "a");
+    } catch (err) {}
+  }
+
+  function switchHomePane(pane) {
+    const showBoard = pane === "board";
+    if (els.homeModePlayBtn && els.homeModePlayBtn.classList) {
+      els.homeModePlayBtn.classList.toggle("is-active", !showBoard);
+    }
+    if (els.homeModeBoardBtn && els.homeModeBoardBtn.classList) {
+      els.homeModeBoardBtn.classList.toggle("is-active", showBoard);
+    }
+    if (els.homeSetupPane && els.homeSetupPane.classList) {
+      els.homeSetupPane.classList.toggle("is-active", !showBoard);
+    }
+    if (els.homeBoardPane && els.homeBoardPane.classList) {
+      els.homeBoardPane.classList.toggle("is-active", showBoard);
+    }
+  }
+
+  if (els.previewBtnA) {
+    els.previewBtnA.addEventListener("click", () => applyPreviewStyle("a"));
+  }
+  if (els.previewBtnB) {
+    els.previewBtnB.addEventListener("click", () => applyPreviewStyle("b"));
+  }
+  if (els.homeModePlayBtn) {
+    els.homeModePlayBtn.addEventListener("click", () => switchHomePane("play"));
+  }
+  if (els.homeModeBoardBtn) {
+    els.homeModeBoardBtn.addEventListener("click", () => {
+      switchHomePane("board");
+      if (canUseFetch() && homeBoardMode === "cloud" && !cloudLoading) {
+        fetchCloudLeaderboard({ silent: true });
+      }
+    });
+  }
+  if (els.rulesToggleBtn && els.rulesPanel) {
+    els.rulesToggleBtn.addEventListener("click", () => {
+      const opening = els.rulesPanel.hidden;
+      els.rulesPanel.hidden = !opening;
+      if (els.rulesToggleBtn.setAttribute) {
+        els.rulesToggleBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+      }
+      if (els.rulesArrow) {
+        els.rulesArrow.textContent = opening ? "收起 ▴" : "查看 ▾";
+      }
+    });
+  }
+
+  try {
+    const savedPreviewStyle = localStorage.getItem("quiz_king_preview_style_v1");
+    if (savedPreviewStyle === "b" || savedPreviewStyle === "a") {
+      applyPreviewStyle(savedPreviewStyle);
+    }
+  } catch (err) {}
 
   let feedbackHistoryFallback = [];
   let lastFeedbackSubmitAt = 0;
@@ -2394,6 +2545,7 @@
   function toggleSuggestionBox() {
     if (!els.suggestionPanel || !els.suggestionToggleBtn) return;
     const opening = els.suggestionPanel.hidden;
+    if (opening) closeChangelogModal();
     els.suggestionPanel.hidden = !opening;
     if (els.suggestionToggleBtn.setAttribute) {
       els.suggestionToggleBtn.setAttribute("aria-expanded", opening ? "true" : "false");
@@ -2406,6 +2558,23 @@
       renderFeedbackHistory();
       updateSuggestionCharCount();
     }
+  }
+
+  if (els.suggestionCloseBtn) {
+    els.suggestionCloseBtn.addEventListener("click", closeSuggestionModal);
+  }
+  if (els.suggestionPanel) {
+    els.suggestionPanel.addEventListener("click", (e) => {
+      if (e && e.target === els.suggestionPanel) closeSuggestionModal();
+    });
+  }
+  if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+    document.addEventListener("keydown", (e) => {
+      if (e && e.key === "Escape") {
+        closeChangelogModal();
+        closeSuggestionModal();
+      }
+    });
   }
 
   async function submitFeedbackEntry(opts) {

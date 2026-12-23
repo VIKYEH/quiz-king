@@ -2,6 +2,7 @@
   "name": "quiz-king",
   "main": "worker.js",
   "compatibility_date": "2026-12-20",
+  "previews": {},
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

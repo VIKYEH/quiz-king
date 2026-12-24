@@ -19,6 +19,11 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  touch-action: manipulation;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -27,6 +32,35 @@ body {
   background: linear-gradient(155deg, var(--bg-top) 0%, #fff7ed 45%, var(--bg-bottom) 100%);
   line-height: 1.5;
   padding: 20px 14px 40px;
+}
+
+button,
+a,
+.btn,
+.option-btn,
+.tab-btn,
+.home-mode-tab,
+.cat-pill-btn,
+.cat-quick-btn,
+.hud,
+.question-meta,
+.question-title,
+.leaderboard-item {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea,
+select,
+.feedback-box,
+.feedback-box * {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }
 
 [hidden] {
@@ -609,6 +643,90 @@ select:focus {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin-top: 20px;
+}
+
+/* 小藥丸類別複選區 */
+.category-picker-group {
+  gap: 8px;
+}
+
+.cat-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cat-count-chip {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #1e40af;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.cat-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.cat-quick-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cat-quick-btn:hover {
+  background: #f1f5f9;
+}
+
+.cat-quick-btn.is-active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #fde047;
+}
+
+.cat-pills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cat-pill-btn {
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.cat-pill-btn:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.cat-pill-btn.is-selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
 }
 
 /* 精簡首頁工具列與雙分頁排版 */

@@ -37,8 +37,30 @@
   const MAX_LEADERBOARD = 10;
   const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
-  const APP_VERSION = "2026-12-24-b";
+  const ALL_CATEGORIES = [
+    "生活常識",
+    "歷史地理",
+    "自然",
+    "電腦程式",
+    "娛樂",
+    "文學",
+    "電影",
+    "公民",
+    "台灣政治",
+    "流行樂曲",
+    "冷笑話"
+  ];
+  const APP_VERSION = "2026-12-25-a";
   const CHANGELOG_ENTRIES = [
+    {
+      version: "2026-12-25-a",
+      date: "2026/12/25",
+      title: "💊 新增題庫「多類別複選小藥丸」＋ 手機防誤觸放大／複製優化",
+      items: [
+        "首頁題目類別改為小藥丸按鈕群組，可自由複選任意多個喜歡的分類（或一鍵選「全部綜合」／「全選 11 類」），系統會合併所選分類抽題並保留跨局不重複機制。",
+        "優化手機版觸控體驗：關閉連點雙擊放大與按鈕／題幹連點反白選字，快速搶答不再誤觸放大或跳出複製選單。"
+      ]
+    },
     {
       version: "2026-12-24-b",
       date: "2026/12/24",
@@ -202,6 +224,12 @@
     cloudNameFeedback: document.getElementById("cloud-name-feedback"),
     categorySelect: document.getElementById("category-select"),
     difficultySelect: document.getElementById("difficulty-select"),
+    catAllBtn: document.getElementById("cat-all-btn"),
+    catSelectAllBtn: document.getElementById("cat-select-all-btn"),
+    catClearBtn: document.getElementById("cat-clear-btn"),
+    catPillsSummary: document.getElementById("cat-pills-summary"),
+    catPillsGrid: document.getElementById("cat-pills-grid"),
+    catPickerError: document.getElementById("cat-picker-error"),
     homeModePlayBtn: document.getElementById("home-mode-play-btn"),
     homeModeBoardBtn: document.getElementById("home-mode-board-btn"),
     homeSetupPane: document.getElementById("home-setup-pane"),
@@ -316,6 +344,10 @@
   let lastPresenceScreen = "home";
   let lastPresenceStatus = "首頁大廳";
   let recoveryAccessToken = "";
+  let categoryAllMode = true;
+  let selectedCategorySet = new Set();
+  let lastSyncedSelectValue = "綜合";
+  const categoryPillButtons = new Map();
 
   function detectLocalDeviceType() {
     const ua = typeof navigator !== "undefined" && navigator.userAgent ? navigator.userAgent : "";
@@ -1254,12 +1286,142 @@
     }
   }
 
-  // 依類別抽 10 題，優先抽取跨局未出過的題目；選「綜合難度」時確保簡單（4）、普通（4）、困難（2）都有出到
+  // 依類別（支援單一字串或複選類別陣列）抽 10 題，優先抽取跨局未出過的題目；選「綜合難度」時確保簡單（4）、普通（4）、困難（2）都有出到
+  function normalizeCategoryList(categoryInput) {
+    if (Array.isArray(categoryInput)) {
+      const valid = categoryInput.filter((c) => ALL_CATEGORIES.includes(c));
+      return valid.length > 0 ? valid : ALL_CATEGORIES.slice();
+    }
+    if (!categoryInput || categoryInput === "綜合") {
+      return ALL_CATEGORIES.slice();
+    }
+    return [categoryInput];
+  }
+
+  function formatCategorySummary(categories) {
+    if (!Array.isArray(categories) || categories.length === 0 || categories.length >= ALL_CATEGORIES.length) {
+      return "綜合";
+    }
+    if (categories.length === 1) return categories[0];
+    if (categories.length === 2) return `${categories[0]}+${categories[1]}`;
+    return `${categories[0]}+${categories[1]} 等${categories.length}類`;
+  }
+
+  function getActiveCategoryList() {
+    if (els.categorySelect && els.categorySelect.value !== lastSyncedSelectValue) {
+      const v = els.categorySelect.value || "綜合";
+      return v === "綜合" ? ALL_CATEGORIES.slice() : [v];
+    }
+    if (categoryAllMode) return ALL_CATEGORIES.slice();
+    return ALL_CATEGORIES.filter((cat) => selectedCategorySet.has(cat));
+  }
+
+  function syncCategoryUI() {
+    const selectedList = ALL_CATEGORIES.filter((cat) => selectedCategorySet.has(cat));
+    const isFullExplicit = !categoryAllMode && selectedList.length === ALL_CATEGORIES.length;
+    const count = categoryAllMode ? ALL_CATEGORIES.length : selectedList.length;
+    const qTotal = count * 200;
+
+    if (els.catAllBtn && els.catAllBtn.classList) {
+      els.catAllBtn.classList.toggle("is-active", Boolean(categoryAllMode));
+    }
+    if (els.catSelectAllBtn && els.catSelectAllBtn.classList) {
+      els.catSelectAllBtn.classList.toggle("is-active", isFullExplicit);
+    }
+    if (els.catClearBtn && els.catClearBtn.classList) {
+      els.catClearBtn.classList.toggle("is-active", !categoryAllMode && selectedList.length === 0);
+    }
+
+    ALL_CATEGORIES.forEach((cat) => {
+      const active = !categoryAllMode && selectedCategorySet.has(cat);
+      const pill = categoryPillButtons.get(cat);
+      if (pill && pill.classList) {
+        pill.classList.toggle("is-selected", active);
+      }
+      if (pill && pill.setAttribute) {
+        pill.setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    });
+
+    if (els.catPillsSummary) {
+      if (categoryAllMode) {
+        els.catPillsSummary.textContent = "全部綜合・2,200 題";
+      } else if (selectedList.length === 0) {
+        els.catPillsSummary.textContent = "尚未選擇類別（請選 1 類以上）";
+      } else {
+        els.catPillsSummary.textContent = `已選 ${selectedList.length} 類・${qTotal} 題`;
+      }
+    }
+
+    if (els.catPickerError && (categoryAllMode || selectedList.length > 0)) {
+      els.catPickerError.hidden = true;
+    }
+
+    const syncedVal = categoryAllMode
+      ? "綜合"
+      : selectedList.length === 1
+      ? selectedList[0]
+      : "綜合";
+    lastSyncedSelectValue = syncedVal;
+    if (els.categorySelect) {
+      els.categorySelect.value = syncedVal;
+    }
+  }
+
+  function setCategoryAllMode() {
+    categoryAllMode = true;
+    selectedCategorySet.clear();
+    syncCategoryUI();
+  }
+
+  function selectAllCategoriesExplicit() {
+    categoryAllMode = false;
+    selectedCategorySet = new Set(ALL_CATEGORIES);
+    syncCategoryUI();
+  }
+
+  function clearSelectedCategories() {
+    categoryAllMode = false;
+    selectedCategorySet.clear();
+    syncCategoryUI();
+  }
+
+  function toggleCategoryChoice(cat) {
+    if (categoryAllMode) {
+      categoryAllMode = false;
+      selectedCategorySet = new Set([cat]);
+    } else if (selectedCategorySet.has(cat)) {
+      selectedCategorySet.delete(cat);
+    } else {
+      selectedCategorySet.add(cat);
+    }
+    syncCategoryUI();
+  }
+
+  function buildCategoryPickers() {
+    if (typeof document === "undefined" || typeof document.createElement !== "function") return;
+    if (els.catPillsGrid) {
+      els.catPillsGrid.replaceChildren();
+      ALL_CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-pill-btn";
+        btn.textContent = cat;
+        btn.addEventListener("click", () => toggleCategoryChoice(cat));
+        categoryPillButtons.set(cat, btn);
+        els.catPillsGrid.appendChild(btn);
+      });
+    }
+    syncCategoryUI();
+  }
+
   function pickQuestions(category, difficulty) {
+    const catList = normalizeCategoryList(category);
+    const allowedSet = new Set(catList);
     const source =
-      category === "綜合"
+      allowedSet.size >= ALL_CATEGORIES.length
         ? QUESTIONS
-        : QUESTIONS.filter((q) => q.category === category);
+        : QUESTIONS.filter((q) => allowedSet.has(q.category));
 
     const seenSet = readSeenQuestions();
     const lastRoundSet = readLastRoundQuestions();
@@ -1322,16 +1484,22 @@
     if (session && rawName && rawName !== getResolvedAccountName(session) && canUseFetch()) {
       syncCloudPlayerName(rawName, { silent: true });
     }
-    const category = els.categorySelect.value;
+    const selectedCategories = getActiveCategoryList();
+    if (selectedCategories.length === 0) {
+      if (els.catPickerError) els.catPickerError.hidden = false;
+      return;
+    }
+    const category = formatCategorySummary(selectedCategories);
     const difficulty = els.difficultySelect.value;
     const timeLimit = DIFFICULTY_SECONDS[difficulty] || DIFFICULTY_SECONDS["普通"];
 
     state = {
       playerName,
       category,
+      categories: selectedCategories,
       difficulty,
       timeLimit,
-      questions: pickQuestions(category, difficulty),
+      questions: pickQuestions(selectedCategories, difficulty),
       currentIndex: 0,
       score: 0,
       streak: 0,
@@ -2022,9 +2190,11 @@
   function playAgain(switchPlayer) {
     stopTimer();
     const selectedCategory = state.category;
+    const selectedCategories = Array.isArray(state.categories) ? state.categories.slice() : null;
     const selectedDifficulty = state.difficulty;
     state = createInitialState();
     state.category = selectedCategory;
+    if (selectedCategories) state.categories = selectedCategories;
     state.difficulty = selectedDifficulty;
     state.timeLimit = DIFFICULTY_SECONDS[selectedDifficulty] || DIFFICULTY_SECONDS["普通"];
     pendingCloudUpload = false;
@@ -2443,6 +2613,10 @@
     });
   }
 
+  if (els.catAllBtn) els.catAllBtn.addEventListener("click", setCategoryAllMode);
+  if (els.catSelectAllBtn) els.catSelectAllBtn.addEventListener("click", selectAllCategoriesExplicit);
+  if (els.catClearBtn) els.catClearBtn.addEventListener("click", clearSelectedCategories);
+
   let feedbackHistoryFallback = [];
   let lastFeedbackSubmitAt = 0;
 
@@ -2732,6 +2906,7 @@
     }, PRESENCE_INTERVAL_MS);
   }
 
+  buildCategoryPickers();
   renderChangelog();
   renderFeedbackHistory();
   updateSuggestionCharCount();

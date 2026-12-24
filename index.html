@@ -35,7 +35,7 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="style.css?v=20261224b">
+  <link rel="stylesheet" href="style.css?v=20261225a">
 </head>
 <body>
   <div class="app-shell">
@@ -142,34 +142,46 @@
               <p id="cloud-name-feedback" class="field-hint auth-message" hidden></p>
             </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="category-select">題目類別</label>
-                <select id="category-select">
-                  <option value="綜合">綜合（2200 題隨機抽 10 題）</option>
-                  <option value="生活常識">生活常識</option>
-                  <option value="歷史地理">歷史地理</option>
-                  <option value="自然">自然</option>
-                  <option value="電腦程式">電腦程式</option>
-                  <option value="娛樂">娛樂</option>
-                  <option value="文學">文學</option>
-                  <option value="電影">電影</option>
-                  <option value="公民">公民</option>
-                  <option value="台灣政治">台灣政治</option>
-                  <option value="流行樂曲">流行樂曲</option>
-                  <option value="冷笑話">冷笑話（台灣燈謎、拆字謎、歇後語）</option>
-                </select>
+            <div class="form-group category-picker-group">
+              <select id="category-select" hidden>
+                <option value="綜合">綜合（2200 題隨機抽 10 題）</option>
+                <option value="生活常識">生活常識</option>
+                <option value="歷史地理">歷史地理</option>
+                <option value="自然">自然</option>
+                <option value="電腦程式">電腦程式</option>
+                <option value="娛樂">娛樂</option>
+                <option value="文學">文學</option>
+                <option value="電影">電影</option>
+                <option value="公民">公民</option>
+                <option value="台灣政治">台灣政治</option>
+                <option value="流行樂曲">流行樂曲</option>
+                <option value="冷笑話">冷笑話（台灣燈謎、拆字謎、歇後語）</option>
+              </select>
+
+              <div id="cat-style-pills" class="cat-style-pills">
+                <div class="cat-picker-head">
+                  <label>題目類別（可複選多個部分）</label>
+                  <span id="cat-pills-summary" class="cat-count-chip">全部綜合・2,200 題</span>
+                </div>
+                <div class="cat-quick-bar">
+                  <button type="button" id="cat-all-btn" class="cat-quick-btn is-active">✨ 全部綜合</button>
+                  <button type="button" id="cat-select-all-btn" class="cat-quick-btn">全選 11 類</button>
+                  <button type="button" id="cat-clear-btn" class="cat-quick-btn">清空自選</button>
+                </div>
+                <div id="cat-pills-grid" class="cat-pills-grid"></div>
               </div>
 
-              <div class="form-group">
-                <label for="difficulty-select">難度（依知識門檻區分，皆限時 20 秒）</label>
-                <select id="difficulty-select">
-                  <option value="簡單">簡單（大眾入門常識，每題 20 秒）</option>
-                  <option value="普通" selected>普通（進階通識／延伸知識，每題 20 秒）</option>
-                  <option value="困難">困難（深度專業／冷門挑戰，每題 20 秒）</option>
-                  <option value="綜合難度">綜合難度（混合三難度，每題 20 秒）</option>
-                </select>
-              </div>
+              <p id="cat-picker-error" class="field-hint auth-message is-error" hidden>請至少選擇 1 個題目類別，或點「✨ 全部綜合」！</p>
+            </div>
+
+            <div class="form-group">
+              <label for="difficulty-select">難度（依知識門檻區分，皆限時 20 秒）</label>
+              <select id="difficulty-select">
+                <option value="簡單">簡單（大眾入門常識，每題 20 秒）</option>
+                <option value="普通" selected>普通（進階通識／延伸知識，每題 20 秒）</option>
+                <option value="困難">困難（深度專業／冷門挑戰，每題 20 秒）</option>
+                <option value="綜合難度">綜合難度（混合三難度，每題 20 秒）</option>
+              </select>
             </div>
 
             <div class="rules-summary rules-compact">
@@ -426,6 +438,6 @@
   </div>
 
   <script src="questions.js?v=20261222l"></script>
-  <script src="script.js?v=20261224d"></script>
+  <script src="script.js?v=20261225a"></script>
 </body>
 </html>

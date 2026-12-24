@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>聰明大挑戰・開發者後台</title>
-  <link rel="stylesheet" href="style.css?v=20261223a">
+  <link rel="stylesheet" href="style.css?v=20261224e">
 </head>
 <body>
   <div class="app-shell admin-shell">
@@ -56,6 +57,58 @@
           </div>
           <p id="admin-auth-msg" class="field-hint auth-message" hidden></p>
         </form>
+
+        <!-- 首次綁定 Google Authenticator（QR Code） -->
+        <div id="admin-mfa-setup-box" class="admin-mfa-box" hidden>
+          <h3>📱 首次綁定 Google Authenticator（雙重驗證 2FA）</h3>
+          <p class="admin-row-meta">
+            請用手機打開 <strong>Google Authenticator</strong>，掃描下方 QR Code（或手動輸入金鑰），再填入畫面上每 30 秒變換一次的 6 位數驗證碼完成綁定：
+          </p>
+          <div class="admin-mfa-qr-wrap">
+            <img id="admin-mfa-qr" class="admin-mfa-qr" alt="Google Authenticator QR Code" hidden>
+            <div class="admin-mfa-secret-wrap">
+              <span class="admin-row-meta">無法掃描時可手動輸入密鑰（TOTP）：</span>
+              <code id="admin-mfa-secret" class="admin-mfa-secret">載入中...</code>
+              <button type="button" id="admin-mfa-refresh-qr-btn" class="btn btn-ghost btn-sm">🔄 重新產生 QR Code</button>
+            </div>
+          </div>
+          <form id="admin-mfa-setup-form" class="admin-mfa-form">
+            <input
+              id="admin-mfa-setup-code"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              placeholder="輸入 6 位數驗證碼（例：123456）"
+              required
+            >
+            <button type="submit" id="admin-mfa-setup-btn" class="btn btn-primary btn-sm">✅ 完成綁定並進入後台</button>
+          </form>
+          <p id="admin-mfa-setup-msg" class="field-hint auth-message" hidden></p>
+        </div>
+
+        <!-- 每次登入輸入 Google Authenticator 6 位數驗證碼 -->
+        <div id="admin-mfa-verify-box" class="admin-mfa-box" hidden>
+          <h3>🔢 請輸入 Google Authenticator 動態驗證碼</h3>
+          <p class="admin-row-meta">請開啟手機上的 <strong>Google Authenticator</strong>，輸入目前顯示的 6 位數驗證碼以解鎖後台（每 30 秒更新一次）：</p>
+          <form id="admin-mfa-verify-form" class="admin-mfa-form">
+            <input
+              id="admin-mfa-verify-code"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              placeholder="輸入 6 位數動態驗證碼"
+              required
+            >
+            <button type="submit" id="admin-mfa-verify-btn" class="btn btn-primary btn-sm">🔓 驗證並解鎖後台</button>
+          </form>
+          <p id="admin-mfa-verify-msg" class="field-hint auth-message" hidden></p>
+        </div>
+
+        <p id="admin-auth-db-warning" class="season-notice" hidden></p>
       </section>
 
       <section id="admin-dashboard" class="card" hidden>
@@ -190,6 +243,6 @@
     </main>
   </div>
 
-  <script src="admin.js?v=20261223a"></script>
+  <script src="admin.js?v=20261224e"></script>
 </body>
 </html>

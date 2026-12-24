@@ -5,10 +5,10 @@
 
   const QUESTIONS_PER_ROUND = 10;
   const DIFFICULTY_SECONDS = {
-    "簡單": 15,
-    "普通": 15,
-    "困難": 15,
-    "綜合難度": 15
+    "簡單": 20,
+    "普通": 20,
+    "困難": 20,
+    "綜合難度": 20
   };
   const DIFFICULTY_BASE_POINTS = {
     "簡單": 100,
@@ -37,8 +37,39 @@
   const MAX_LEADERBOARD = 10;
   const CLOUD_FETCH_LIMIT = 100;
   const OPTION_LABELS = ["A", "B", "C", "D"];
-  const APP_VERSION = "2026-12-23-b";
+  const ALL_CATEGORIES = [
+    "生活常識",
+    "歷史地理",
+    "自然",
+    "電腦程式",
+    "娛樂",
+    "文學",
+    "電影",
+    "公民",
+    "台灣政治",
+    "流行樂曲",
+    "冷笑話"
+  ];
+  const APP_VERSION = "2026-12-24-b";
   const CHANGELOG_ENTRIES = [
+    {
+      version: "2026-12-24-b",
+      date: "2026/12/24",
+      title: "⏱️ 全難度統一放寬為每題 20 秒（保留 2,900 滿分公平計分制）",
+      items: [
+        "考量部分玩家閱讀較長題幹需要更多時間，將簡單／普通／困難／綜合難度一律放寬為每題限時 20 秒。",
+        "速度加分與滿分規則不變（前 10 秒內作答依速度加分、滿分仍為 2,900 分），第 11–20 秒答對仍可拿滿該難度底分與連勝加成，賽季 2 榜單延續累積不重置。"
+      ]
+    },
+    {
+      version: "2026-12-24-a",
+      date: "2026/12/24",
+      title: "✨ 全新雙分頁精簡首頁改版（更清爽、手機更好操作）",
+      items: [
+        "首頁改採「🎮 開始挑戰 / 🏆 排行榜」雙分頁切換設計，減少手機滑動距離並保持固定高度。",
+        "更新日誌與意見箱收整為頂部按鈕並改採固定高度彈窗呈現（更新紀錄預設顯示最新 3 筆，可一鍵展開全部）；排行榜支援顯示「🎯 我的目前排名」。"
+      ]
+    },
     {
       version: "2026-12-23-b",
       date: "2026/12/23",
@@ -185,8 +216,22 @@
     categorySelect: document.getElementById("category-select"),
     difficultySelect: document.getElementById("difficulty-select"),
     previewStyleDesc: document.getElementById("preview-style-desc"),
-    previewBtnA: document.getElementById("preview-btn-a"),
-    previewBtnB: document.getElementById("preview-btn-b"),
+    previewBtn1: document.getElementById("preview-btn-1"),
+    previewBtn2: document.getElementById("preview-btn-2"),
+    catAllBtn: document.getElementById("cat-all-btn"),
+    catSelectAllBtn: document.getElementById("cat-select-all-btn"),
+    catClearBtn: document.getElementById("cat-clear-btn"),
+    catPillsSummary: document.getElementById("cat-pills-summary"),
+    catPillsGrid: document.getElementById("cat-pills-grid"),
+    catDropdownBtn: document.getElementById("cat-dropdown-btn"),
+    catDropdownLabel: document.getElementById("cat-dropdown-label"),
+    catDropdownArrow: document.getElementById("cat-dropdown-arrow"),
+    catDropdownPanel: document.getElementById("cat-dropdown-panel"),
+    catDdAllBtn: document.getElementById("cat-dd-all-btn"),
+    catDdSelectAllBtn: document.getElementById("cat-dd-select-all-btn"),
+    catDdClearBtn: document.getElementById("cat-dd-clear-btn"),
+    catDdList: document.getElementById("cat-dd-list"),
+    catPickerError: document.getElementById("cat-picker-error"),
     homeModePlayBtn: document.getElementById("home-mode-play-btn"),
     homeModeBoardBtn: document.getElementById("home-mode-board-btn"),
     homeSetupPane: document.getElementById("home-setup-pane"),
@@ -301,6 +346,11 @@
   let lastPresenceScreen = "home";
   let lastPresenceStatus = "首頁大廳";
   let recoveryAccessToken = "";
+  let categoryAllMode = true;
+  let selectedCategorySet = new Set();
+  let lastSyncedSelectValue = "綜合";
+  const categoryPillButtons = new Map();
+  const categoryCheckboxes = new Map();
 
   function detectLocalDeviceType() {
     const ua = typeof navigator !== "undefined" && navigator.userAgent ? navigator.userAgent : "";
@@ -339,7 +389,7 @@
     ) {
       return "/api/presence-meta";
     }
-    return "https://quiz-king.yehvik.workers.dev/api/presence-meta";
+    return "https://quiz-king.kneeeee.workers.dev/api/presence-meta";
   }
 
   async function fetchPresenceMetaOnce() {
@@ -1239,12 +1289,185 @@
     }
   }
 
-  // 依類別抽 10 題，優先抽取跨局未出過的題目；選「綜合難度」時確保簡單（4）、普通（4）、困難（2）都有出到
+  // 依類別（支援單一字串或複選類別陣列）抽 10 題，優先抽取跨局未出過的題目；選「綜合難度」時確保簡單（4）、普通（4）、困難（2）都有出到
+  function normalizeCategoryList(categoryInput) {
+    if (Array.isArray(categoryInput)) {
+      const valid = categoryInput.filter((c) => ALL_CATEGORIES.includes(c));
+      return valid.length > 0 ? valid : ALL_CATEGORIES.slice();
+    }
+    if (!categoryInput || categoryInput === "綜合") {
+      return ALL_CATEGORIES.slice();
+    }
+    return [categoryInput];
+  }
+
+  function formatCategorySummary(categories) {
+    if (!Array.isArray(categories) || categories.length === 0 || categories.length >= ALL_CATEGORIES.length) {
+      return "綜合";
+    }
+    if (categories.length === 1) return categories[0];
+    if (categories.length === 2) return `${categories[0]}+${categories[1]}`;
+    return `${categories[0]}+${categories[1]} 等${categories.length}類`;
+  }
+
+  function getActiveCategoryList() {
+    if (els.categorySelect && els.categorySelect.value !== lastSyncedSelectValue) {
+      const v = els.categorySelect.value || "綜合";
+      return v === "綜合" ? ALL_CATEGORIES.slice() : [v];
+    }
+    if (categoryAllMode) return ALL_CATEGORIES.slice();
+    return ALL_CATEGORIES.filter((cat) => selectedCategorySet.has(cat));
+  }
+
+  function syncCategoryUI() {
+    const selectedList = ALL_CATEGORIES.filter((cat) => selectedCategorySet.has(cat));
+    const isAll = categoryAllMode || selectedList.length >= ALL_CATEGORIES.length;
+    const isFullExplicit = !categoryAllMode && selectedList.length === ALL_CATEGORIES.length;
+    const count = isAll ? ALL_CATEGORIES.length : selectedList.length;
+    const qTotal = count * 200;
+
+    if (els.catAllBtn && els.catAllBtn.classList) {
+      els.catAllBtn.classList.toggle("is-active", Boolean(categoryAllMode));
+    }
+    if (els.catDdAllBtn && els.catDdAllBtn.classList) {
+      els.catDdAllBtn.classList.toggle("is-active", Boolean(categoryAllMode));
+    }
+    if (els.catSelectAllBtn && els.catSelectAllBtn.classList) {
+      els.catSelectAllBtn.classList.toggle("is-active", isFullExplicit);
+    }
+    if (els.catDdSelectAllBtn && els.catDdSelectAllBtn.classList) {
+      els.catDdSelectAllBtn.classList.toggle("is-active", isFullExplicit);
+    }
+    if (els.catClearBtn && els.catClearBtn.classList) {
+      els.catClearBtn.classList.toggle("is-active", !categoryAllMode && selectedList.length === 0);
+    }
+    if (els.catDdClearBtn && els.catDdClearBtn.classList) {
+      els.catDdClearBtn.classList.toggle("is-active", !categoryAllMode && selectedList.length === 0);
+    }
+
+    ALL_CATEGORIES.forEach((cat) => {
+      const active = !categoryAllMode && selectedCategorySet.has(cat);
+      const pill = categoryPillButtons.get(cat);
+      if (pill && pill.classList) {
+        pill.classList.toggle("is-selected", active);
+      }
+      if (pill && pill.setAttribute) {
+        pill.setAttribute("aria-pressed", active ? "true" : "false");
+      }
+      const cb = categoryCheckboxes.get(cat);
+      if (cb) cb.checked = active;
+    });
+
+    if (els.catPillsSummary) {
+      if (categoryAllMode) {
+        els.catPillsSummary.textContent = "全部綜合・2,200 題";
+      } else if (selectedList.length === 0) {
+        els.catPillsSummary.textContent = "尚未選擇類別（請選 1 類以上）";
+      } else {
+        els.catPillsSummary.textContent = `已選 ${selectedList.length} 類・${qTotal} 題`;
+      }
+    }
+
+    if (els.catDropdownLabel) {
+      if (categoryAllMode) {
+        els.catDropdownLabel.textContent = "✨ 全部綜合（2,200 題隨機抽 10 題）";
+      } else if (selectedList.length === 0) {
+        els.catDropdownLabel.textContent = "⚠️ 尚未選擇類別（請勾選 1 類以上）";
+      } else if (selectedList.length <= 3) {
+        els.catDropdownLabel.textContent = `已選 ${selectedList.length} 類：${selectedList.join("、")}（${qTotal} 題）`;
+      } else {
+        els.catDropdownLabel.textContent = `已選 ${selectedList.length} 類：${selectedList.slice(0, 2).join("、")} 等（${qTotal} 題）`;
+      }
+    }
+
+    if (els.catPickerError && (categoryAllMode || selectedList.length > 0)) {
+      els.catPickerError.hidden = true;
+    }
+
+    const syncedVal = categoryAllMode
+      ? "綜合"
+      : selectedList.length === 1
+      ? selectedList[0]
+      : "綜合";
+    lastSyncedSelectValue = syncedVal;
+    if (els.categorySelect) {
+      els.categorySelect.value = syncedVal;
+    }
+  }
+
+  function setCategoryAllMode() {
+    categoryAllMode = true;
+    selectedCategorySet.clear();
+    syncCategoryUI();
+  }
+
+  function selectAllCategoriesExplicit() {
+    categoryAllMode = false;
+    selectedCategorySet = new Set(ALL_CATEGORIES);
+    syncCategoryUI();
+  }
+
+  function clearSelectedCategories() {
+    categoryAllMode = false;
+    selectedCategorySet.clear();
+    syncCategoryUI();
+  }
+
+  function toggleCategoryChoice(cat, forcedChecked) {
+    if (categoryAllMode) {
+      categoryAllMode = false;
+      selectedCategorySet = new Set(forcedChecked === false ? [] : [cat]);
+    } else {
+      const next = forcedChecked === undefined ? !selectedCategorySet.has(cat) : Boolean(forcedChecked);
+      if (next) {
+        selectedCategorySet.add(cat);
+      } else {
+        selectedCategorySet.delete(cat);
+      }
+    }
+    syncCategoryUI();
+  }
+
+  function buildCategoryPickers() {
+    if (typeof document === "undefined" || typeof document.createElement !== "function") return;
+    if (els.catPillsGrid) {
+      els.catPillsGrid.replaceChildren();
+      ALL_CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-pill-btn";
+        btn.textContent = cat;
+        btn.addEventListener("click", () => toggleCategoryChoice(cat));
+        categoryPillButtons.set(cat, btn);
+        els.catPillsGrid.appendChild(btn);
+      });
+    }
+    if (els.catDdList) {
+      els.catDdList.replaceChildren();
+      ALL_CATEGORIES.forEach((cat) => {
+        const label = document.createElement("label");
+        label.className = "cat-check-item";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = cat;
+        cb.addEventListener("change", () => toggleCategoryChoice(cat, cb.checked));
+        const span = document.createElement("span");
+        span.textContent = cat;
+        label.append(cb, span);
+        categoryCheckboxes.set(cat, cb);
+        els.catDdList.appendChild(label);
+      });
+    }
+    syncCategoryUI();
+  }
+
   function pickQuestions(category, difficulty) {
+    const catList = normalizeCategoryList(category);
+    const allowedSet = new Set(catList);
     const source =
-      category === "綜合"
+      allowedSet.size >= ALL_CATEGORIES.length
         ? QUESTIONS
-        : QUESTIONS.filter((q) => q.category === category);
+        : QUESTIONS.filter((q) => allowedSet.has(q.category));
 
     const seenSet = readSeenQuestions();
     const lastRoundSet = readLastRoundQuestions();
@@ -1307,16 +1530,22 @@
     if (session && rawName && rawName !== getResolvedAccountName(session) && canUseFetch()) {
       syncCloudPlayerName(rawName, { silent: true });
     }
-    const category = els.categorySelect.value;
+    const selectedCategories = getActiveCategoryList();
+    if (selectedCategories.length === 0) {
+      if (els.catPickerError) els.catPickerError.hidden = false;
+      return;
+    }
+    const category = formatCategorySummary(selectedCategories);
     const difficulty = els.difficultySelect.value;
     const timeLimit = DIFFICULTY_SECONDS[difficulty] || DIFFICULTY_SECONDS["普通"];
 
     state = {
       playerName,
       category,
+      categories: selectedCategories,
       difficulty,
       timeLimit,
-      questions: pickQuestions(category, difficulty),
+      questions: pickQuestions(selectedCategories, difficulty),
       currentIndex: 0,
       score: 0,
       streak: 0,
@@ -1761,9 +1990,9 @@
         } else if (cloudLoadError) {
           noteEl.textContent = `⚠️ ${cloudLoadError}`;
         } else if (cloudEntries.length > 0) {
-          noteEl.textContent = `目前賽季 2 共 ${cloudEntries.length} 位帳號上榜（每人限 1 席次，統一 15 秒公平計分）`;
+          noteEl.textContent = `目前賽季 2 共 ${cloudEntries.length} 位帳號上榜（每人限 1 席次，統一 20 秒公平計分）`;
         } else {
-          noteEl.textContent = "賽季 2 新榜已開跑（統一 15 秒計時、理論滿分 2,900 分），快來搶下首榜！";
+          noteEl.textContent = "賽季 2 新榜已開跑（統一 20 秒計時、理論滿分 2,900 分），快來搶下首榜！";
         }
       }
       renderLeaderboard(
@@ -2007,9 +2236,11 @@
   function playAgain(switchPlayer) {
     stopTimer();
     const selectedCategory = state.category;
+    const selectedCategories = Array.isArray(state.categories) ? state.categories.slice() : null;
     const selectedDifficulty = state.difficulty;
     state = createInitialState();
     state.category = selectedCategory;
+    if (selectedCategories) state.categories = selectedCategories;
     state.difficulty = selectedDifficulty;
     state.timeLimit = DIFFICULTY_SECONDS[selectedDifficulty] || DIFFICULTY_SECONDS["普通"];
     pendingCloudUpload = false;
@@ -2388,29 +2619,6 @@
     });
   }
 
-  // 介面預覽 A/B 風格切換與規則折疊
-  function applyPreviewStyle(styleName) {
-    const useB = styleName === "b";
-    if (typeof document !== "undefined" && document.body && document.body.classList) {
-      document.body.classList.toggle("ui-style-a", !useB);
-      document.body.classList.toggle("ui-style-b", useB);
-    }
-    if (els.previewBtnA && els.previewBtnA.classList) {
-      els.previewBtnA.classList.toggle("is-active", !useB);
-    }
-    if (els.previewBtnB && els.previewBtnB.classList) {
-      els.previewBtnB.classList.toggle("is-active", useB);
-    }
-    if (els.previewStyleDesc) {
-      els.previewStyleDesc.textContent = useB
-        ? "風格 B：雙分頁 App 風（一頁只看一件事）"
-        : "風格 A：單頁精簡＋定高捲動";
-    }
-    try {
-      localStorage.setItem("quiz_king_preview_style_v1", useB ? "b" : "a");
-    } catch (err) {}
-  }
-
   function switchHomePane(pane) {
     const showBoard = pane === "board";
     if (els.homeModePlayBtn && els.homeModePlayBtn.classList) {
@@ -2427,12 +2635,6 @@
     }
   }
 
-  if (els.previewBtnA) {
-    els.previewBtnA.addEventListener("click", () => applyPreviewStyle("a"));
-  }
-  if (els.previewBtnB) {
-    els.previewBtnB.addEventListener("click", () => applyPreviewStyle("b"));
-  }
   if (els.homeModePlayBtn) {
     els.homeModePlayBtn.addEventListener("click", () => switchHomePane("play"));
   }
@@ -2457,10 +2659,56 @@
     });
   }
 
+  function applyCategoryPreviewStyle(styleName) {
+    const useDropdown = styleName === "dropdown";
+    if (typeof document !== "undefined" && document.body && document.body.classList) {
+      document.body.classList.toggle("cat-ui-pills", !useDropdown);
+      document.body.classList.toggle("cat-ui-dropdown", useDropdown);
+    }
+    if (els.previewBtn1 && els.previewBtn1.classList) {
+      els.previewBtn1.classList.toggle("is-active", !useDropdown);
+    }
+    if (els.previewBtn2 && els.previewBtn2.classList) {
+      els.previewBtn2.classList.toggle("is-active", useDropdown);
+    }
+    if (els.previewStyleDesc) {
+      els.previewStyleDesc.textContent = useDropdown
+        ? "樣式 2：下拉展開勾選清單"
+        : "樣式 1：小藥丸直接點選";
+    }
+    try {
+      localStorage.setItem("quiz_king_cat_preview_v1", useDropdown ? "dropdown" : "pills");
+    } catch (err) {}
+  }
+
+  if (els.previewBtn1) {
+    els.previewBtn1.addEventListener("click", () => applyCategoryPreviewStyle("pills"));
+  }
+  if (els.previewBtn2) {
+    els.previewBtn2.addEventListener("click", () => applyCategoryPreviewStyle("dropdown"));
+  }
+  if (els.catAllBtn) els.catAllBtn.addEventListener("click", setCategoryAllMode);
+  if (els.catDdAllBtn) els.catDdAllBtn.addEventListener("click", setCategoryAllMode);
+  if (els.catSelectAllBtn) els.catSelectAllBtn.addEventListener("click", selectAllCategoriesExplicit);
+  if (els.catDdSelectAllBtn) els.catDdSelectAllBtn.addEventListener("click", selectAllCategoriesExplicit);
+  if (els.catClearBtn) els.catClearBtn.addEventListener("click", clearSelectedCategories);
+  if (els.catDdClearBtn) els.catDdClearBtn.addEventListener("click", clearSelectedCategories);
+  if (els.catDropdownBtn && els.catDropdownPanel) {
+    els.catDropdownBtn.addEventListener("click", () => {
+      const opening = els.catDropdownPanel.hidden;
+      els.catDropdownPanel.hidden = !opening;
+      if (els.catDropdownBtn.setAttribute) {
+        els.catDropdownBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+      }
+      if (els.catDropdownArrow) {
+        els.catDropdownArrow.textContent = opening ? "收起 ▴" : "展開勾選 ▾";
+      }
+    });
+  }
   try {
-    const savedPreviewStyle = localStorage.getItem("quiz_king_preview_style_v1");
-    if (savedPreviewStyle === "b" || savedPreviewStyle === "a") {
-      applyPreviewStyle(savedPreviewStyle);
+    const savedCatPreview = localStorage.getItem("quiz_king_cat_preview_v1");
+    if (savedCatPreview === "dropdown" || savedCatPreview === "pills") {
+      applyCategoryPreviewStyle(savedCatPreview);
     }
   } catch (err) {}
 
@@ -2753,6 +3001,7 @@
     }, PRESENCE_INTERVAL_MS);
   }
 
+  buildCategoryPickers();
   renderChangelog();
   renderFeedbackHistory();
   updateSuggestionCharCount();
